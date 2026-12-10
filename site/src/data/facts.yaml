@@ -1,0 +1,33 @@
+# 홈 화면 '제조국·소유권 팩트체크'. featured: true 하나가 왼쪽 큰 기사. kind: ownership(소유권 변화) | production(생산지 변화)
+- id: 2003-dr-martens
+  order: 1
+  featured: true
+  kind: production
+  year: 2003
+  brand: dr-martens
+  title: 닥터마틴, 생산 대부분을 아시아로
+  desc: 영국 생산은 Made in England 라인만 남았습니다.
+- id: 2024-lamy
+  order: 2
+  featured: false
+  kind: ownership
+  year: 2024
+  brand: lamy
+  title: 라미, 일본 미쓰비시연필에 인수
+  desc: 독일 생산이 이어지는지 계속 지켜볼 항목입니다.
+- id: 2023-lodge
+  order: 3
+  featured: false
+  kind: production
+  year: 2023
+  brand: lodge
+  title: 로지, 미국산 법랑 주물 생산 시작
+  desc: 법랑 라인 두 가지의 생산국이 다릅니다.
+- id: 2008-staub
+  order: 4
+  featured: false
+  kind: ownership
+  year: 2008
+  brand: staub
+  title: 스타우브, 즈윌링에 인수
+  desc: 독립 브랜드로 운영되고, 주물은 계속 프랑스에서 만듭니다.

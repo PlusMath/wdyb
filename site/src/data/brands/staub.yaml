@@ -1,0 +1,41 @@
+# Staub (스타우브) — 샘플 데이터 (prototype-v3에서 옮김). 게시 전 출처 검수 필요.
+# korea: 비어 있는 항목은 화면에 '확인 필요'로 표시됩니다.
+record_no: 5
+name: Staub
+name_ko: 스타우브
+founded: 1974
+origin: FR
+city: 알자스
+tier: heritage
+categories:
+  - castiron
+owner: Zwilling J.A. Henckels (2008년 인수)
+summary: 알자스의 주물 브랜드. 2008년 즈윌링에 인수됐지만 별도 브랜드로 운영되고, 주물 코코트는 프랑스에서 만듭니다.
+lines:
+  - name: 주물 코코트
+    made_in: FR
+    note: 프랑스 생산
+  - name: 세라믹 라인
+    made_in: MIX
+    note: 확인 필요
+ownership_history:
+  - year: 1974
+    event: 프랑시스 스타우브가 창립
+  - year: 2008
+    event: Zwilling에 인수, 독립 브랜드로 유지
+good:
+  - 무광 법랑과 찜 요리를 좋아하는 분
+caution:
+  - 세라믹은 주물과 다른 제품군
+korea: {}
+scores:
+  history: 4
+  transparency: 4
+  durability: 5
+  service: 4
+sources:
+  - url: https://en.wikipedia.org/wiki/Staub_(cookware)
+    note: Wikipedia — 2008년 인수
+  - url: https://www.zwilling.com/
+    note: Zwilling 연혁
+last_verified: 2026-12-10

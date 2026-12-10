@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import CountryChip from '../components/CountryChip.astro';
+import { FEATURED_BRAND } from '../lib/site';
+import { brandsIn, colorVars, getActiveCategories, getBrands, getCategories, getFacts, recNo, validateRefs, pad2 } from '../lib/data';
+
+await validateRefs();
+const brands = await getBrands();
+const allCats = await getCategories();
+const cats = allCats.filter((c) => c.status === 'active');
+const soon = allCats.filter((c) => c.status === 'soon');
+const facts = await getFacts();
+const dm = brands.find((b) => b.id === FEATURED_BRAND)!;
+
+const covers = cats.map((c, i) => {
+  const list = brandsIn(brands, c.id);
+  return { c, i, count: list.length, oldest: Math.min(...list.map((b) => b.founded)) };
+});
+const lead = facts.find((f) => f.featured) ?? facts[0];
+const rest = facts.filter((f) => f !== lead);
+
+const years = [...brands].sort((a, b) => a.founded - b.founded);
+const Y0 = 1700, Y1 = 2030;
+const pct = (y: number) => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2);
+const lanes = [40, 96, 152, 208]; // 꽂이 높이(px) — 가까운 연도끼리 겹치지 않게 엇갈림
+const ticks = [1700, 1750, 1800, 1850, 1900, 1950, 2000];
+---
+<Base nav="home">
+  <div class="wrap">
+  <section class="h-lead">
+    <div class="l">
+      <div class="lbl" style="margin-bottom:22px">개인 아카이브 · 품목별 기록</div>
+      <h1>싸게 여러 번 사지 않도록,<br><span class="o">오래 쓸 브랜드</span>를<br>기록합니다.</h1>
+      <p>품목마다 오래 검증된 브랜드를 고르고, 어느 라인이 어디서 만들어지는지, 누가 소유하는지를 출처와 함께 적어 둡니다.</p>
+      <div class="row"><a class="u" href="/c/castiron/">품목부터 둘러보기 →</a><a class="u" href="/criteria/">선정 기준</a></div>
+    </div>
+    <div class="r">
+      <a class="feature" href={`/b/${dm.id}/`}>
+        <span class="lbl">이번 기록 · {recNo(dm)}</span>
+        <h2>브랜드 국적과 제조국은<br>같지 않습니다.</h2>
+        <p style="font-size:14.5px;color:#cfc8ba">{dm.name_ko} — {dm.summary}</p>
+        <div class="flow">
+          {dm.lines.map((l) => (
+            <div class="flow-row"><span>{l.name}</span><span class="to"><CountryChip code={dm.origin} origin={dm.origin} /><span style="color:#7d786d">→</span><CountryChip code={l.made_in} origin={dm.origin} /></span></div>
+          ))}
+        </div>
+        <span class="more">라인별 기록 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="shelf-h"><h2>품목</h2><span class="lbl">{cats.length}개 품목 기록 중 · {soon.length}개 준비 중</span></div>
+  <div class="shelf">
+    {covers.map(({ c, i, count, oldest }) => (
+      <a class="cover" href={`/c/${c.id}/`} style={colorVars(c)}>
+        <span class="no">{pad2(i + 1)} / {(c.en ?? '').toUpperCase()}</span>
+        <span class="yr"><small>가장 오래된 기록</small>{oldest}</span>
+        <span class="nm">{c.name}</span>
+        <span class="en"><span>{count}개 브랜드</span><span>→</span></span>
+      </a>
+    ))}
+  </div>
+  <div class="soon-row"><span class="lbl" style="margin-right:6px">준비 중</span>{soon.map((s) => <span class="s">{s.name}</span>)}</div>
+
+  <section class="news" aria-label="제조국·소유권 팩트체크">
+    <div class="lead"><span class="lbl">제조국·소유권 팩트체크</span>
+      <a href={`/b/${lead.brand}/`}><div class="yr">{lead.year}</div><h3>{lead.title}</h3></a>
+      <p>{lead.desc}</p></div>
+    <div><div class="lbl colh">소유권 변화</div>
+      {rest.filter((f) => f.kind === 'ownership').map((f) => (
+        <div class="item"><a href={`/b/${f.brand}/`}><span class="yr">{f.year}</span><h3>{f.title}</h3></a><p>{f.desc}</p></div>
+      ))}</div>
+    <div><div class="lbl colh">생산지 변화</div>
+      {rest.filter((f) => f.kind === 'production').map((f) => (
+        <div class="item"><a href={`/b/${f.brand}/`}><span class="yr">{f.year}</span><h3>{f.title}</h3></a><p>{f.desc}</p></div>
+      ))}
+      <div class="item"><span class="lbl">다음 확인 예정</span><p style="margin-top:6px">기록된 모든 브랜드는 6개월마다 다시 확인합니다.</p></div></div>
+  </section>
+
+  <section class="axis-sec">
+    <header><h2>창립 연도로 본 아카이브</h2>
+      <div class="legend"><span><i style="background:var(--oxide);width:9px;height:9px;border-radius:50%"></i>헤리티지</span><span><i style="background:var(--moss);width:9px;height:9px;border-radius:50%"></i>검증된 강자</span><span><i style="background:var(--ochre);width:9px;height:9px;border-radius:50%"></i>합리적 대안</span></div></header>
+    <div class="axis-wrap"><div class="axis"><div class="base"></div>
+      {ticks.map((y) => <span class="tick" style={`left:${pct(y)}%`}>{y}</span>)}
+      {years.map((b, i) => (
+        <div class={`pin ${b.tier}`} style={`left:${pct(b.founded)}%`}><a href={`/b/${b.id}/`}><b>{b.name_ko}</b><span>{b.founded} · {b.origin}</span></a><span class="stem" style={`height:${lanes[i % 4]}px`}></span><span class="dot"></span></div>
+      ))}
+    </div></div>
+    <ol class="axis-list">
+      {years.map((b) => <li class={b.tier}><a href={`/b/${b.id}/`}><span class="y">{b.founded}</span><span class="d"></span><b>{b.name_ko}</b><span class="o">{b.origin}</span></a></li>)}
+    </ol>
+  </section>
+  </div>
+
+  <section class="band"><div class="wrap">
+    <div><div class="lbl">이 아카이브의 원칙</div><h2 style="margin-top:14px">광고 대신<br>기록으로 보여 줍니다.</h2>
+      <p style="margin-top:18px;color:#bdb7aa;font-size:14.5px"><a class="u" href="/criteria/">선정 기준 전체 읽기 →</a></p></div>
+    <ol>
+      <li><div class="n">01</div><b>라인 단위 제조국</b><p>제조국은 브랜드가 아니라 제품 라인마다 따로 적습니다.</p></li>
+      <li><div class="n">02</div><b>출처와 확인일</b><p>모든 사실에 출처와 최종 확인일을 붙이고 6개월마다 다시 봅니다.</p></li>
+      <li><div class="n">03</div><b>광고·협찬 없음</b><p>개인 아카이브입니다. 링크로 수익을 내지 않습니다.</p></li>
+    </ol>
+  </div></section>
+</Base>

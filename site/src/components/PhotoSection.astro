@@ -1,0 +1,24 @@
+---
+/* 사진이 하나도 없으면 아무것도 그리지 않습니다 (빈 자리 표시 없음). */
+import { PHOTO_SLOTS, PHOTO_TYPES } from '../lib/site';
+import type { Brand } from '../lib/data';
+interface Props { photos: Brand['photos'] }
+const { photos = [] } = Astro.props;
+const ps = PHOTO_SLOTS.map((sl) => ({ sl, ph: photos.find((x) => x.slot === sl.slot) })).filter((x) => x.ph) as {
+  sl: (typeof PHOTO_SLOTS)[number];
+  ph: NonNullable<Brand['photos']>[number];
+}[];
+const credit = (ph: (typeof ps)[number]['ph']) => `${ph.credit} · ${ph.license}${ph.via ? ` · ${ph.via}` : ''}`;
+---
+{ps.length > 0 && (
+  <section class="rsec"><header><h2>사진 기록</h2><span>직접 촬영 · 프레스킷 · CC 라이선스만</span></header>
+    <div class={`photos n${ps.length}`}>
+      {ps.map(({ sl, ph }) => (
+        <figure class={`ph ${sl.slot}`}>
+          <div class="frame"><span class="slot">{sl.label}</span><img src={ph.src} alt={ph.caption} loading={sl.slot === 'hero' ? 'eager' : 'lazy'} decoding="async"></div>
+          <figcaption>{ph.caption}<span class="cr"><span class={`ptype ${ph.type}`}>{PHOTO_TYPES[ph.type]}</span>사진 <a href={ph.url} target="_blank" rel="noopener">{credit(ph)}</a></span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

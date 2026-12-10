@@ -1,0 +1,15 @@
+---
+import { PHOTO_TYPES } from '../lib/site';
+import type { Brand } from '../lib/data';
+interface Props { photos: Brand['photos'] }
+const { photos = [] } = Astro.props;
+---
+{photos.length > 0 && (
+  <div><span class="lbl">사진 출처 {photos.length}</span>
+    <ul class="pcred">
+      {photos.map((ph) => (
+        <li><span class={`ptype ${ph.type}`}>{PHOTO_TYPES[ph.type]}</span><a href={ph.url} target="_blank" rel="noopener">{`${ph.credit} · ${ph.license}${ph.via ? ` · ${ph.via}` : ''}`}</a></li>
+      ))}
+    </ul>
+  </div>
+)}

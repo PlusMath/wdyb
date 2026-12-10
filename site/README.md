@@ -1,0 +1,103 @@
+# 어디꺼 — 오래 쓸 브랜드 아카이브 (Astro)
+
+품목별로 오래 검증된 브랜드를 기록하는 **개인·비상업** 아카이브입니다.
+라인별 제조국, 소유 이력, 출처와 최종 확인일을 함께 적습니다.
+
+- 화면 설계 원본: `../prototype/prototype-v3.html` (스타일은 `src/styles/global.css` 로 그대로 옮김)
+- 지금 들어 있는 브랜드 12개는 **샘플 데이터**입니다. 게시 전 출처 검수가 필요합니다.
+
+## 실행
+
+Node 22 이상(정확한 최소 버전은 `package.json`의 `engines` 참고)이 필요합니다.
+
+```sh
+npm install        # 처음 한 번
+npm run dev        # 개발 서버 http://localhost:4321 (저장하면 바로 반영)
+npm run build      # 정적 사이트를 dist/ 에 생성
+npm run preview    # dist/ 결과물을 로컬에서 확인
+```
+
+빌드할 때 YAML 내용이 스키마(`src/content.config.ts`)와 맞지 않거나,
+브랜드가 없는 품목·팩트가 없는 브랜드를 가리키면 **빌드가 실패**하고 어느 파일의 어느 칸이 문제인지 알려 줍니다.
+
+## 주소(페이지)
+
+| 주소 | 내용 |
+| --- | --- |
+| `/` | 홈: 이번 기록, 품목 표지, 팩트체크, 창립 연도 축, 원칙 |
+| `/c/<품목 id>/` | 품목: 등급·생산 필터, 정렬, 카드/비교표 전환 |
+| `/b/<브랜드 id>/` | 브랜드 기록: 라인별 제조국, 사진(있을 때만), 소유 이력, 국내 구매·AS, 기록 카드 |
+| `/criteria/` | 선정 기준 |
+| `/search/?q=` | 검색 (헤더 검색창은 어느 페이지에서나 바로 결과를 보여 줌) |
+| `/search-index.json` | 검색 색인 (빌드 때 자동 생성) |
+
+## 폴더 구조
+
+```text
+site/
+├── src/
+│   ├── content.config.ts        # 컬렉션 정의 + 스키마(zod)
+│   ├── data/
+│   │   ├── brands/*.yaml        # 브랜드 1개 = 파일 1개 (파일 이름 = id = 주소)
+│   │   ├── brands/_template.yaml.example   # 새 브랜드 템플릿(빌드에 포함 안 됨)
+│   │   ├── categories.yaml      # 품목 (active | soon), 색, 고르는 법
+│   │   └── facts.yaml           # 홈 '제조국·소유권 팩트체크'
+│   ├── lib/
+│   │   ├── site.ts              # 사이트 이름(SITE_NAME), 등급·점수 이름, 사진 종류
+│   │   ├── countries.ts         # 나라 코드 → 한국어 이름
+│   │   └── data.ts              # 컬렉션 읽기·정렬·참조 검사, 공용 계산
+│   ├── components/              # Header, Footer, TierTag, CountryChip, MadeInBar, BrandCard,
+│   │                            # Legend, ScoreMeters, Todo, PhotoSection, PhotoCredits
+│   ├── layouts/Base.astro       # <head>(title·description·OG), 고지 띠, 헤더/푸터
+│   ├── pages/                   # index, c/[id], b/[id], criteria, search, search-index.json, 404
+│   ├── scripts/search.ts        # 헤더 검색(브라우저 스크립트)
+│   └── styles/global.css        # 시안 v3 스타일
+├── public/                      # 파비콘 등 정적 파일 (직접 찍은 사진은 public/photos/ 에)
+└── docs/screens/                # 확인용 스크린샷
+```
+
+프레임워크 아일랜드는 쓰지 않습니다. 품목 필터와 검색만 작은 바닐라 스크립트입니다.
+
+## 브랜드 추가하는 법
+
+1. `src/data/brands/_template.yaml.example` 를 복사해 `src/data/brands/<id>.yaml` 로 저장합니다.
+   `id`는 영문 소문자·숫자·하이픈(예: `red-wing`)이며 그대로 주소 `/b/red-wing/` 가 됩니다.
+2. 필수 칸: `record_no`(기존 마지막 + 1), `name`, `name_ko`, `founded`, `origin`, `city`, `tier`,
+   `categories`, `owner`, `summary`, `lines`(1개 이상), `ownership_history`, `good`, `caution`,
+   `scores`(1~5), `sources`(1개 이상), `last_verified`.
+   선택 칸: `korea`(비우면 '확인 필요'), `photos`.
+3. **제조국은 라인마다** 적습니다. 첫 번째 라인이 주력 라인이며, 품목 페이지의 ‘주력 라인을 본국에서’ 필터가 이 줄을 봅니다.
+   나라 코드가 `countries.ts` 에 없으면 먼저 추가하세요. 여러 나라·미확인은 `MIX`, 아시아 여러 나라는 `ASIA`.
+4. `npm run dev` 로 확인 → `npm run build` 가 오류 없이 끝나면 완료.
+
+### 출처 규칙
+- 출처가 없는 사실은 싣지 않습니다. 모든 브랜드는 `sources` 가 최소 1개 있어야 빌드됩니다.
+- 조사하지 않은 칸은 지어내지 말고 `확인 필요` 라고 적습니다(owner, line note). 화면에 점선 ‘확인 필요’ 표시가 붙습니다.
+- 확인한 날을 `last_verified` 에 적습니다. 화면에는 6개월 뒤 날짜가 ‘다음 확인’으로 나옵니다.
+- 부정적인 내용은 출처가 있는 사실로만 씁니다. 커뮤니티 평판은 참고 출처와 함께 요약합니다.
+
+### 사진 규칙
+- **직접 촬영(own) / 공식 프레스킷(press) / CC 라이선스(cc)** 사진만 씁니다.
+- 사진마다 `caption`, `credit`, `license`, 원본·라이선스 페이지 `url` 이 필수입니다.
+- 사진이 없으면 `photos` 칸을 아예 빼세요. 사진 섹션과 사진 출처 칸이 통째로 숨겨지며, 빈 자리(플레이스홀더)는 만들지 않습니다.
+- 슬롯은 `hero`(대표), `mark`(각인·표기 — 제조국 증거), `wear`(사용 흔적) 세 가지입니다.
+- 로고는 이미지로 쓰지 않고 글자로 표기합니다.
+
+## 배포 (Cloudflare Pages)
+
+정적 결과물만 올리면 됩니다(서버 어댑터 불필요).
+
+- Framework preset: **Astro**
+- Build command: `npm run build`
+- Build output directory: `dist`
+- 환경 변수: `NODE_VERSION` 을 `package.json` 의 `engines` 이상으로 (예: `24`)
+- 실제 도메인이 정해지면 `astro.config.mjs` 에 `site: 'https://<도메인>'` 를 넣으세요.
+  그러면 canonical·`og:url` 이 자동으로 붙습니다.
+- `404.html` 이 생성되므로 없는 주소는 Pages 가 자동으로 404 페이지를 보여 줍니다.
+
+## TODO
+
+- 실제 출처 검수 후 샘플 표시(고지 띠, ‘평가 · 샘플’) 정리
+- 전문 검색이 필요해지면 Pagefind 도입 검토 (`npx pagefind --site dist` 를 build 뒤에 실행). 지금은 빌드 때 만든 JSON 색인으로 이름·품목·나라만 찾습니다.
+- OG 이미지(사진 없는 브랜드용 공용 이미지) 만들기
+- `astro check`(타입 검사) 도입: `npm i -D @astrojs/check typescript`

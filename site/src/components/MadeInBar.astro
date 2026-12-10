@@ -1,0 +1,12 @@
+---
+import { countryName } from '../lib/countries';
+import { homeCount, kind, type Brand } from '../lib/data';
+interface Props { brand: Brand }
+const { brand: b } = Astro.props;
+---
+<div class="mbar" role="img" aria-label={`라인 ${b.lines.length}개 중 본국 생산 ${homeCount(b)}개`}>
+  {b.lines.map((l) => {
+    const k = kind(l.made_in, b.origin);
+    return <i class={k === 'home' ? undefined : k} title={`${l.name} — ${countryName(l.made_in)}`}></i>;
+  })}
+</div>

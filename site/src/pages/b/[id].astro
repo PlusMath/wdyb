@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import TierTag from '../../components/TierTag.astro';
+import CountryChip from '../../components/CountryChip.astro';
+import MadeInBar from '../../components/MadeInBar.astro';
+import Legend from '../../components/Legend.astro';
+import Todo from '../../components/Todo.astro';
+import ScoreMeters from '../../components/ScoreMeters.astro';
+import PhotoSection from '../../components/PhotoSection.astro';
+import PhotoCredits from '../../components/PhotoCredits.astro';
+import { TIERS } from '../../lib/site';
+import { countryName } from '../../lib/countries';
+import {
+  KIND_LABEL, brandsIn, colorVars, getActiveCategories, getBrands, homeCount, isTodo, isoDate, kind, nextVerify, recNo, type Brand,
+} from '../../lib/data';
+
+export async function getStaticPaths() {
+  const brands = await getBrands();
+  return brands.map((b) => ({ params: { id: b.id }, props: { brand: b } }));
+}
+interface Props { brand: Brand }
+const { brand: b } = Astro.props;
+const cats = await getActiveCategories();
+const brands = await getBrands();
+const catOf = (id: string) => cats.find((c) => c.id === id);
+const cid = b.categories[0];
+const tl = b.ownership_history.filter((h) => h.year !== '현재');
+const ownerTodo = isTodo(b.owner);
+const sib = brandsIn(brands, cid).filter((x) => x.id !== b.id);
+const photos = b.photos ?? [];
+const hero = photos.find((p) => p.slot === 'hero');
+const verified = isoDate(b.last_verified);
+const k = b.korea;
+const noteText = (n: string) => n.replace(/\s*—?\s*확인 필요/, '');
+---
+<Base title={`${b.name} (${b.name_ko})`} description={b.summary} nav="cat" ogType="article" ogImage={hero?.src}>
+  <section class="plate-x"><div class="wrap">
+    <div class="ident">
+      <div class="crumb"><a href="/">아카이브</a> / {b.categories.map((c, i) => <Fragment>{i > 0 && ', '}<a href={`/c/${c}/`}>{catOf(c)?.name}</a></Fragment>)}</div>
+      <div><div class="rec">기록 {recNo(b)} · {TIERS[b.tier].label}</div>
+        <h1 style="margin-top:14px">{b.name}</h1><div class="ko">{b.name_ko}</div></div>
+    </div>
+    <figure class="specimen" style={`${colorVars(catOf(cid))};margin:0`}>
+      <div class="sp-top"><span>FOUNDED</span><span>{b.origin} · {countryName(b.origin)}</span></div>
+      <div class="big">{b.founded}</div>
+      <div class="city">{b.city}</div>
+      <figcaption class="cap"><span>{photos.length ? '사진은 아래 ‘사진 기록’에 출처와 함께 싣습니다.' : '출처가 명확한 사진만 싣습니다.'}</span><span class="mono" style="font-size:10.5px;white-space:nowrap">{recNo(b)}</span></figcaption>
+    </figure>
+  </div></section>
+
+  <div class="wrap rec-body">
+    <div>
+      <p class="summary">{b.summary}</p>
+
+      <section class="rsec"><header><h2>라인별 제조국</h2><span>브랜드 본국 → 실제 생산국</span></header>
+        {b.lines.map((l) => {
+          const kd = kind(l.made_in, b.origin);
+          return (
+            <div class="lrow"><div class="n">{l.name}</div>
+              <div class="route"><CountryChip code={b.origin} origin={b.origin} /><span class="arrow"></span><CountryChip code={l.made_in} origin={b.origin} /></div>
+              <div class="note">{isTodo(l.note) ? <Fragment>{noteText(l.note)} <Todo /></Fragment> : l.note}<span class={`st ${kd}`}>{KIND_LABEL[kd]} · {countryName(l.made_in)}</span></div>
+            </div>
+          );
+        })}
+        <div class="lsum"><div><MadeInBar brand={b} /></div><span class="lbl">본국 {homeCount(b)} / 라인 {b.lines.length}</span></div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><Legend /><span style="font-size:12.5px;color:var(--muted)">막대는 라인 수 기준이며 생산량 비중이 아닙니다.</span></div>
+      </section>
+
+      <PhotoSection photos={photos} />
+
+      <section class="rsec"><header><h2>소유 이력</h2><span>연혁·인수</span></header>
+        <ol class="prov">
+          {tl.map((h) => <li><span class="y">{h.year}</span><span class="rail"></span><span class="t">{h.event}</span></li>)}
+          <li class="now"><span class="y">현재</span><span class="rail"></span><span class="t"><small>CURRENT OWNER</small>{ownerTodo ? <Todo /> : b.owner}</span></li>
+        </ol>
+      </section>
+
+      <section class="rsec"><header><h2>누구에게 맞나</h2><span>편집자 메모</span></header>
+        <div class="fit"><div class="g"><h3>이런 분께</h3><ul>{b.good.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="c"><h3>주의할 점</h3><ul>{b.caution.map((x) => <li>{x}</li>)}</ul></div></div>
+      </section>
+
+      <section class="rsec"><header><h2>국내 구매·AS</h2><span>정식 수입 기준{(!k.official_importer && !k.as_center && !k.authenticity && !k.community) ? ' · 조사 전' : ''}</span></header>
+        <dl class="rec"><dt>정식 수입원</dt><dd>{k.official_importer && !isTodo(k.official_importer) ? k.official_importer : <Todo />}</dd>
+          <dt>국내 AS</dt><dd>{k.as_center && !isTodo(k.as_center) ? k.as_center : <Todo />}</dd>
+          <dt>정품 판별</dt><dd>{k.authenticity && !isTodo(k.authenticity) ? k.authenticity : <Todo />}</dd>
+          <dt>커뮤니티 평판</dt><dd>{k.community && !isTodo(k.community) ? k.community : <Fragment><Todo label="조사 예정" /> <span style="font-size:13.5px;color:var(--muted)">네이버 카페 등 참고 출처를 붙여 요약할 예정</span></Fragment>}</dd></dl>
+      </section>
+    </div>
+
+    <aside class="card-r" aria-label="기록 정보">
+      <div class="idx">
+        <div><span class="lbl">기록 정보</span>
+          <dl><dt>기록 번호</dt><dd class="mono" style="letter-spacing:.04em">{recNo(b)}</dd>
+            <dt>창립</dt><dd>{b.founded}년</dd>
+            <dt>본국</dt><dd>{countryName(b.origin)} {b.city}</dd>
+            <dt>소유</dt><dd>{ownerTodo ? <Todo /> : b.owner}</dd>
+            <dt>등급</dt><dd><TierTag tier={b.tier} /></dd>
+            <dt>품목</dt><dd class="chips">{b.categories.map((c) => <a href={`/c/${c}/`}>{catOf(c)?.name}</a>)}</dd></dl></div>
+        <div><span class="lbl">평가 · 샘플</span>
+          <ScoreMeters scores={b.scores} showValue /></div>
+        <div><span class="lbl">출처 {b.sources.length}</span>
+          <ol class="fn">{b.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.note}</a></li>)}</ol></div>
+        <PhotoCredits photos={photos} />
+        <div class="verify"><span>최종 확인 <b>{verified}</b></span><span style="color:#9a9488">다음 {nextVerify(b.last_verified)}</span></div>
+      </div>
+      {sib.length > 0 && (
+        <div class="sib"><span class="lbl">같은 품목의 다른 기록</span>{sib.map((x) => <a href={`/b/${x.id}/`}><b>{x.name_ko}</b><span>{x.founded} · {x.origin}</span></a>)}</div>
+      )}
+    </aside>
+  </div>
+</Base>

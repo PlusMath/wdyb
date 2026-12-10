@@ -1,0 +1,14 @@
+---
+import { SCORE_LABELS, type ScoreKey } from '../lib/site';
+import type { Brand } from '../lib/data';
+interface Props { scores: Brand['scores']; showValue?: boolean }
+const { scores, showValue = false } = Astro.props;
+const keys = Object.keys(SCORE_LABELS) as ScoreKey[];
+---
+<div class="sc">
+  {keys.map((k) => (
+    <Fragment>
+      <span>{SCORE_LABELS[k]}</span><span class="meter"><i style={`width:${scores[k] * 20}%`}></i></span>{showValue && <span>{scores[k]}</span>}
+    </Fragment>
+  ))}
+</div>

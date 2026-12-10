@@ -1,0 +1,17 @@
+---
+import TierTag from './TierTag.astro';
+import MadeInBar from './MadeInBar.astro';
+import { countryName } from '../lib/countries';
+import { colorVars, homeCount, keepsHome, recNo, type Brand, type Category } from '../lib/data';
+interface Props { brand: Brand; category: Category }
+const { brand: b, category } = Astro.props;
+---
+<a class="card" href={`/b/${b.id}/`} data-id={b.id} data-tier={b.tier} data-home={keepsHome(b) ? '1' : '0'} data-founded={b.founded} data-ko={b.name_ko}>
+  <div class="plate" style={colorVars(category)}><span class="t">{recNo(b)}</span><span class="y">{b.founded}</span><span class="c">{b.origin}</span></div>
+  <div class="body">
+    <div><TierTag tier={b.tier} /></div>
+    <h3>{b.name}<small>{b.name_ko} · {countryName(b.origin)} {b.city}</small></h3>
+    <p>{b.summary}</p>
+    <div class="lines"><div class="lbl"><span>라인별 생산</span><span>본국 {homeCount(b)}/{b.lines.length}</span></div><MadeInBar brand={b} /></div>
+  </div>
+</a>

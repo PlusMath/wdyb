@@ -1,0 +1,37 @@
+# Red Wing (레드윙) — 샘플 데이터 (prototype-v3에서 옮김). 게시 전 출처 검수 필요.
+# korea: 비어 있는 항목은 화면에 '확인 필요'로 표시됩니다.
+record_no: 12
+name: Red Wing
+name_ko: 레드윙
+founded: 1905
+origin: US
+city: 미네소타 레드윙
+tier: heritage
+categories:
+  - boots
+owner: 창업 가문 경영
+summary: 미네소타의 작업화 브랜드. Heritage 라인은 굿이어 웰트 제법이라 창갈이를 하며 오래 신을 수 있습니다.
+lines:
+  - name: Heritage 라인
+    made_in: US
+    note: 미네소타 생산
+  - name: 작업화 일부 라인
+    made_in: MIX
+    note: 확인 필요
+ownership_history:
+  - year: 1905
+    event: 미네소타 레드윙에서 창립
+good:
+  - 창갈이하며 10년 이상 신을 부츠를 찾는 분
+caution:
+  - Heritage 외 라인은 생산국 별도 확인
+korea: {}
+scores:
+  history: 5
+  transparency: 4
+  durability: 5
+  service: 3
+sources:
+  - url: https://www.redwingheritage.com/
+    note: 공식 사이트
+last_verified: 2026-12-10

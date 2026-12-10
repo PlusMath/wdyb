@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import TierTag from '../../components/TierTag.astro';
+import CountryChip from '../../components/CountryChip.astro';
+import Legend from '../../components/Legend.astro';
+import ScoreMeters from '../../components/ScoreMeters.astro';
+import { TIERS, TIER_KEYS } from '../../lib/site';
+import { countryName } from '../../lib/countries';
+import { brandsIn, colorVars, getActiveCategories, getBrands, keepsHome, pad2, type Category } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const cats = await getActiveCategories();
+  return cats.map((c) => ({ params: { id: c.id }, props: { category: c } }));
+}
+interface Props { category: Category }
+const { category: c } = Astro.props;
+const cats = await getActiveCategories();
+const brands = await getBrands();
+const all = brandsIn(brands, c.id).sort((a, b) => a.founded - b.founded);
+const oldest = Math.min(...all.map((b) => b.founded));
+const homeMain = all.filter(keepsHome).length;
+const idx = cats.findIndex((x) => x.id === c.id);
+const guide = c.guide ?? { how: [], avoid: [] };
+const opts = {
+  tier: [['all', '전체'], ...TIER_KEYS.map((t) => [t, TIERS[t].label])],
+  home: [['false', '전체'], ['true', '주력 라인을 본국에서']],
+  sort: [['founded', '창립 연도순'], ['name', '가나다순']],
+} as const;
+const defaults: Record<string, string> = { tier: 'all', home: 'false', sort: 'founded', view: 'cards' };
+---
+<Base title={c.name} description={`${c.name}(${c.en}) — 오래 쓸 브랜드 ${all.length}곳의 라인별 제조국·소유권 기록.`} nav="cat">
+  <section class="cat-band" style={colorVars(c)}><div class="wrap">
+    <div><div class="crumb"><a href="/">아카이브</a> / 품목 {pad2(idx + 1)}</div>
+      <h1>{c.name}</h1><div class="en">{c.en}</div></div>
+    <dl><dt>기록한 브랜드</dt><dd>{all.length}개</dd><dt>가장 오래된 창립</dt><dd>{oldest}년</dd><dt>주력 라인 본국 생산</dt><dd>{homeMain} / {all.length}</dd></dl>
+  </div></section>
+  <div class="wrap cat-body" id="cat" data-total={all.length}>
+    <aside class="side" aria-label="필터">
+      <div class="fgrp"><span class="lbl">등급</span><div class="opts">{opts.tier.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.tier === v)} data-k="tier" data-v={v}>{l}</button>)}</div></div>
+      <div class="fgrp"><span class="lbl">생산</span><div class="opts">{opts.home.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.home === v)} data-k="home" data-v={v}>{l}</button>)}</div></div>
+      <div class="fgrp"><span class="lbl">정렬</span><div class="opts">{opts.sort.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.sort === v)} data-k="sort" data-v={v}>{l}</button>)}</div></div>
+      <div class="guide"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
+        <h3>피해야 할 신호</h3><ul class="avoid">{guide.avoid.map((x) => <li>{x}</li>)}</ul></div>
+    </aside>
+    <div>
+      <div class="toolbar"><span class="cnt"><b data-cnt>{all.length}</b>개 브랜드<span data-total-note hidden> <span style="color:var(--muted);font-size:13px">/ 전체 {all.length}</span></span></span>
+        <div class="opts" style="display:flex;gap:16px"><button type="button" class="opt" aria-pressed="true" data-k="view" data-v="cards">카드</button><button type="button" class="opt" aria-pressed="false" data-k="view" data-v="table">비교표</button></div></div>
+
+      <div data-view="cards">
+        {TIER_KEYS.map((t) => {
+          const rows = all.filter((b) => b.tier === t);
+          if (!rows.length) return null;
+          return (
+            <div class="tier-group" data-tier-group={t}>
+              <div class="tier-h"><h2>{TIERS[t].label}</h2><p>{TIERS[t].desc}</p></div>
+              <div class="cards">{rows.map((b) => <BrandCard brand={b} category={c} />)}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div data-view="table" hidden>
+        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>라인별 생산지</th><th class="hide-m">등급</th><th class="hide-m">평가(샘플)</th></tr></thead><tbody>
+          {all.map((b) => (
+            <tr class="r" data-href={`/b/${b.id}/`} data-id={b.id} data-tier={b.tier} data-home={keepsHome(b) ? '1' : '0'} data-founded={b.founded} data-ko={b.name_ko}>
+              <td><a class="bn" href={`/b/${b.id}/`}>{b.name}<small>{b.name_ko}</small></a></td>
+              <td class="yr">{b.founded}</td><td class="hide-m">{countryName(b.origin)}</td>
+              <td><div class="ln">{b.lines.map((l) => <div><span>{l.name}</span><CountryChip code={l.made_in} origin={b.origin} /></div>)}</div></td>
+              <td class="hide-m"><TierTag tier={b.tier} /></td>
+              <td class="hide-m"><ScoreMeters scores={b.scores} /></td>
+            </tr>
+          ))}
+        </tbody></table>
+        <div style="margin-top:14px"><Legend /></div>
+      </div>
+
+      <div class="empty" data-empty hidden><b>조건에 맞는 브랜드가 없습니다.</b>왼쪽 필터를 바꾸거나 ‘전체’로 되돌려 보세요.</div>
+
+      <div class="guide m"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
+        <h3>피해야 할 신호</h3><ul class="avoid">{guide.avoid.map((x) => <li>{x}</li>)}</ul></div>
+      <nav class="others" aria-label="다른 품목"><span class="lbl" style="margin-right:8px">다른 품목</span>{cats.filter((x) => x.id !== c.id).map((x) => <a href={`/c/${x.id}/`} style={colorVars(x)}>{x.name}</a>)}</nav>
+    </div>
+  </div>
+</Base>
+
+<script>
+  /* 품목 페이지: 등급·생산 필터, 정렬, 카드/비교표 전환 (서버에서 모두 그려 둔 항목을 숨기고 순서만 바꿉니다) */
+  const root = document.getElementById('cat');
+  if (root) {
+    const total = Number(root.dataset.total);
+    const state: Record<string, string> = { tier: 'all', home: 'false', sort: 'founded', view: 'cards' };
+    const q = <T extends Element>(s: string) => [...root.querySelectorAll<T & HTMLElement>(s)];
+    const matches = (el: HTMLElement) =>
+      (state.tier === 'all' || el.dataset.tier === state.tier) && (state.home !== 'true' || el.dataset.home === '1');
+    const cmp = (a: HTMLElement, b: HTMLElement) =>
+      state.sort === 'name'
+        ? (a.dataset.ko ?? '').localeCompare(b.dataset.ko ?? '', 'ko')
+        : Number(a.dataset.founded) - Number(b.dataset.founded);
+
+    function apply() {
+      q<HTMLElement>('.opt[data-k]').forEach((o) => o.setAttribute('aria-pressed', String(state[o.dataset.k!] === o.dataset.v)));
+      // 카드
+      q<HTMLElement>('.cards').forEach((grid) => {
+        const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+        cards.sort(cmp).forEach((el) => { el.hidden = !matches(el); grid.appendChild(el); });
+      });
+      q<HTMLElement>('[data-tier-group]').forEach((g) => { g.hidden = !g.querySelector('.card:not([hidden])'); });
+      // 비교표
+      const tbody = root.querySelector('table.cmp tbody');
+      if (tbody) {
+        const rows = [...tbody.querySelectorAll<HTMLElement>('tr.r')];
+        rows.sort(cmp).forEach((el) => { el.hidden = !matches(el); tbody.appendChild(el); });
+      }
+      const shown = q<HTMLElement>('tr.r').filter((r) => !r.hidden).length;
+      root.querySelector('[data-cnt]')!.textContent = String(shown);
+      (root.querySelector('[data-total-note]') as HTMLElement).hidden = shown === total;
+      (root.querySelector('[data-empty]') as HTMLElement).hidden = shown > 0;
+      (root.querySelector('[data-view="cards"]') as HTMLElement).hidden = !shown || state.view !== 'cards';
+      (root.querySelector('[data-view="table"]') as HTMLElement).hidden = !shown || state.view !== 'table';
+    }
+
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const o = t.closest<HTMLElement>('.opt[data-k]');
+      if (o) { state[o.dataset.k!] = o.dataset.v!; apply(); return; }
+      const r = t.closest<HTMLElement>('tr.r');
+      if (r && !t.closest('a')) location.href = r.dataset.href!;
+    });
+    apply();
+  }
+</script>

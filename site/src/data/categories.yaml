@@ -1,0 +1,94 @@
+# 품목 목록. status: active(기록 중) | soon(준비 중). color.cc = 배경색, color.ct = 글자색
+- id: knife
+  order: 1
+  status: active
+  name: 식칼
+  en: Kitchen Knives
+  color:
+    cc: "#b9c2c3"
+    ct: "#171614"
+  guide:
+    how:
+      - 단조(forged)인지 프레스(stamped)인지 확인
+      - 강재 이름과 경도(HRC)를 공개하는지
+      - 같은 브랜드라도 라인마다 생산지가 다름
+    avoid:
+      - 강재·생산지 표기가 없는 세트 상품
+      - 브랜드명과 비슷한 이름의 유사 로고
+- id: castiron
+  order: 2
+  status: active
+  name: 무쇠·주물 냄비
+  en: Cast Iron
+  color:
+    cc: "#2a2522"
+    ct: "#f3efe6"
+  guide:
+    how:
+      - 법랑 코팅인지 시즈닝 무쇠인지 먼저 정하기
+      - 주물 라인과 스톤웨어·스테인리스 라인을 구분
+      - 보증 조건(평생/기간)을 라인별로 확인
+    avoid:
+      - 제조국이 상자에만 있고 본체에 없는 제품
+- id: tools
+  order: 3
+  status: active
+  name: 수공구
+  en: Hand Tools
+  color:
+    cc: "#c9962e"
+    ct: "#171614"
+  guide:
+    how:
+      - 공구강 종류와 경도 표기
+      - 개별 부품·수리 서비스 여부
+    avoid:
+      - 브랜드 없이 세트 개수만 강조하는 공구 세트
+- id: pen
+  order: 4
+  status: active
+  name: 필기구
+  en: Writing Instruments
+  color:
+    cc: "#22344d"
+    ct: "#eef0f2"
+  guide:
+    how:
+      - 닙(펜촉) 교체·수리가 가능한지
+      - 잉크 방식(카트리지·컨버터) 호환성
+    avoid:
+      - 정식 수입품과 병행 수입품의 AS 차이를 모르고 구매
+- id: boots
+  order: 5
+  status: active
+  name: 워크부츠
+  en: Work Boots
+  color:
+    cc: "#6b3d27"
+    ct: "#f6eee6"
+  guide:
+    how:
+      - 굿이어 웰트 등 창갈이 가능한 제법인지
+      - 같은 모델도 생산 라인별 제조국 확인
+    avoid:
+      - ‘영국 브랜드’라는 말만 보고 영국 생산이라고 짐작하기
+- id: frypan
+  order: 6
+  status: soon
+  name: 프라이팬
+- id: umbrella
+  order: 7
+  status: soon
+  name: 우산
+- id: linen
+  order: 8
+  status: soon
+  name: 수건·침구
+- id: outdoor
+  order: 9
+  status: soon
+  name: 아웃도어 의류
+- id: watch
+  order: 10
+  status: soon
+  name: 손목시계

@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, SITE_DESC } from '../lib/site';
+interface Props {
+  title?: string;
+  description?: string;
+  nav?: 'home' | 'cat' | 'criteria' | '';
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+}
+const { title, description = SITE_DESC, nav = '', ogType = 'website', ogImage } = Astro.props;
+const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — 오래 쓸 브랜드 아카이브`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <meta name="generator" content={Astro.generator}>
+  {canonical && <link rel="canonical" href={canonical}>}
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  {canonical && <meta property="og:url" content={canonical}>}
+  {ogImage && <meta property="og:image" content={ogImage}>}
+  <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="notice"><div class="wrap"><b>DRAFT · ASTRO</b><span>Astro 빌드 화면입니다. 브랜드 정보는 구성을 보여 주기 위한 샘플이며 게시 전 출처 검수가 필요합니다. ‘확인 필요’는 아직 조사하지 않은 칸입니다.</span></div></div>
+  <Header nav={nav} />
+  <main>
+    <div id="app"><slot /></div>
+    <div id="search-app" hidden aria-live="polite"></div>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/search';
+  </script>
+</body>
+</html>

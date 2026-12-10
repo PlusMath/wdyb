@@ -1,0 +1,7 @@
+---
+import { countryName, chipText } from '../lib/countries';
+import { kind } from '../lib/data';
+interface Props { code: string; origin: string }
+const { code, origin } = Astro.props;
+---
+<span class={`cc ${kind(code, origin)}`} title={countryName(code)}>{chipText(code)}</span>
