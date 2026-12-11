@@ -4,7 +4,7 @@
 라인별 제조국, 소유 이력, 출처와 최종 확인일을 함께 적습니다.
 
 - 화면 설계 원본: `../prototype/prototype-v3.html` (스타일은 `src/styles/global.css` 로 그대로 옮김)
-- 지금 들어 있는 브랜드 12개는 **샘플 데이터**입니다. 게시 전 출처 검수가 필요합니다.
+- 브랜드 12개(`review: verified`)는 **샘플 데이터**이고, 80개(`review: unverified`, ‘검수 전’)는 `../research/brand-candidates.json` 1차 조사에서 옮긴 기록입니다. 모두 게시 전 출처 검수가 필요합니다.
 
 ## 실행
 
@@ -64,11 +64,20 @@ site/
    `id`는 영문 소문자·숫자·하이픈(예: `red-wing`)이며 그대로 주소 `/b/red-wing/` 가 됩니다.
 2. 필수 칸: `record_no`(기존 마지막 + 1), `name`, `name_ko`, `founded`, `origin`, `city`, `tier`,
    `categories`, `owner`, `summary`, `lines`(1개 이상), `ownership_history`, `good`, `caution`,
-   `scores`(1~5), `sources`(1개 이상), `last_verified`.
+   `sources`(1개 이상).
+   검수를 마친 기록(`review: verified`, 기본값)은 `scores`(1~5)와 `last_verified` 도 필요합니다.
    선택 칸: `korea`(비우면 '확인 필요'), `photos`.
+   `founded` 는 출처로 확인되지 않았으면 `null` 입니다(화면에는 ‘—’).
 3. **제조국은 라인마다** 적습니다. 첫 번째 라인이 주력 라인이며, 품목 페이지의 ‘주력 라인을 본국에서’ 필터가 이 줄을 봅니다.
-   나라 코드가 `countries.ts` 에 없으면 먼저 추가하세요. 여러 나라·미확인은 `MIX`, 아시아 여러 나라는 `ASIA`.
+   나라 코드가 `countries.ts` 에 없으면 먼저 추가하세요. 여러 나라는 `MIX`, 아시아 여러 나라는 `ASIA`, 출처로 확인하지 못했으면 `UNK`(화면에 ‘?’ 칩).
 4. `npm run dev` 로 확인 → `npm run build` 가 오류 없이 끝나면 완료.
+
+### 검수 상태 (`review`)
+- `unverified` = **검수 전**. 1차 조사 결과를 그대로 옮긴 기록입니다. `researched`(조사일)가 필요하고 `scores`·`last_verified` 는 비워 둡니다.
+  화면에는 ‘검수 전’ 표시, 제안 등급 표시, 검수 때 확인할 항목(`to_verify`)과 조사 메모(`research_note`)가 나옵니다.
+  1차 조사에서 나온 국내 판매·AS 메모는 `korea.note` 에 둡니다(정식 수입원·AS 칸에 섞어 넣지 않음).
+- 출처 원문을 하나씩 맞춰 보고 평판을 조사한 뒤 `review: verified` 로 바꾸고 `last_verified`, `scores`, 필요하면 `good`/`caution` 을 채웁니다. `researched`, `to_verify` 는 정리합니다.
+- 홈의 창립 연도 축은 검수를 마친 기록만 그립니다. 품목 페이지에서는 ‘검수 완료만’ 필터로 걸러 볼 수 있습니다.
 
 ### 출처 규칙
 - 출처가 없는 사실은 싣지 않습니다. 모든 브랜드는 `sources` 가 최소 1개 있어야 빌드됩니다.
@@ -97,7 +106,9 @@ site/
 
 ## TODO
 
+- 검수 전 80개: 출처 원문 대조 → `review: verified` 전환 (브랜드마다 `to_verify` 목록 참고)
 - 실제 출처 검수 후 샘플 표시(고지 띠, ‘평가 · 샘플’) 정리
+- 새로 활성화한 품목 5개(냄비·프라이팬, 우산, 수건·침구, 아웃도어 의류, 손목시계)에는 `guide`(고를 때 볼 것/피해야 할 신호)가 아직 없음
 - 전문 검색이 필요해지면 Pagefind 도입 검토 (`npx pagefind --site dist` 를 build 뒤에 실행). 지금은 빌드 때 만든 JSON 색인으로 이름·품목·나라만 찾습니다.
 - OG 이미지(사진 없는 브랜드용 공용 이미지) 만들기
 - `astro check`(타입 검사) 도입: `npm i -D @astrojs/check typescript`

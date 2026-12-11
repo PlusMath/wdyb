@@ -1,14 +1,19 @@
 ---
 import { SCORE_LABELS, type ScoreKey } from '../lib/site';
 import type { Brand } from '../lib/data';
-interface Props { scores: Brand['scores']; showValue?: boolean }
+// scores 가 없는 기록(검수 전)은 점수 대신 '평가 전'을 보여 줍니다.
+interface Props { scores?: Brand['scores']; showValue?: boolean }
 const { scores, showValue = false } = Astro.props;
 const keys = Object.keys(SCORE_LABELS) as ScoreKey[];
 ---
-<div class="sc">
-  {keys.map((k) => (
-    <Fragment>
-      <span>{SCORE_LABELS[k]}</span><span class="meter"><i style={`width:${scores[k] * 20}%`}></i></span>{showValue && <span>{scores[k]}</span>}
-    </Fragment>
-  ))}
-</div>
+{scores ? (
+  <div class="sc">
+    {keys.map((k) => (
+      <Fragment>
+        <span>{SCORE_LABELS[k]}</span><span class="meter"><i style={`width:${scores[k] * 20}%`}></i></span>{showValue && <span>{scores[k]}</span>}
+      </Fragment>
+    ))}
+  </div>
+) : (
+  <span class="no-score">평가 전</span>
+)}

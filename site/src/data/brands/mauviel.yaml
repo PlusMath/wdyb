@@ -1,0 +1,32 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 23
+name: "Mauviel"
+name_ko: "모비엘"
+founded: 1830
+origin: FR
+city: "노르망디 Villedieu-les-Poêles"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - frypan
+owner: "Mauviel 가문 (7대째)"
+summary: "1830년 창업 · 프랑스 노르망디 Villedieu-les-Poêles. 현재 소유: Mauviel 가문 (7대째)."
+lines:
+  - name: "동냄비(M'heritage 등)"
+    made_in: FR
+    note: "Villedieu-les-Poêles — 공식: 공방이 한 번도 이전하지 않음"
+ownership_history:
+  - year: 1830
+    event: "에르네스트 모비엘 공방 개업"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "스테인리스/주물 라인 생산지"
+sources:
+  - url: "https://www.mauviel.com/en/the-manufacture"
+    note: "공식 역사: 1830, 후손 경영"
+  - url: "https://mauviel.co.za/our-story"
+    note: "7대, 같은 마을(현지 판매처)"

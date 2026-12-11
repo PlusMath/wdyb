@@ -1,0 +1,35 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 52
+name: "Parker"
+name_ko: "파카"
+founded: 1888
+origin: US
+city: "위스콘신 제인스빌"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - pen
+owner: "Newell Brands"
+summary: "1888년 창업 · 미국 위스콘신 제인스빌. 현재 소유: Newell Brands."
+lines:
+  - name: "전 라인"
+    made_in: FR
+    note: "낭트 — 제인스빌·영국 뉴헤이븐 공장 폐쇄 후 낭트로 통합"
+ownership_history:
+  - year: 1888
+    event: "George S. Parker 창업"
+  - year: 1993
+    event: "Gillette 인수"
+  - year: 2000
+    event: "Newell Rubbermaid 인수"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "현재도 낭트 전량 생산인지"
+research_note: "미국 브랜드지만 현재 프랑스 생산"
+sources:
+  - url: "https://en.wikipedia.org/wiki/Parker_Pen_Company"
+    note: "1888, Gillette 1993, Newell 2000, 낭트 통합"

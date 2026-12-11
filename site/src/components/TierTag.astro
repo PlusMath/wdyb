@@ -1,6 +1,7 @@
 ---
 import { TIERS, type Tier } from '../lib/site';
-interface Props { tier: Tier }
-const { tier } = Astro.props;
+// proposed: 평판 조사 전의 제안 등급(검수 전 기록)
+interface Props { tier: Tier; proposed?: boolean }
+const { tier, proposed = false } = Astro.props;
 ---
-<span class={`tier ${tier}`}>{TIERS[tier].label}</span>
+<span class={`tier ${tier}${proposed ? ' proposed' : ''}`} title={proposed ? '평판 조사 전의 제안 등급입니다' : undefined}>{TIERS[tier].label}{proposed && <small>제안</small>}</span>

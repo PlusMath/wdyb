@@ -1,0 +1,34 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 17
+name: "MAC"
+name_ko: "맥"
+founded: 1964
+origin: JP
+city: "기후현 세키"
+tier: proven   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - knife
+owner: "MAC Corporation (확인 필요)"
+summary: "1964년 창업 · 일본 기후현 세키. 현재 소유: MAC Corporation (확인 필요)."
+lines:
+  - name: "MAC 전 라인"
+    made_in: JP
+    note: "공식: 일본 장인이 성형·조립·연마"
+ownership_history:
+  - year: 1964
+    event: "고바야시 타쓰오 창업"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "본사·공장 소재지(세키 vs 사카이)"
+sources:
+  - url: "https://www.macknife.com/pages/about-us"
+    note: "공식(미국): 일본 장인 전 공정"
+  - url: "https://okamiblades.com/pages/mac-knife"
+    note: "1964 세키 창업"
+  - url: "https://mactheknife.co.jp/en/company/"
+    note: "회사 개요: 주소가 오사카 사카이로 표기 – 세키/사카이 관계 확인 필요"

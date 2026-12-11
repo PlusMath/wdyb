@@ -1,0 +1,36 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 88
+name: "Hamilton"
+name_ko: "해밀턴"
+founded: 1892
+origin: US
+city: "펜실베이니아 랭커스터 → 스위스 비엘"
+tier: proven   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - watch
+owner: "Swatch Group"
+summary: "1892년 창업 · 미국 펜실베이니아 랭커스터 → 스위스 비엘. 현재 소유: Swatch Group."
+lines:
+  - name: "Khaki 등 전 라인"
+    made_in: CH
+    note: ""
+ownership_history:
+  - year: 1892
+    event: "창업"
+  - year: 1966
+    event: "스위스 Buren 인수"
+  - year: 1969
+    event: "미국 생산 종료, 스위스 이전"
+  - year: 1974
+    event: "SSIH(현 Swatch Group)에 매각"
+good: []
+caution: []
+korea: {}
+to_verify: []
+research_note: "'미국 헤리티지'지만 현재 스위스 제조"
+sources:
+  - url: "https://en.wikipedia.org/wiki/Hamilton_Watch_Company"
+    note: "1969 미국 생산 종료, 1974 SSIH"

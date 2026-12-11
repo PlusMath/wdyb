@@ -16,7 +16,7 @@ const brands = defineCollection({
     record_no: z.number().int().positive(),
     name: z.string().min(1),
     name_ko: z.string().min(1),
-    founded: z.number().int(),
+    founded: z.number().int().nullable(), // 출처로 확인되지 않았으면 null
     origin: country,
     city: z.string(),
     tier: z.enum(['heritage', 'proven', 'value']),
@@ -27,7 +27,7 @@ const brands = defineCollection({
       .array(z.object({ name: z.string(), made_in: country, note: z.string() }))
       .min(1),
     ownership_history: z.array(
-      z.object({ year: z.union([z.number().int(), z.literal('현재')]), event: z.string() }),
+      z.object({ year: z.union([z.number().int(), z.literal('현재'), z.literal('연도 미상')]), event: z.string() }),
     ),
     good: z.array(z.string()),
     caution: z.array(z.string()),
@@ -37,10 +37,11 @@ const brands = defineCollection({
         as_center: z.string().optional(),
         authenticity: z.string().optional(),
         community: z.string().optional(),
+        note: z.string().optional(), // 1차 조사에서 나온 국내 판매·AS 메모(출처 대조 전)
       })
       .nullish()
       .transform((v) => v ?? {}),
-    scores: z.object({ history: score, transparency: score, durability: score, service: score }),
+    scores: z.object({ history: score, transparency: score, durability: score, service: score }).optional(),
     sources: z.array(z.object({ url: z.url(), note: z.string() })).min(1),
     photos: z
       .array(
@@ -56,7 +57,19 @@ const brands = defineCollection({
         }),
       )
       .optional(),
-    last_verified: z.coerce.date(),
+    last_verified: z.coerce.date().optional(),
+    /** 검수 상태. unverified = 1차 조사 결과(출처 원문 대조 전). 기본값은 verified */
+    review: z.enum(['verified', 'unverified']).default('verified'),
+    researched: z.coerce.date().optional(), // 1차 조사일 (unverified 에 필수)
+    to_verify: z.array(z.string()).default([]), // 검수 때 확인할 항목
+    research_note: z.string().optional(), // 조사자 메모
+  }).superRefine((b, ctx) => {
+    if (b.review === 'verified') {
+      if (!b.scores) ctx.addIssue({ code: 'custom', path: ['scores'], message: 'review: verified 기록에는 scores 가 필요합니다' });
+      if (!b.last_verified) ctx.addIssue({ code: 'custom', path: ['last_verified'], message: 'review: verified 기록에는 last_verified 가 필요합니다' });
+    } else if (!b.researched) {
+      ctx.addIssue({ code: 'custom', path: ['researched'], message: 'review: unverified 기록에는 researched(조사일)가 필요합니다' });
+    }
   }),
 });
 

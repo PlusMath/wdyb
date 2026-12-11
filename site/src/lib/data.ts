@@ -49,7 +49,7 @@ export async function validateRefs(): Promise<void> {
 export const recNo = (b: Pick<Brand, 'record_no'>) => 'HB-' + String(b.record_no).padStart(3, '0');
 export const brandsIn = (brands: Brand[], cid: string) => brands.filter((b) => b.categories.includes(cid));
 export const kind = (m: string, origin: string): MadeInKind =>
-  m === origin ? 'home' : m === 'MIX' || m === 'ASIA' ? 'mix' : 'away';
+  m === origin ? 'home' : m === 'MIX' || m === 'ASIA' || m === 'UNK' ? 'mix' : 'away';
 export const KIND_LABEL: Record<MadeInKind, string> = {
   home: '본국 생산',
   away: '본국 외 생산',
@@ -59,6 +59,15 @@ export const homeCount = (b: Brand) => b.lines.filter((l) => l.made_in === b.ori
 /** 첫 번째(주력) 라인을 본국에서 만드는가 */
 export const keepsHome = (b: Brand) => b.lines[0]?.made_in === b.origin;
 export const isTodo = (s: string | undefined) => !s || /확인 필요/.test(s);
+
+/** 검수 상태: verified = 출처 대조를 마친 기록, unverified = 1차 조사 결과('검수 전') */
+export const isVerified = (b: Pick<Brand, 'review'>) => b.review === 'verified';
+/** 창립 연도 표시. 출처로 확인되지 않았으면 '—' */
+export const foundedText = (y: number | null) => (y == null ? '—' : String(y));
+/** 정렬용 창립 연도. 미확인은 맨 뒤 */
+export const foundedSort = (y: number | null) => y ?? 9999;
+/** 주력(첫 번째) 라인의 생산국이 확인됐는가 */
+export const mainKnown = (b: Brand) => !!b.lines[0] && b.lines[0].made_in !== 'UNK';
 
 const DEFAULT_COLOR = { cc: '#ccc', ct: '#171614' };
 export const colorVars = (c: Category | undefined) => {

@@ -1,0 +1,31 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 90
+name: "Orient"
+name_ko: "오리엔트"
+founded: 1950
+origin: JP
+city: ""
+tier: value   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - watch
+owner: "Seiko Epson (2009 자회사화)"
+summary: "1950년 창업 · 일본. 현재 소유: Seiko Epson (2009 자회사화)."
+lines:
+  - name: "Orient/Orient Star"
+    made_in: MIX
+    note: "주로 일본 (무브먼트: 아키타 엡손)"
+ownership_history:
+  - year: 1950
+    event: "독립 시계사로 설립"
+  - year: 2009
+    event: "Epson 자회사"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "https://en.wikipedia.org/wiki/Orient_Watch"
+    note: "1950, Epson, 아키타 무브먼트"

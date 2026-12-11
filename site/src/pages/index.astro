@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CountryChip from '../components/CountryChip.astro';
 import { FEATURED_BRAND } from '../lib/site';
-import { brandsIn, colorVars, getActiveCategories, getBrands, getCategories, getFacts, recNo, validateRefs, pad2 } from '../lib/data';
+import { brandsIn, colorVars, getBrands, getCategories, getFacts, isVerified, recNo, validateRefs, pad2 } from '../lib/data';
 
 await validateRefs();
 const brands = await getBrands();
@@ -14,14 +14,17 @@ const dm = brands.find((b) => b.id === FEATURED_BRAND)!;
 
 const covers = cats.map((c, i) => {
   const list = brandsIn(brands, c.id);
-  return { c, i, count: list.length, oldest: Math.min(...list.map((b) => b.founded)) };
+  const years = list.map((b) => b.founded).filter((y): y is number => y != null);
+  return { c, i, count: list.length, unrev: list.filter((b) => !isVerified(b)).length, oldest: years.length ? Math.min(...years) : null };
 });
+const unrevTotal = brands.filter((b) => !isVerified(b)).length;
 const lead = facts.find((f) => f.featured) ?? facts[0];
 const rest = facts.filter((f) => f !== lead);
 
-const years = [...brands].sort((a, b) => a.founded - b.founded);
+// 연표는 검수를 마친 기록만 그립니다. 검수 전 기록은 품목 페이지에서 봅니다.
+const years = brands.filter((b) => isVerified(b) && b.founded != null).sort((a, b) => a.founded! - b.founded!);
 const Y0 = 1700, Y1 = 2030;
-const pct = (y: number) => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2);
+const pct = (y: number | null) => y == null ? '0' : ((y - Y0) / (Y1 - Y0) * 100).toFixed(2);
 const lanes = [40, 96, 152, 208]; // 꽂이 높이(px) — 가까운 연도끼리 겹치지 않게 엇갈림
 const ticks = [1700, 1750, 1800, 1850, 1900, 1950, 2000];
 ---
@@ -51,16 +54,17 @@ const ticks = [1700, 1750, 1800, 1850, 1900, 1950, 2000];
 
   <div class="shelf-h"><h2>품목</h2><span class="lbl">{cats.length}개 품목 기록 중 · {soon.length}개 준비 중</span></div>
   <div class="shelf">
-    {covers.map(({ c, i, count, oldest }) => (
+    {covers.map(({ c, i, count, unrev, oldest }) => (
       <a class="cover" href={`/c/${c.id}/`} style={colorVars(c)}>
         <span class="no">{pad2(i + 1)} / {(c.en ?? '').toUpperCase()}</span>
-        <span class="yr"><small>가장 오래된 기록</small>{oldest}</span>
+        <span class="yr"><small>가장 오래된 기록</small>{oldest ?? '—'}</span>
         <span class="nm">{c.name}</span>
-        <span class="en"><span>{count}개 브랜드</span><span>→</span></span>
+        <span class="en"><span>{count}개 브랜드{unrev > 0 && <Fragment> · 검수 전 {unrev}</Fragment>}</span><span>→</span></span>
       </a>
     ))}
   </div>
-  <div class="soon-row"><span class="lbl" style="margin-right:6px">준비 중</span>{soon.map((s) => <span class="s">{s.name}</span>)}</div>
+  {soon.length > 0 && <div class="soon-row"><span class="lbl" style="margin-right:6px">준비 중</span>{soon.map((s) => <span class="s">{s.name}</span>)}</div>}
+  {unrevTotal > 0 && <p class="rv-note"><span class="rv">검수 전</span> {unrevTotal}개 브랜드는 1차 조사 결과로, 출처 원문 대조를 마치면 표시를 뗍니다. 등급은 제안값이고 평가 점수는 아직 없습니다.</p>}
 
   <section class="news" aria-label="제조국·소유권 팩트체크">
     <div class="lead"><span class="lbl">제조국·소유권 팩트체크</span>
@@ -78,7 +82,7 @@ const ticks = [1700, 1750, 1800, 1850, 1900, 1950, 2000];
   </section>
 
   <section class="axis-sec">
-    <header><h2>창립 연도로 본 아카이브</h2>
+    <header><h2>창립 연도로 본 아카이브<small class="axis-note">검수를 마친 기록만 표시</small></h2>
       <div class="legend"><span><i style="background:var(--oxide);width:9px;height:9px;border-radius:50%"></i>헤리티지</span><span><i style="background:var(--moss);width:9px;height:9px;border-radius:50%"></i>검증된 강자</span><span><i style="background:var(--ochre);width:9px;height:9px;border-radius:50%"></i>합리적 대안</span></div></header>
     <div class="axis-wrap"><div class="axis"><div class="base"></div>
       {ticks.map((y) => <span class="tick" style={`left:${pct(y)}%`}>{y}</span>)}

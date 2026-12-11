@@ -1,0 +1,35 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 77
+name: "Barbour"
+name_ko: "바버"
+founded: 1894
+origin: GB
+city: "사우스실즈"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - outdoor
+owner: "Barbour 가문 (5대 가족기업)"
+summary: "1894년 창업 · 영국 사우스실즈. 현재 소유: Barbour 가문 (5대 가족기업)."
+lines:
+  - name: "클래식 왁스재킷(Bedale·Beaufort 등)"
+    made_in: GB
+    note: "사우스실즈(Simonside) — 위키"
+  - name: "기타 제품"
+    made_in: MIX
+    note: "영국 외 — 위키: some other products manufactured outside the UK"
+ownership_history:
+  - year: 1894
+    event: "John Barbour 창업"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "영국산 모델 목록"
+sources:
+  - url: "https://en.wikipedia.org/wiki/Barbour_(company)"
+    note: "1894, 왁스재킷 사우스실즈 생산, 기타 해외"
+  - url: "https://barbour.com/us/our-history.html"
+    note: "공식: 5th generation family-owned"

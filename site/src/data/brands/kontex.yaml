@@ -1,0 +1,33 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 65
+name: "Kontex"
+name_ko: "콘텍스"
+founded: 1934
+origin: JP
+city: "에히메현 이마바리"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - linen
+owner: "コンテックス株式会社"
+summary: "1934년 창업 · 일본 에히메현 이마바리. 현재 소유: コンテックス株式会社."
+lines:
+  - name: "이마바리 타월"
+    made_in: JP
+    note: "이마바리"
+ownership_history:
+  - year: 1934
+    event: "곤도 소이치 타월 공장 설립"
+  - year: 1951
+    event: "'콘텍스' 상표 등록"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "http://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-18801536-1404.pdf"
+    note: "연혁표(1934 설립, 1951 상표)"
+  - url: "https://www.barijob.jp/company/kontex.html"
+    note: "1951 자사 브랜드"

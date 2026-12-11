@@ -40,7 +40,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="notice"><div class="wrap"><b>DRAFT · ASTRO</b><span>Astro 빌드 화면입니다. 브랜드 정보는 구성을 보여 주기 위한 샘플이며 게시 전 출처 검수가 필요합니다. ‘확인 필요’는 아직 조사하지 않은 칸입니다.</span></div></div>
+  <div class="notice"><div class="wrap"><b>DRAFT · ASTRO</b><span>Astro 빌드 화면입니다. 브랜드 정보는 게시 전 출처 검수가 필요합니다. ‘검수 전’ 표시는 1차 조사 결과이고, ‘확인 필요’는 아직 확인하지 못한 칸입니다.</span></div></div>
   <Header nav={nav} />
   <main>
     <div id="app"><slot /></div>

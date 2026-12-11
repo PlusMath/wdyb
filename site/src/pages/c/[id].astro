@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import BrandCard from '../../components/BrandCard.astro';
 import TierTag from '../../components/TierTag.astro';
+import ReviewTag from '../../components/ReviewTag.astro';
 import CountryChip from '../../components/CountryChip.astro';
 import Legend from '../../components/Legend.astro';
 import ScoreMeters from '../../components/ScoreMeters.astro';
 import { TIERS, TIER_KEYS } from '../../lib/site';
 import { countryName } from '../../lib/countries';
-import { brandsIn, colorVars, getActiveCategories, getBrands, keepsHome, pad2, type Category } from '../../lib/data';
+import { brandsIn, colorVars, foundedSort, foundedText, getActiveCategories, getBrands, isVerified, keepsHome, mainKnown, pad2, type Category } from '../../lib/data';
 
 export async function getStaticPaths() {
   const cats = await getActiveCategories();
@@ -17,31 +18,37 @@ interface Props { category: Category }
 const { category: c } = Astro.props;
 const cats = await getActiveCategories();
 const brands = await getBrands();
-const all = brandsIn(brands, c.id).sort((a, b) => a.founded - b.founded);
-const oldest = Math.min(...all.map((b) => b.founded));
-const homeMain = all.filter(keepsHome).length;
+const all = brandsIn(brands, c.id).sort((a, b) => foundedSort(a.founded) - foundedSort(b.founded));
+const years = all.map((b) => b.founded).filter((y): y is number => y != null);
+const oldest = years.length ? Math.min(...years) : null;
+const knownMain = all.filter(mainKnown);
+const homeMain = knownMain.filter(keepsHome).length;
+const unrevCount = all.filter((b) => !isVerified(b)).length;
 const idx = cats.findIndex((x) => x.id === c.id);
 const guide = c.guide ?? { how: [], avoid: [] };
+const hasGuide = guide.how.length > 0 || guide.avoid.length > 0;
 const opts = {
   tier: [['all', '전체'], ...TIER_KEYS.map((t) => [t, TIERS[t].label])],
   home: [['false', '전체'], ['true', '주력 라인을 본국에서']],
+  review: [['all', '전체'], ['verified', '검수 완료만']],
   sort: [['founded', '창립 연도순'], ['name', '가나다순']],
 } as const;
-const defaults: Record<string, string> = { tier: 'all', home: 'false', sort: 'founded', view: 'cards' };
+const defaults: Record<string, string> = { tier: 'all', home: 'false', review: 'all', sort: 'founded', view: 'cards' };
 ---
 <Base title={c.name} description={`${c.name}(${c.en}) — 오래 쓸 브랜드 ${all.length}곳의 라인별 제조국·소유권 기록.`} nav="cat">
   <section class="cat-band" style={colorVars(c)}><div class="wrap">
     <div><div class="crumb"><a href="/">아카이브</a> / 품목 {pad2(idx + 1)}</div>
       <h1>{c.name}</h1><div class="en">{c.en}</div></div>
-    <dl><dt>기록한 브랜드</dt><dd>{all.length}개</dd><dt>가장 오래된 창립</dt><dd>{oldest}년</dd><dt>주력 라인 본국 생산</dt><dd>{homeMain} / {all.length}</dd></dl>
+    <dl><dt>기록한 브랜드</dt><dd>{all.length}개</dd><dt>가장 오래된 창립</dt><dd>{oldest == null ? '확인 필요' : `${oldest}년`}</dd><dt>주력 라인 본국 생산</dt><dd>{homeMain} / {knownMain.length}</dd>{all.length > knownMain.length && <Fragment><dt>주력 생산지 미확인</dt><dd>{all.length - knownMain.length}개</dd></Fragment>}{unrevCount > 0 && <Fragment><dt>검수 전</dt><dd>{unrevCount}개</dd></Fragment>}</dl>
   </div></section>
   <div class="wrap cat-body" id="cat" data-total={all.length}>
     <aside class="side" aria-label="필터">
       <div class="fgrp"><span class="lbl">등급</span><div class="opts">{opts.tier.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.tier === v)} data-k="tier" data-v={v}>{l}</button>)}</div></div>
       <div class="fgrp"><span class="lbl">생산</span><div class="opts">{opts.home.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.home === v)} data-k="home" data-v={v}>{l}</button>)}</div></div>
+      {unrevCount > 0 && <div class="fgrp"><span class="lbl">검수</span><div class="opts">{opts.review.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.review === v)} data-k="review" data-v={v}>{l}</button>)}</div></div>}
       <div class="fgrp"><span class="lbl">정렬</span><div class="opts">{opts.sort.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.sort === v)} data-k="sort" data-v={v}>{l}</button>)}</div></div>
-      <div class="guide"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
-        <h3>피해야 할 신호</h3><ul class="avoid">{guide.avoid.map((x) => <li>{x}</li>)}</ul></div>
+      {hasGuide && <div class="guide"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
+        <h3>피해야 할 신호</h3><ul class="avoid">{guide.avoid.map((x) => <li>{x}</li>)}</ul></div>}
     </aside>
     <div>
       <div class="toolbar"><span class="cnt"><b data-cnt>{all.length}</b>개 브랜드<span data-total-note hidden> <span style="color:var(--muted);font-size:13px">/ 전체 {all.length}</span></span></span>
@@ -61,13 +68,13 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', sort: 'fo
       </div>
 
       <div data-view="table" hidden>
-        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>라인별 생산지</th><th class="hide-m">등급</th><th class="hide-m">평가(샘플)</th></tr></thead><tbody>
+        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>라인별 생산지</th><th class="hide-m">등급</th><th class="hide-m">평가</th></tr></thead><tbody>
           {all.map((b) => (
-            <tr class="r" data-href={`/b/${b.id}/`} data-id={b.id} data-tier={b.tier} data-home={keepsHome(b) ? '1' : '0'} data-founded={b.founded} data-ko={b.name_ko}>
-              <td><a class="bn" href={`/b/${b.id}/`}>{b.name}<small>{b.name_ko}</small></a></td>
-              <td class="yr">{b.founded}</td><td class="hide-m">{countryName(b.origin)}</td>
+            <tr class:list={['r', { unrev: !isVerified(b) }]} data-href={`/b/${b.id}/`} data-id={b.id} data-tier={b.tier} data-review={b.review} data-home={keepsHome(b) ? '1' : '0'} data-founded={foundedSort(b.founded)} data-ko={b.name_ko}>
+              <td><a class="bn" href={`/b/${b.id}/`}>{b.name}<small>{b.name_ko}</small></a>{!isVerified(b) && <ReviewTag />}</td>
+              <td class="yr">{foundedText(b.founded)}</td><td class="hide-m">{countryName(b.origin)}</td>
               <td><div class="ln">{b.lines.map((l) => <div><span>{l.name}</span><CountryChip code={l.made_in} origin={b.origin} /></div>)}</div></td>
-              <td class="hide-m"><TierTag tier={b.tier} /></td>
+              <td class="hide-m"><TierTag tier={b.tier} proposed={!isVerified(b)} /></td>
               <td class="hide-m"><ScoreMeters scores={b.scores} /></td>
             </tr>
           ))}
@@ -77,8 +84,8 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', sort: 'fo
 
       <div class="empty" data-empty hidden><b>조건에 맞는 브랜드가 없습니다.</b>왼쪽 필터를 바꾸거나 ‘전체’로 되돌려 보세요.</div>
 
-      <div class="guide m"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
-        <h3>피해야 할 신호</h3><ul class="avoid">{guide.avoid.map((x) => <li>{x}</li>)}</ul></div>
+      {hasGuide && <div class="guide m"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
+        <h3>피해야 할 신호</h3><ul class="avoid">{guide.avoid.map((x) => <li>{x}</li>)}</ul></div>}
       <nav class="others" aria-label="다른 품목"><span class="lbl" style="margin-right:8px">다른 품목</span>{cats.filter((x) => x.id !== c.id).map((x) => <a href={`/c/${x.id}/`} style={colorVars(x)}>{x.name}</a>)}</nav>
     </div>
   </div>
@@ -89,10 +96,12 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', sort: 'fo
   const root = document.getElementById('cat');
   if (root) {
     const total = Number(root.dataset.total);
-    const state: Record<string, string> = { tier: 'all', home: 'false', sort: 'founded', view: 'cards' };
+    const state: Record<string, string> = { tier: 'all', home: 'false', review: 'all', sort: 'founded', view: 'cards' };
     const q = <T extends Element>(s: string) => [...root.querySelectorAll<T & HTMLElement>(s)];
     const matches = (el: HTMLElement) =>
-      (state.tier === 'all' || el.dataset.tier === state.tier) && (state.home !== 'true' || el.dataset.home === '1');
+      (state.tier === 'all' || el.dataset.tier === state.tier) &&
+      (state.home !== 'true' || el.dataset.home === '1') &&
+      (state.review === 'all' || el.dataset.review === state.review);
     const cmp = (a: HTMLElement, b: HTMLElement) =>
       state.sort === 'name'
         ? (a.dataset.ko ?? '').localeCompare(b.dataset.ko ?? '', 'ko')

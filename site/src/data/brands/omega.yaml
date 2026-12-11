@@ -1,0 +1,33 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 92
+name: "Omega"
+name_ko: "오메가"
+founded: 1848
+origin: CH
+city: "라쇼드퐁"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - watch
+owner: "Swatch Group"
+summary: "1848년 창업 · 스위스 라쇼드퐁. 현재 소유: Swatch Group."
+lines:
+  - name: "전 라인"
+    made_in: CH
+    note: "비엘 — 공식: 비엘 공장에서 전 제품 제조·검사"
+ownership_history:
+  - year: 1848
+    event: "Louis Brandt 창업"
+  - year: 1930
+    event: "Tissot과 SSIH 결성"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "https://en.wikipedia.org/wiki/Omega_SA"
+    note: "1848, Swatch 자회사"
+  - url: "https://press.omegawatches.com/omega-past-and-present-8021"
+    note: "비엘 공장 전량 제조"

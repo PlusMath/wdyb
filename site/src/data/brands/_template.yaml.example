@@ -5,7 +5,7 @@
 # 3) 모르는 칸은 지어내지 말고 '확인 필요' 라고 적거나(문자열 칸), 비워 두세요(korea 칸).
 # 이 파일(.yaml.example)은 빌드에 포함되지 않습니다.
 
-record_no: 13              # 기록 번호(HB-013). 기존 마지막 번호 + 1, 중복 불가
+record_no: 93              # 기록 번호(HB-093). 기존 마지막 번호 + 1, 중복 불가
 name: Brand Name           # 원어 이름
 name_ko: 브랜드 이름        # 한국어 표기
 founded: 1900              # 창립 연도(숫자)
@@ -68,3 +68,14 @@ sources:                   # 최소 1개. 출처 없는 사실은 싣지 않습�
 #     url: https://commons.wikimedia.org/wiki/File:...  # 원본·라이선스 페이지
 
 last_verified: 2026-12-10  # 최종 확인일(YYYY-MM-DD). 6개월 뒤가 '다음 확인'으로 표시됨
+
+# 검수 상태 — 아래 두 가지 중 하나로 쓰세요.
+#  (A) 검수 완료: 이 파일 그대로. scores 와 last_verified 가 필요합니다. (review 줄은 생략 가능, 기본값 verified)
+#  (B) 검수 전(1차 조사만 마침): 아래 줄을 쓰고 scores·last_verified 는 지웁니다.
+#      화면에 '검수 전' 표시와 제안 등급이 붙고, 점수는 '평가 전'으로 나옵니다.
+# review: unverified
+# researched: 2026-12-10       # 1차 조사일
+# to_verify:                   # 검수 때 확인할 항목
+#   - 확인할 것
+# research_note: 조사 메모(선택)
+# founded 를 출처로 확인하지 못했으면 founded: null

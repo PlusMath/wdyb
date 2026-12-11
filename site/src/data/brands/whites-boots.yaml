@@ -1,0 +1,36 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 70
+name: "White's Boots"
+name_ko: "화이츠"
+founded: 1853
+origin: US
+city: "1901년 워싱턴주 스포캔 이전"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - boots
+owner: "LaCrosse Footwear → ABC-Mart"
+summary: "1853년 창업 · 미국 1901년 워싱턴주 스포캔 이전. 현재 소유: LaCrosse Footwear → ABC-Mart."
+lines:
+  - name: "수제 부츠"
+    made_in: US
+    note: "스포캔"
+ownership_history:
+  - year: 1853
+    event: "창업(공식 SNS)"
+  - year: 1901
+    event: "스포캔 이전"
+  - year: 2014
+    event: "LaCrosse Footwear에 매각"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "1853 창업 1차 문서"
+sources:
+  - url: "https://en.wikipedia.org/wiki/White's_Boots"
+    note: "미국 수제, 2014 LaCrosse 매각"
+  - url: "https://www.facebook.com/WhitesBootsStore/posts/for-over-20-years-otto-white-researched-the-anatomy-of-the-foot-working-tireless/997063905795609/"
+    note: "1853 창업·1901 스포캔(공식 SNS)"

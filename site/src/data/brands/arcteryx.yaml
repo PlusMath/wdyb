@@ -1,0 +1,42 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 81
+name: "Arc'teryx"
+name_ko: "아크테릭스"
+founded: 1989
+origin: CA
+city: "노스밴쿠버"
+tier: proven   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - outdoor
+owner: "Amer Sports (Anta Sports 컨소시엄 2019 지배지분)"
+summary: "1989년 창업 · 캐나다 노스밴쿠버. 현재 소유: Amer Sports (Anta Sports 컨소시엄 2019 지배지분)."
+lines:
+  - name: "일부 제품(ARC'One 시설)"
+    made_in: CA
+    note: "뉴웨스트민스터 — 공식"
+  - name: "대부분 의류"
+    made_in: MIX
+    note: "중국·필리핀·베트남·방글라데시·엘살바도르·라오스·그리스 — 위키"
+ownership_history:
+  - year: 1989
+    event: "Rock Solid로 창업"
+  - year: 1991
+    event: "Arc'teryx로 개명"
+  - year: 2001
+    event: "Salomon(Adidas) 인수"
+  - year: 2005
+    event: "Amer Sports 인수"
+  - year: 2019
+    event: "Anta 컨소시엄이 Amer 지배지분"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "https://en.wikipedia.org/wiki/Arc'teryx"
+    note: "소유 변경, 생산국"
+  - url: "https://arcteryx.com/us/en/explore/supply-chain-partners/arc-one"
+    note: "공식 ARC'One 캐나다 시설"

@@ -1,0 +1,31 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 80
+name: "Patagonia"
+name_ko: "파타고니아"
+founded: 1973
+origin: US
+city: "캘리포니아 벤투라"
+tier: proven   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - outdoor
+owner: "Patagonia Purpose Trust(의결권) + Holdfast Collective(무의결권) (2022~)"
+summary: "1973년 창업 · 미국 캘리포니아 벤투라. 현재 소유: Patagonia Purpose Trust(의결권) + Holdfast Collective(무의결권) (2022~)."
+lines:
+  - name: "전 라인"
+    made_in: MIX
+    note: "16개국 공장 — 위키"
+ownership_history:
+  - year: 1973
+    event: "Yvon Chouinard 창업"
+  - year: 2022
+    event: "소유권을 신탁·비영리로 이전"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "https://en.wikipedia.org/wiki/Patagonia,_Inc."
+    note: "1973, 2022 소유권 이전, 16개국 공장"

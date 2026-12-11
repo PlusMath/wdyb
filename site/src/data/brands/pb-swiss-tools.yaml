@@ -1,0 +1,34 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 39
+name: "PB Swiss Tools"
+name_ko: "PB 스위스툴스"
+founded: 1878
+origin: CH
+city: "Wasen·Sumiswald"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - tools
+owner: "PB Swiss Tools AG (가족기업)"
+summary: "1878년 창업 · 스위스 Wasen·Sumiswald. 현재 소유: PB Swiss Tools AG (가족기업)."
+lines:
+  - name: "드라이버·육각렌치"
+    made_in: CH
+    note: "Wasen·Sumiswald — 공구마다 시리얼 번호"
+ownership_history:
+  - year: 1878
+    event: "Paul Baumann 창업"
+  - year: 1916
+    event: "PB Baumann GmbH 설립"
+  - year: 1940
+    event: "공구(드라이버) 생산 시작"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "국내 수입원"
+sources:
+  - url: "https://en.wikipedia.org/wiki/PB_Swiss_Tools"
+    note: "1878/1916, 스위스 생산, 시리얼 번호"

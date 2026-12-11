@@ -1,0 +1,35 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 22
+name: "de Buyer"
+name_ko: "드부이에"
+founded: 1830
+origin: FR
+city: "보주 Le Val-d'Ajol"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - frypan
+owner: "확인 필요"
+summary: "1830년 창업 · 프랑스 보주 Le Val-d'Ajol. 현재 소유: 확인 필요."
+lines:
+  - name: "철팬(Mineral B)·동냄비 등"
+    made_in: UNK
+    note: "프랑스 (확인 필요)"
+ownership_history:
+  - year: 1830
+    event: "Faymont 제철소 설립"
+  - year: 1867
+    event: "드부이에 가문이 생산지 인수"
+  - year: 2016
+    event: "Marlux(후추 그라인더) 인수"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "현 소유주"
+  - "라인별 생산지"
+sources:
+  - url: "https://en.wikipedia.org/wiki/De_Buyer"
+    note: "1830 창업, 1867 가문 인수, 2016 Marlux 인수"

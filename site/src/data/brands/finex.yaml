@@ -1,0 +1,31 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 33
+name: "FINEX"
+name_ko: "파이넥스"
+founded: 2012
+origin: US
+city: "오리건 포틀랜드"
+tier: proven   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - castiron
+owner: "Lodge Cast Iron (2019~)"
+summary: "2012년 창업 · 미국 오리건 포틀랜드. 현재 소유: Lodge Cast Iron (2019~)."
+lines:
+  - name: "8각 스킬릿 등"
+    made_in: US
+    note: ""
+ownership_history:
+  - year: 2012
+    event: "창업"
+  - year: 2019
+    event: "Lodge 인수"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "https://en.wikipedia.org/wiki/List_of_American_cast-iron_cookware_manufacturers"
+    note: "2012 포틀랜드, 2019 Lodge 인수"

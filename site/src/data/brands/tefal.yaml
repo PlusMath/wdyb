@@ -1,0 +1,32 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 27
+name: "Tefal"
+name_ko: "테팔"
+founded: null
+origin: FR
+city: "Rumilly 생산 거점"
+tier: value   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - frypan
+owner: "Groupe SEB (1968~)"
+summary: "프랑스 Rumilly 생산 거점 기반 (창립 연도 확인 필요). 현재 소유: Groupe SEB (1968~)."
+lines:
+  - name: "논스틱 팬"
+    made_in: MIX
+    note: "프랑스 Rumilly 공장 등 (라인별 확인 필요)"
+ownership_history:
+  - year: 1968
+    event: "Groupe SEB 소유"
+good: []
+caution: []
+korea: {}
+to_verify:
+  - "창업 연도(1956로 알려짐)"
+  - "라인별 생산지"
+research_note: "Rumilly 공장 인근 PFOA 오염 이슈(2022~2023 보도) 기록 가치 있음"
+sources:
+  - url: "https://en.wikipedia.org/wiki/Tefal"
+    note: "1968년부터 SEB 소유, Rumilly 공장, 2022-23 PFAS 오염 보도"

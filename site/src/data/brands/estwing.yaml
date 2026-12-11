@@ -1,0 +1,31 @@
+# 검수 전 — 1차 조사(research/brand-candidates.json)에서 변환한 기록입니다.
+# 출처 원문을 맞춰 본 뒤 review: verified 로 바꾸고 last_verified·scores 를 채우세요.
+review: unverified
+researched: 2026-12-10
+record_no: 40
+name: "Estwing"
+name_ko: "에스트윙"
+founded: 1923
+origin: US
+city: "일리노이 록퍼드"
+tier: heritage   # 제안 등급 — 평판 조사 후 확정
+categories:
+  - tools
+owner: "Estwing 가문 (가족기업)"
+summary: "1923년 창업 · 미국 일리노이 록퍼드. 현재 소유: Estwing 가문 (가족기업)."
+lines:
+  - name: "원피스 강철 해머·도끼"
+    made_in: US
+    note: "록퍼드 — 공식: 록퍼드에서 설계·제조"
+ownership_history:
+  - year: 1923
+    event: "Ernest O. Estwing 창업"
+good: []
+caution: []
+korea: {}
+to_verify: []
+sources:
+  - url: "https://en.wikipedia.org/wiki/Estwing"
+    note: "1923 록퍼드"
+  - url: "https://estwing.com/company"
+    note: "공식: 가문과 직원이 설계·제조"
