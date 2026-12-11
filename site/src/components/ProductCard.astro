@@ -1,0 +1,25 @@
+---
+import { u } from '../lib/url';
+import GradeTag from './GradeTag.astro';
+import TierTag from './TierTag.astro';
+import ReviewTag from './ReviewTag.astro';
+import CountryChip from './CountryChip.astro';
+import TodoText from './TodoText.astro';
+import { countryName } from '../lib/countries';
+import { foundedSort, isVerified, lineGrade, type Brand, type Line } from '../lib/data';
+// 품목 페이지의 제품(라인) 카드. 누르면 브랜드 페이지의 해당 제품 줄로 갑니다.
+interface Props { brand: Brand; line: Line; index: number }
+const { brand: b, line: l, index: i } = Astro.props;
+const g = lineGrade(l, b.origin);
+const verified = isVerified(b);
+const made = l.made_in === 'UNK' ? '생산지 미확인' : l.made_in === 'MIX' ? '여러 나라 생산' : l.made_in === 'ASIA' ? '아시아 여러 나라 생산' : `${countryName(l.made_in)} 생산`;
+---
+<a class:list={['pcard', { unrev: !verified }]} href={u(`/b/${b.id}/#line-${i + 1}`)}
+  data-tier={b.tier} data-grades={g} data-review={b.review} data-founded={foundedSort(b.founded)} data-ko={b.name_ko} data-ord={i}>
+  <div class="ptop"><GradeTag grade={g} /><span class="route"><CountryChip code={b.origin} origin={b.origin} /><span class="arrow" aria-hidden="true">→</span><CountryChip code={l.made_in} origin={b.origin} /></span></div>
+  <div class="pbrand"><b>{b.name}</b><span>{b.name_ko}</span></div>
+  <h3>{l.name}</h3>
+  <p class="pmeta">{countryName(b.origin)} 브랜드 · {made}</p>
+  {l.note && <p class="pnote"><TodoText text={l.note} /></p>}
+  <div class="pfoot"><TierTag tier={b.tier} />{!verified && <ReviewTag />}</div>
+</a>

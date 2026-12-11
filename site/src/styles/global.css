@@ -491,7 +491,7 @@ mark{background:#f0d98f;color:inherit;padding:0 1px}
 .grade.home{color:var(--ink)} .grade.away{color:var(--oxide)} .grade.oem{color:#8b6a1a} .grade.mix{color:var(--muted)}
 .grade.mix::before{background:transparent;border:1px dashed currentColor}
 .lrow .st{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
-.lrow .st .cn{font:500 11.5px var(--mono);color:var(--muted)}
+.lrow .st .cn{font:500 12px var(--sans);color:var(--muted)}
 .mbar i.oem,.legend i.oem{background:var(--ochre)}
 .cmp .ln div{grid-template-columns:1fr auto auto}
 .age-band{margin-top:40px;padding-top:24px;border-top:1px solid var(--ink)}
@@ -501,3 +501,26 @@ mark{background:#f0d98f;color:inherit;padding:0 1px}
 .age-band li{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;padding-bottom:10px;border-bottom:1px dashed var(--rule)}
 .age-band li .n{font:500 12px var(--mono);color:var(--muted)}
 @media (max-width:860px){.age-band li{grid-template-columns:1fr auto}.age-band li > span:not(.n):not(.tier){grid-column:1/-1;order:3;font-size:13.5px;color:var(--muted)}}
+
+/* ---------- 품목 페이지: 제품 카드 ---------- */
+.views{display:flex;gap:16px}
+.views .opt{width:auto}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pcard{background:var(--white);border:1px solid var(--rule-2);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;color:inherit;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pcard.unrev{border-style:dashed;border-color:#b9b2a2}
+.pcard.unrev:hover{border-style:solid;border-color:var(--ink)}
+.pcard .ptop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pcard .route{display:inline-flex;align-items:center;gap:4px}
+.pcard .route .arrow{color:var(--muted);font-size:12px}
+.pcard h3{font:700 19px/1.3 var(--serif);letter-spacing:-.02em}
+.pcard .pbrand{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:13.5px;margin-bottom:-4px}
+.pcard .pbrand b{font-weight:700}
+.pcard .pbrand span{color:var(--muted);font-size:12.5px}
+.pcard .pmeta{font-size:12.5px;color:var(--muted);margin-top:-4px}
+.pcard .pnote{font-size:13px;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pfoot{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tier-h h2 small{font:500 14px var(--sans);color:var(--muted);margin-left:6px;letter-spacing:0}
+.lrow{scroll-margin-top:110px}
+.lrow:target{background:#f6edd6;box-shadow:-12px 0 0 #f6edd6,12px 0 0 #f6edd6}
+@media (prefers-reduced-motion:reduce){.pcard{transition:none}}

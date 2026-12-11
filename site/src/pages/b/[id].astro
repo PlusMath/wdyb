@@ -68,10 +68,10 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
       <p class="summary"><TodoText text={b.summary} /></p>
 
       <section class="rsec"><header><h2>제품별 등급 · 제조국</h2><span>브랜드 본국 → 실제 생산국</span></header>
-        {b.lines.map((l) => {
+        {b.lines.map((l, i) => {
           const g = lineGrade(l, b.origin);
           return (
-            <div class="lrow"><div class="n">{l.name}</div>
+            <div class="lrow" id={`line-${i + 1}`}><div class="n">{l.name}</div>
               <div class="route"><CountryChip code={b.origin} origin={b.origin} /><span class="arrow"></span><CountryChip code={l.made_in} origin={b.origin} /></div>
               <div class="note"><TodoText text={l.note} /><span class="st"><GradeTag grade={g} />{l.made_in !== 'UNK' && <span class="cn">{l.made_in === 'MIX' ? '여러 나라' : l.made_in === 'ASIA' ? '아시아 여러 나라' : countryName(l.made_in)} 생산</span>}</span></div>
             </div>
