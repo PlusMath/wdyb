@@ -8,7 +8,6 @@ name_ko: "사바티에"
 founded: null
 origin: FR
 city: "티에르(Thiers) 지역"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - knife
 owner: "단일 소유자 없음 – 여러 제조사가 사용하는 비보호 명칭"

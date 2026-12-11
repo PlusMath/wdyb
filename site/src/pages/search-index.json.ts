@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
       city: b.city,
       cats: b.categories.map(catName),
       tier: b.tier,
-      tierLabel: TIERS[b.tier].label,
+      tierLabel: `${TIERS[b.tier].label} · ${TIERS[b.tier].band}`,
       review: b.review,
       summary: b.summary,
     })),

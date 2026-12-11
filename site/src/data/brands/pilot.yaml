@@ -8,7 +8,6 @@ name_ko: "파이롯트"
 founded: 1915
 origin: JP
 city: "도쿄"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "Pilot Corporation (상장사)"

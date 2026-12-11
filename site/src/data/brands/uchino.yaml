@@ -8,7 +8,6 @@ name_ko: "우치노"
 founded: 1937
 origin: JP
 city: "도쿄"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - linen
 owner: "内野株式会社"

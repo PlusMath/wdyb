@@ -8,7 +8,6 @@ name_ko: "프레떼"
 founded: 1860
 origin: FR
 city: "그르노블 → 이탈리아 (본사 몬차)"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - linen
 owner: "Raza Heritage Holdings (2023~)"

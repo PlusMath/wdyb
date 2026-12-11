@@ -14,12 +14,24 @@ export const FEATURED_BRAND = 'dr-martens';
 /** 재확인 주기(개월) */
 export const REVERIFY_MONTHS = 6;
 
-export type Tier = 'heritage' | 'proven' | 'value';
-export const TIER_KEYS: Tier[] = ['heritage', 'proven', 'value'];
-export const TIERS: Record<Tier, { label: string; desc: string }> = {
-  heritage: { label: '헤리티지', desc: '오랜 업력과 품질을 함께 지켜 온 브랜드' },
-  proven: { label: '검증된 강자', desc: '역사는 짧아도 품질 평판이 확실한 브랜드' },
-  value: { label: '합리적 대안', desc: '값은 낮지만 품질 관리가 되는 브랜드' },
+/** 브랜드 등급 = 창립 후 햇수(빌드한 해 기준). 사람이 매기지 않고 founded 로 계산합니다.
+ *  century: 100년 이상 · half: 50년 이상 100년 미만 · young: 50년 미만 · tbd: 창립 연도 미확인 */
+export type Tier = 'century' | 'half' | 'young' | 'tbd';
+export const TIER_KEYS: Tier[] = ['century', 'half', 'young', 'tbd'];
+/** 등급 이름은 여기 한 곳만 바꾸면 됩니다 (label: 등급 이름, band: 짧은 기준, desc: 설명) */
+export const TIERS: Record<Tier, { label: string; band: string; desc: string }> = {
+  century: { label: '1등급', band: '100년+', desc: '창립 100년 이상' },
+  half: { label: '2등급', band: '50년+', desc: '창립 50년 이상 100년 미만' },
+  young: { label: '3등급', band: '50년 미만', desc: '창립 50년 미만' },
+  tbd: { label: '판정 보류', band: '연도 미확인', desc: '창립 연도를 출처로 아직 확인하지 못한 브랜드' },
+};
+export const TIER_AGE = { century: 100, half: 50 } as const;
+/** 등급 계산 기준 연도 = 빌드한 해. 해가 바뀌어 다시 배포하면 등급이 저절로 올라갑니다. */
+export const BUILD_YEAR = new Date().getUTCFullYear();
+export const tierOf = (founded: number | null): Tier => {
+  if (founded == null) return 'tbd';
+  const age = BUILD_YEAR - founded;
+  return age >= TIER_AGE.century ? 'century' : age >= TIER_AGE.half ? 'half' : 'young';
 };
 
 export const SCORE_LABELS = {

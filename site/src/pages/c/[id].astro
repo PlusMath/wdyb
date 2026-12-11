@@ -29,7 +29,7 @@ const idx = cats.findIndex((x) => x.id === c.id);
 const guide = c.guide ?? { how: [], avoid: [] };
 const hasGuide = guide.how.length > 0 || guide.avoid.length > 0;
 const opts = {
-  tier: [['all', '전체'], ...TIER_KEYS.map((t) => [t, TIERS[t].label])],
+  tier: [['all', '전체'], ...TIER_KEYS.filter((t) => all.some((b) => b.tier === t)).map((t) => [t, TIERS[t].label])],
   home: [['false', '전체'], ['true', '주력 라인을 본국에서']],
   review: [['all', '전체'], ['verified', '검수 완료만']],
   sort: [['founded', '창립 연도순'], ['name', '가나다순']],
@@ -75,7 +75,7 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', review: '
               <td><a class="bn" href={u(`/b/${b.id}/`)}>{b.name}<small>{b.name_ko}</small></a>{!isVerified(b) && <ReviewTag />}</td>
               <td class="yr">{foundedText(b.founded)}</td><td class="hide-m">{countryName(b.origin)}</td>
               <td><div class="ln">{b.lines.map((l) => <div><span>{l.name}</span><CountryChip code={l.made_in} origin={b.origin} /></div>)}</div></td>
-              <td class="hide-m"><TierTag tier={b.tier} proposed={!isVerified(b)} /></td>
+              <td class="hide-m"><TierTag tier={b.tier} /></td>
               <td class="hide-m"><ScoreMeters scores={b.scores} /></td>
             </tr>
           ))}

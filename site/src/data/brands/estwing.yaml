@@ -8,7 +8,6 @@ name_ko: "에스트윙"
 founded: 1923
 origin: US
 city: "일리노이 록퍼드"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - tools
 owner: "Estwing 가문 (가족기업)"

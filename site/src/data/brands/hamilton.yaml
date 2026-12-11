@@ -8,7 +8,6 @@ name_ko: "해밀턴"
 founded: 1892
 origin: US
 city: "펜실베이니아 랭커스터 → 스위스 비엘"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Swatch Group"

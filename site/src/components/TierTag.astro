@@ -1,7 +1,7 @@
 ---
 import { TIERS, type Tier } from '../lib/site';
-// proposed: 평판 조사 전의 제안 등급(검수 전 기록)
-interface Props { tier: Tier; proposed?: boolean }
-const { tier, proposed = false } = Astro.props;
+// 등급은 창립 연도로 계산합니다(site.ts tierOf). 기준(100년+ 등)을 작게 함께 보여 줍니다.
+interface Props { tier: Tier }
+const { tier } = Astro.props;
 ---
-<span class={`tier ${tier}${proposed ? ' proposed' : ''}`} title={proposed ? '평판 조사 전의 제안 등급입니다' : undefined}>{TIERS[tier].label}{proposed && <small>제안</small>}</span>
+<span class={`tier ${tier}`} title={TIERS[tier].desc}>{TIERS[tier].label}<small>{TIERS[tier].band}</small></span>

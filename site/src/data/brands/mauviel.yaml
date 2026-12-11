@@ -8,7 +8,6 @@ name_ko: "모비엘"
 founded: 1830
 origin: FR
 city: "노르망디 Villedieu-les-Poêles"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - frypan
 owner: "Mauviel 가문 (7대째)"

@@ -8,7 +8,6 @@ name_ko: "세이코"
 founded: 1881
 origin: JP
 city: "도쿄"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Seiko Group (구 Seiko Holdings)"

@@ -8,7 +8,6 @@ name_ko: "몽블랑"
 founded: 1906
 origin: DE
 city: "베를린 → 함부르크"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "Richemont (1993~)"

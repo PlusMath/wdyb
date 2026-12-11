@@ -8,7 +8,6 @@ name_ko: "제임스 스미스 앤 선즈"
 founded: 1830
 origin: GB
 city: "런던"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - umbrella
 owner: "확인 필요"

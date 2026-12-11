@@ -8,7 +8,6 @@ name_ko: "파카"
 founded: 1888
 origin: US
 city: "위스콘신 제인스빌"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "Newell Brands"

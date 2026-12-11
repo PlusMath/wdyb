@@ -8,7 +8,6 @@ name_ko: "플래티넘"
 founded: 1919
 origin: JP
 city: "도쿄 다이토구"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "Platinum Pen Co. (확인 필요)"

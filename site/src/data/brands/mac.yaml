@@ -8,7 +8,6 @@ name_ko: "맥"
 founded: 1964
 origin: JP
 city: "기후현 세키"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - knife
 owner: "MAC Corporation (확인 필요)"

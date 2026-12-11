@@ -8,7 +8,6 @@ name_ko: "카시오 (지샥)"
 founded: 1946
 origin: JP
 city: "도쿄"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Casio Computer Co. (상장사)"

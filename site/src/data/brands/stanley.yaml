@@ -8,7 +8,6 @@ name_ko: "스탠리"
 founded: 1843
 origin: US
 city: "코네티컷 뉴브리튼"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - tools
 owner: "Stanley Black & Decker"

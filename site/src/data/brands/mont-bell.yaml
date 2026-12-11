@@ -8,7 +8,6 @@ name_ko: "몽벨"
 founded: 1975
 origin: JP
 city: "오사카"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - outdoor
 owner: "확인 필요 (창업자 Isamu Tatsuno)"

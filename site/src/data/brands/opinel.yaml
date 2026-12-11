@@ -8,7 +8,6 @@ name_ko: "오피넬"
 founded: 1890
 origin: FR
 city: "사부아 (Saint-Jean-de-Maurienne 본사)"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - knife
 owner: "오피넬 가문 (독립 가족기업)"

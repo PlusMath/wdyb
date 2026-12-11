@@ -8,7 +8,6 @@ name_ko: "드메이어"
 founded: 1908
 origin: BE
 city: ""
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - frypan
 owner: "Zwilling 그룹 (Werhahn KG)"

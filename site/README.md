@@ -62,12 +62,13 @@ site/
 
 1. `src/data/brands/_template.yaml.example` 를 복사해 `src/data/brands/<id>.yaml` 로 저장합니다.
    `id`는 영문 소문자·숫자·하이픈(예: `red-wing`)이며 그대로 주소 `/b/red-wing/` 가 됩니다.
-2. 필수 칸: `record_no`(기존 마지막 + 1), `name`, `name_ko`, `founded`, `origin`, `city`, `tier`,
+2. 필수 칸: `record_no`(기존 마지막 + 1), `name`, `name_ko`, `founded`, `origin`, `city`,
    `categories`, `owner`, `summary`, `lines`(1개 이상), `ownership_history`, `good`, `caution`,
    `sources`(1개 이상).
    검수를 마친 기록(`review: verified`, 기본값)은 `scores`(1~5)와 `last_verified` 도 필요합니다.
    선택 칸: `korea`(비우면 '확인 필요'), `photos`.
-   `founded` 는 출처로 확인되지 않았으면 `null` 입니다(화면에는 ‘—’).
+   `founded` 는 출처로 확인되지 않았으면 `null` 입니다(화면에는 ‘—’, 등급은 ‘판정 보류’).
+   **등급은 적지 않습니다.** `founded` 로 자동 계산합니다: 창립 100년 이상 1등급, 50년 이상 2등급, 50년 미만 3등급(빌드한 해 기준, `src/lib/site.ts` 의 `tierOf`). 등급 이름은 같은 파일의 `TIERS` 에서 바꿉니다.
 3. **제조국은 라인마다** 적습니다. 첫 번째 라인이 주력 라인이며, 품목 페이지의 ‘주력 라인을 본국에서’ 필터가 이 줄을 봅니다.
    나라 코드가 `countries.ts` 에 없으면 먼저 추가하세요. 여러 나라는 `MIX`, 아시아 여러 나라는 `ASIA`, 출처로 확인하지 못했으면 `UNK`(화면에 ‘?’ 칩).
 4. `npm run dev` 로 확인 → `npm run build` 가 오류 없이 끝나면 완료.

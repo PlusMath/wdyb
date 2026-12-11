@@ -8,7 +8,6 @@ name_ko: "필드 컴퍼니"
 founded: 2015
 origin: US
 city: "본사 뉴욕 허드슨밸리"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - castiron
 owner: "확인 필요"

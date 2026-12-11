@@ -1,8 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { REVERIFY_MONTHS } from './site';
+import { REVERIFY_MONTHS, tierOf, type Tier } from './site';
 
 export type BrandData = CollectionEntry<'brands'>['data'];
-export type Brand = BrandData & { id: string };
+export type Brand = BrandData & { id: string; tier: Tier }; // tier 는 founded 로 계산(site.ts tierOf)
 export type Category = CollectionEntry<'categories'>['data'] & { id: string };
 export type Fact = CollectionEntry<'facts'>['data'] & { id: string };
 export type MadeInKind = 'home' | 'away' | 'mix';
@@ -10,7 +10,7 @@ export type MadeInKind = 'home' | 'away' | 'mix';
 /** 기록 번호 순(record_no)으로 정렬한 전체 브랜드 */
 export async function getBrands(): Promise<Brand[]> {
   const all = await getCollection('brands');
-  const list = all.map((e) => ({ id: e.id, ...e.data }));
+  const list: Brand[] = all.map((e) => ({ id: e.id, ...e.data, tier: tierOf(e.data.founded) }));
   list.sort((a, b) => a.record_no - b.record_no);
   const seen = new Set<number>();
   for (const b of list) {

@@ -8,7 +8,6 @@ name_ko: "팀버랜드"
 founded: 1952
 origin: US
 city: "Abington Shoe Co., 1933 보스턴"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - boots
 owner: "VF Corporation (2011~)"

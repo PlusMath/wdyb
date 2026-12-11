@@ -19,7 +19,6 @@ const brands = defineCollection({
     founded: z.number().int().nullable(), // 출처로 확인되지 않았으면 null
     origin: country,
     city: z.string(),
-    tier: z.enum(['heritage', 'proven', 'value']),
     categories: z.array(z.string()).min(1),
     owner: z.string(),
     summary: z.string(),

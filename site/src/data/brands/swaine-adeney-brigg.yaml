@@ -8,7 +8,6 @@ name_ko: "스웨인 아데니 브리그"
 founded: 1750
 origin: GB
 city: "런던"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - umbrella
 owner: "Swaine Group Ltd (확인 필요)"

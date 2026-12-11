@@ -8,7 +8,6 @@ name_ko: "올클래드"
 founded: 1971
 origin: US
 city: "펜실베이니아 캐넌스버그"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - frypan
 owner: "Groupe SEB (프랑스)"

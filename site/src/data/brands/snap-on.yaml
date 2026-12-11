@@ -8,7 +8,6 @@ name_ko: "스냅온"
 founded: 1920
 origin: US
 city: "위스콘신 (밀워키 → 케노샤)"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - tools
 owner: "Snap-on Incorporated (상장사)"

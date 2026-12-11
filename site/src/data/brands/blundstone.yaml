@@ -8,7 +8,6 @@ name_ko: "블런드스톤"
 founded: 1870
 origin: AU
 city: "태즈메이니아 호바트"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - boots
 owner: "태즈메이니아 가족 소유 (1840년대 기원 가문)"

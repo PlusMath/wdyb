@@ -8,7 +8,6 @@ name_ko: "WMF"
 founded: 1853
 origin: DE
 city: "가이슬링겐"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - frypan
 owner: "Groupe SEB (2016~)"

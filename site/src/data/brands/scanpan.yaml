@@ -8,7 +8,6 @@ name_ko: "스캔팬"
 founded: 1956
 origin: DK
 city: "Ryomgaard (오르후스 인근)"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - frypan
 owner: "덴마크 자본 가족기업"

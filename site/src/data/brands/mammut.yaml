@@ -8,7 +8,6 @@ name_ko: "마무트"
 founded: 1862
 origin: CH
 city: "Dintikon → Lenzburg → Seon"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - outdoor
 owner: "Telemos Capital (2021~)"

@@ -8,7 +8,6 @@ name_ko: "타이맥스"
 founded: 1854
 origin: US
 city: "코네티컷 워터베리"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Timex Group B.V. (네덜란드·미국)"

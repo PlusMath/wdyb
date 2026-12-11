@@ -8,7 +8,6 @@ name_ko: "그리스월드"
 founded: 1865
 origin: US
 city: "펜실베이니아 이리"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - castiron
 owner: "폐업 (1957 McGraw-Edison 인수 후 단종)"

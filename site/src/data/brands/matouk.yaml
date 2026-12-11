@@ -8,7 +8,6 @@ name_ko: "마투크"
 founded: 1929
 origin: US
 city: ""
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - linen
 owner: "Matouk 가문 (3대)"

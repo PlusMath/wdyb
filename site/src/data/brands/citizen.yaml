@@ -8,7 +8,6 @@ name_ko: "시티즌"
 founded: 1918
 origin: JP
 city: "도쿄"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Citizen Watch Co. (상장사)"

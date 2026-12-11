@@ -8,7 +8,6 @@ name_ko: "풀턴"
 founded: 1956
 origin: GB
 city: "런던"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - umbrella
 owner: "Fulton 가문 (창업자 아들 Nigel Fulton 경영)"

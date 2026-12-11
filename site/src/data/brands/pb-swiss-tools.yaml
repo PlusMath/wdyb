@@ -8,7 +8,6 @@ name_ko: "PB 스위스툴스"
 founded: 1878
 origin: CH
 city: "Wasen·Sumiswald"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - tools
 owner: "PB Swiss Tools AG (가족기업)"

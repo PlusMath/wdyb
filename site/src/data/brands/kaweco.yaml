@@ -8,7 +8,6 @@ name_ko: "카웨코"
 founded: 1883
 origin: DE
 city: "하이델베르크"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "Gutberlet GmbH (뉘른베르크)"

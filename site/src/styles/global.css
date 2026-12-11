@@ -53,7 +53,7 @@ footer.site a{color:var(--white)}
 /* ---------- 공통 조각 ---------- */
 .tier{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--sans);white-space:nowrap}
 .tier::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.tier.heritage{color:var(--oxide)} .tier.proven{color:var(--moss)} .tier.value{color:#8b6a1a}
+.tier.century{color:var(--oxide)} .tier.half{color:var(--moss)} .tier.young{color:#8b6a1a} .tier.tbd{color:var(--muted)}
 .cc{font:500 11.5px/1 var(--mono);letter-spacing:.06em;padding:4px 6px;border:1px solid currentColor;white-space:nowrap;display:inline-block}
 .cc.home{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .cc.away{color:var(--oxide)}
@@ -138,7 +138,7 @@ footer.site a{color:var(--white)}
 .axis .pin a span{font:500 11px var(--mono);color:var(--muted)}
 .axis .pin a:hover b{color:var(--oxide)}
 .axis .pin .dot{position:absolute;bottom:-4px;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
-.axis .pin.heritage .dot{background:var(--oxide)} .axis .pin.proven .dot{background:var(--moss)} .axis .pin.value .dot{background:var(--ochre)}
+.axis .pin.century .dot{background:var(--oxide)} .axis .pin.half .dot{background:var(--moss)} .axis .pin.young .dot{background:var(--ochre)}
 
 /* 원칙 밴드 (Hodinkee 먹색 섹션) */
 .band{background:var(--ink);color:var(--white);margin-top:80px}
@@ -310,9 +310,9 @@ ol.fn a{text-decoration:underline;text-underline-offset:3px}
 .cr-head .intro::first-letter{font-size:1.6em;color:var(--oxide)}
 .tierband{display:grid;grid-template-columns:repeat(3,1fr)}
 .tierband > div{padding:30px 28px 36px;min-height:230px;display:flex;flex-direction:column}
-.tierband .heritage{background:var(--oxide);color:var(--white)}
-.tierband .proven{background:var(--moss);color:var(--white)}
-.tierband .value{background:var(--ochre);color:var(--ink)}
+.tierband .century{background:var(--oxide);color:var(--white)}
+.tierband .half{background:var(--moss);color:var(--white)}
+.tierband .young{background:var(--ochre);color:var(--ink)}
 .tierband .k{font:500 12px var(--mono);letter-spacing:.04em;opacity:.8}
 .tierband h3{font:700 34px var(--serif);margin-top:auto;letter-spacing:-.03em}
 .tierband p{font-size:15px;margin-top:8px;opacity:.92}
@@ -356,7 +356,7 @@ mark{background:#f0d98f;color:inherit;padding:0 1px}
 .axis-list li a{display:grid;grid-template-columns:64px 14px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
 .axis-list .y{font:500 15px var(--mono)}
 .axis-list .d{width:9px;height:9px;border-radius:50%;background:var(--ink)}
-.axis-list .heritage .d{background:var(--oxide)} .axis-list .proven .d{background:var(--moss)} .axis-list .value .d{background:var(--ochre)}
+.axis-list .century .d{background:var(--oxide)} .axis-list .half .d{background:var(--moss)} .axis-list .young .d{background:var(--ochre)}
 .axis-list b{font:700 16px var(--serif)}
 .axis-list span.o{font:500 12px var(--mono);color:var(--muted)}
 
@@ -464,7 +464,7 @@ mark{background:#f0d98f;color:inherit;padding:0 1px}
 /* ---------- 검수 전 표시 (1차 조사 결과) ---------- */
 .rv{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.02em;color:#8b6a1a;border:1px solid #c8ab63;padding:4px 6px;background:#f6edd6;white-space:nowrap;vertical-align:middle}
 .tier small{font:500 11px var(--sans);color:var(--muted);margin-left:2px}
-.tier.proposed::before{background:transparent;border:1.5px dashed currentColor}
+.tier.tbd::before{background:transparent;border:1.5px dashed currentColor}
 .card .tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .card.unrev{border-style:dashed;border-color:#b9b2a2}
 .card.unrev:hover{border-style:solid;border-color:var(--ink)}

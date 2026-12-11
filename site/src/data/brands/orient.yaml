@@ -8,7 +8,6 @@ name_ko: "오리엔트"
 founded: 1950
 origin: JP
 city: ""
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Seiko Epson (2009 자회사화)"

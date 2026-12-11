@@ -8,7 +8,6 @@ name_ko: "센즈"
 founded: 2006
 origin: NL
 city: "델프트"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - umbrella
 owner: "확인 필요"

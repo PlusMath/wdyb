@@ -8,7 +8,6 @@ name_ko: "컬럼비아"
 founded: 1938
 origin: US
 city: "오리건 포틀랜드"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - outdoor
 owner: "Columbia Sportswear Company (상장사)"

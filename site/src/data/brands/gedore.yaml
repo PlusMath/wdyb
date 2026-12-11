@@ -8,7 +8,6 @@ name_ko: "게도레"
 founded: 1919
 origin: DE
 city: "렘샤이트"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - tools
 owner: "Gedore Tool Group"

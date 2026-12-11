@@ -8,7 +8,6 @@ name_ko: "세일러"
 founded: 1911
 origin: JP
 city: "히로시마현 구레"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "Sailor Pen Co. (확인 필요)"

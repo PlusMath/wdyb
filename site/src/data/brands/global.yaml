@@ -8,7 +8,6 @@ name_ko: "글로벌"
 founded: 1954
 origin: JP
 city: "니가타현 쓰바메"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - knife
 owner: "Yoshikin(요시다금속공업), 와타나베 가문 소유"

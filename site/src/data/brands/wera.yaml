@@ -8,7 +8,6 @@ name_ko: "베라"
 founded: 1936
 origin: DE
 city: "부퍼탈(Cronenberg)"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - tools
 owner: "Wera Werkzeuge GmbH (확인 필요)"

@@ -8,7 +8,6 @@ name_ko: "까렌다쉬"
 founded: 1915
 origin: CH
 city: "제네바"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - pen
 owner: "가족기업 (Hübscher 가문 4대)"

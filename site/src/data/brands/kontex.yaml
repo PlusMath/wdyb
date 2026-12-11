@@ -8,7 +8,6 @@ name_ko: "콘텍스"
 founded: 1934
 origin: JP
 city: "에히메현 이마바리"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - linen
 owner: "コンテックス株式会社"

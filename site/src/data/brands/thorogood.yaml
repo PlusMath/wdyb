@@ -8,7 +8,6 @@ name_ko: "소로굿"
 founded: 1892
 origin: US
 city: "위스콘신 메릴"
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - boots
 owner: "Weinbrenner Shoe Company"

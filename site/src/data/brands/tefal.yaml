@@ -8,7 +8,6 @@ name_ko: "테팔"
 founded: null
 origin: FR
 city: "Rumilly 생산 거점"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - frypan
 owner: "Groupe SEB (1968~)"

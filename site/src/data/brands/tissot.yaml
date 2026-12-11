@@ -8,7 +8,6 @@ name_ko: "티쏘"
 founded: 1853
 origin: CH
 city: "르로클"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Swatch Group"

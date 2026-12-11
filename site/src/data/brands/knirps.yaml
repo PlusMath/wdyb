@@ -8,7 +8,6 @@ name_ko: "크닙스"
 founded: 1928
 origin: DE
 city: ""
-tier: proven   # 제안 등급 — 평판 조사 후 확정
 categories:
   - umbrella
 owner: "Knirps GmbH (오스트리아 Braunau-Ranshofen) – Doppler 계열(2차)"

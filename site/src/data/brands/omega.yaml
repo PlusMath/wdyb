@@ -8,7 +8,6 @@ name_ko: "오메가"
 founded: 1848
 origin: CH
 city: "라쇼드퐁"
-tier: heritage   # 제안 등급 — 평판 조사 후 확정
 categories:
   - watch
 owner: "Swatch Group"

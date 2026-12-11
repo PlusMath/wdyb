@@ -43,7 +43,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
   <section class="plate-x"><div class="wrap">
     <div class="ident">
       <div class="crumb"><a href={u('/')}>아카이브</a> / {b.categories.map((c, i) => <Fragment>{i > 0 && ', '}<a href={u(`/c/${c}/`)}>{catOf(c)?.name}</a></Fragment>)}</div>
-      <div><div class="rec">기록 {recNo(b)} · {TIERS[b.tier].label}{!verified && ' (제안)'}{!verified && <Fragment> <ReviewTag /></Fragment>}</div>
+      <div><div class="rec">기록 {recNo(b)} · {TIERS[b.tier].label}({TIERS[b.tier].band}){!verified && <Fragment> <ReviewTag /></Fragment>}</div>
         <h1 style="margin-top:14px">{b.name}</h1><div class="ko">{b.name_ko}</div></div>
     </div>
     <figure class="specimen" style={`${colorVars(catOf(cid))};margin:0`}>
@@ -59,7 +59,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
       {!verified && (
         <aside class="rv-box" aria-label="검수 전 안내">
           <div class="h"><ReviewTag /><b>1차 조사 결과입니다{researchedOn && ` · 조사 ${researchedOn}`}</b></div>
-          <p>출처 원문과 하나씩 맞춰 보기 전의 기록이라 틀린 내용이 있을 수 있습니다. 등급은 평판 조사 전의 제안값이고, 평가 점수는 아직 매기지 않았습니다.</p>
+          <p>출처 원문과 하나씩 맞춰 보기 전의 기록이라 틀린 내용이 있을 수 있습니다. 등급은 창립 연도로 정해지므로 연도가 확인되면 바뀔 수 있고, 평가 점수는 아직 매기지 않았습니다.</p>
           {b.to_verify.length > 0 && (<div class="tv"><span class="lbl">검수 때 확인할 항목</span><ul>{b.to_verify.map((x) => <li><TodoText text={x} /></li>)}</ul></div>)}
           {b.research_note && (<div class="tv"><span class="lbl">조사 메모</span><p><TodoText text={b.research_note} /></p></div>)}
         </aside>
@@ -112,7 +112,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
             <dt>창립</dt><dd>{b.founded == null ? <Todo /> : `${b.founded}년`}</dd>
             <dt>본국</dt><dd>{countryName(b.origin)} {b.city}</dd>
             <dt>소유</dt><dd>{ownerTodo && b.owner.trim() === '확인 필요' ? <Todo /> : <TodoText text={b.owner} />}</dd>
-            <dt>등급</dt><dd><TierTag tier={b.tier} proposed={!verified} /></dd>
+            <dt>등급</dt><dd><TierTag tier={b.tier} /></dd>
             <dt>품목</dt><dd class="chips">{b.categories.map((c) => <a href={u(`/c/${c}/`)}>{catOf(c)?.name}</a>)}</dd></dl></div>
         <div><span class="lbl">{verified ? '평가 · 샘플' : '평가'}</span>
           <ScoreMeters scores={b.scores} showValue />{!verified && <p class="no-score-note">출처 대조와 평판 조사를 마친 뒤 매깁니다.</p>}</div>

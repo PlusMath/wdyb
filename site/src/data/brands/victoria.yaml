@@ -8,7 +8,6 @@ name_ko: "빅토리아"
 founded: 1939
 origin: CO
 city: "메데인"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - castiron
 owner: "가족기업"

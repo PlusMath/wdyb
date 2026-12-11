@@ -8,7 +8,6 @@ name_ko: "토츠"
 founded: 1924
 origin: US
 city: "오하이오 신시내티"
-tier: value   # 제안 등급 — 평판 조사 후 확정
 categories:
   - umbrella
 owner: "투자그룹(Freeman Spogli & Investcorp – 2차 출처)"
