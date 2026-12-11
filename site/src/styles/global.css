@@ -479,6 +479,6 @@ mark{background:#f0d98f;color:inherit;padding:0 1px}
 .rv-box .todo{background:#fff8e3}
 .rv-note{margin-top:14px;font-size:13.5px;color:var(--muted)}
 .axis-note{font:500 12px var(--sans);color:var(--muted);margin-left:12px;letter-spacing:0}
-.no-score{font-size:13px;color:var(--muted)}
+.no-score{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 .no-score-note{font-size:12.5px;color:var(--muted);margin-top:6px}
 .prov .y.txt{font-size:18px;padding-top:20px;letter-spacing:-.02em}
