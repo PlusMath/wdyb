@@ -524,3 +524,35 @@ mark{background:#f0d98f;color:inherit;padding:0 1px}
 .lrow{scroll-margin-top:110px}
 .lrow:target{background:#f6edd6;box-shadow:-12px 0 0 #f6edd6,12px 0 0 #f6edd6}
 @media (prefers-reduced-motion:reduce){.pcard{transition:none}}
+
+/* ---------- 전통 배지 (제조사 이름 옆) ---------- */
+.tbadge{--tb:var(--moss);display:inline-flex;align-items:stretch;vertical-align:middle;border:1px solid var(--tb);color:var(--tb);font:600 11px/1 var(--sans);letter-spacing:0;white-space:nowrap;margin-left:8px;flex:none}
+.tbadge i{font-style:normal;background:var(--tb);color:var(--white);padding:4px 5px}
+.tbadge b{padding:4px 6px;font-weight:700}
+.tbadge.half{--tb:#6b7f5e}
+.tbadge.young{--tb:#8a857a}
+.tbadge.tbd{--tb:#8a857a;border-style:dashed}
+.tbadge.tbd i{background:transparent;color:var(--tb);border-right:1px dashed var(--tb)}
+.tbadge.lg{font-size:13px;margin-left:16px;position:relative;top:-.35em}
+.tbadge.lg i,.tbadge.lg b{padding:6px 8px}
+.plate-x .tbadge{--tb:#b9c7ad}
+.plate-x .tbadge i{color:#1e1c19}
+.plate-x .tbadge.young,.plate-x .tbadge.tbd{--tb:#bdb7aa}
+.card h3 .nm{margin-right:0}
+.card h3 .tbadge{position:relative;top:-2px}
+.cmp .bn + .tbadge{margin:6px 0 0;display:inline-flex}
+.s-row h3 .tbadge{margin-left:6px;position:relative;top:-2px}
+.pcard .pbrand{align-items:center}
+.pcard .pbrand .tbadge{margin-left:2px}
+.pcard h3 .code,.models .code{display:inline-block;margin-left:6px;font:500 11.5px var(--mono);color:var(--muted);letter-spacing:.02em;vertical-align:middle}
+.pcard.lineonly h3{color:var(--ink-2)}
+/* 브랜드 페이지: 라인 아래 모델 목록 */
+.lrow .models{grid-column:1/-1;list-style:none;margin:2px 0 0;padding:0 0 0 14px;border-left:2px solid var(--rule-2);display:grid;gap:2px}
+.models li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:7px 8px;scroll-margin-top:110px}
+.models li:target{background:#f6edd6}
+.models .mn{font-weight:600;font-size:14.5px}
+.models .ms{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.models .cn{font-size:12px;color:var(--muted)}
+.models .src{font-size:12px;color:var(--muted);text-decoration:underline}
+.models .mnote{grid-column:1/-1;font-size:12.5px;color:var(--ink-2)}
+@media (max-width:860px){.models li{grid-template-columns:1fr}.models .ms{justify-content:flex-start}}

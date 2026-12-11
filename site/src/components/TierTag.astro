@@ -1,8 +1,12 @@
 ---
 import { TIER_NAME, TIERS, type Tier } from '../lib/site';
-// 브랜드 '전통' 배지: 창립 연도로 계산(site.ts tierOf). 등급이 아니라 햇수 표시입니다.
-// bare: 앞에 '전통' 글자를 빼고 햇수만 (이미 '전통' 제목이 붙은 자리에서)
-interface Props { tier: Tier; bare?: boolean }
-const { tier, bare = false } = Astro.props;
+// 브랜드 '전통' 배지: 제조사 이름 옆에 붙입니다. 창립 연도로 계산(site.ts tierOf).
+// bare: 배지 대신 글자만 (이미 '전통' 제목이 붙은 표·목록 칸에서)
+// size: lg = 브랜드 페이지 큰 제목 옆
+interface Props { tier: Tier; bare?: boolean; size?: 'sm' | 'lg' }
+const { tier, bare = false, size = 'sm' } = Astro.props;
+const title = `${TIER_NAME}: ${TIERS[tier].desc}`;
 ---
-<span class={`tier ${tier}`} title={TIERS[tier].desc}>{!bare && <small class="pre">{TIER_NAME}</small>}{TIERS[tier].label}</span>
+{bare
+  ? <span class={`tier ${tier}`} title={title}>{TIERS[tier].label}</span>
+  : <span class={`tbadge ${tier} ${size}`} title={title}><i>{TIER_NAME}</i><b>{TIERS[tier].label}</b></span>}

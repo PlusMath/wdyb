@@ -6,20 +6,22 @@ import ReviewTag from './ReviewTag.astro';
 import CountryChip from './CountryChip.astro';
 import TodoText from './TodoText.astro';
 import { countryName } from '../lib/countries';
-import { foundedSort, isVerified, lineGrade, type Brand, type Line } from '../lib/data';
-// 품목 페이지의 제품(라인) 카드. 누르면 브랜드 페이지의 해당 제품 줄로 갑니다.
-interface Props { brand: Brand; line: Line; index: number }
-const { brand: b, line: l, index: i } = Astro.props;
-const g = lineGrade(l, b.origin);
+import { foundedSort, isVerified, type Product } from '../lib/data';
+// 품목 페이지의 제품 카드. 제품 = 정확한 모델(모델을 아직 정리하지 않은 라인은 라인 하나).
+// 누르면 브랜드 페이지의 해당 제품 줄로 갑니다.
+interface Props { p: Product }
+const { p } = Astro.props;
+const b = p.b;
 const verified = isVerified(b);
-const made = l.made_in === 'UNK' ? '생산지 미확인' : l.made_in === 'MIX' ? '여러 나라 생산' : l.made_in === 'ASIA' ? '아시아 여러 나라 생산' : `${countryName(l.made_in)} 생산`;
+const m = p.made_in;
+const made = m === 'UNK' ? '생산지 미확인' : m === 'MIX' ? '여러 나라 생산' : m === 'ASIA' ? '아시아 여러 나라 생산' : `${countryName(m)} 생산`;
 ---
-<a class:list={['pcard', { unrev: !verified }]} href={u(`/b/${b.id}/#line-${i + 1}`)}
-  data-tier={b.tier} data-grades={g} data-review={b.review} data-founded={foundedSort(b.founded)} data-ko={b.name_ko} data-ord={i}>
-  <div class="ptop"><GradeTag grade={g} /><span class="route"><CountryChip code={b.origin} origin={b.origin} /><span class="arrow" aria-hidden="true">→</span><CountryChip code={l.made_in} origin={b.origin} /></span></div>
-  <div class="pbrand"><b>{b.name}</b><span>{b.name_ko}</span></div>
-  <h3>{l.name}</h3>
-  <p class="pmeta">{countryName(b.origin)} 브랜드 · {made}</p>
-  {l.note && <p class="pnote"><TodoText text={l.note} /></p>}
-  <div class="pfoot"><TierTag tier={b.tier} />{!verified && <ReviewTag />}</div>
+<a class:list={['pcard', { unrev: !verified, lineonly: !p.isModel }]} href={u(`/b/${b.id}/#${p.anchor}`)}
+  data-tier={b.tier} data-grades={p.grade} data-review={b.review} data-founded={foundedSort(b.founded)} data-ko={b.name_ko} data-ord={p.ord}>
+  <div class="ptop"><GradeTag grade={p.grade} /><span class="route"><CountryChip code={b.origin} origin={b.origin} /><span class="arrow" aria-hidden="true">→</span><CountryChip code={m} origin={b.origin} /></span></div>
+  <div class="pbrand"><b>{b.name}</b><TierTag tier={b.tier} /></div>
+  <h3>{p.name}{p.code && <small class="code">{p.code}</small>}</h3>
+  <p class="pmeta">{p.isModel ? `${p.line.name} · ` : '모델 정리 전 · '}{made}</p>
+  {p.note && <p class="pnote"><TodoText text={p.note} /></p>}
+  {!verified && <div class="pfoot"><ReviewTag /></div>}
 </a>

@@ -9,6 +9,17 @@ const country = z
 
 const score = z.number().int().min(1).max(5);
 
+/** 제품 = 정확한 모델(공식 표기). 생산지·OEM 을 적지 않으면 라인 값을 따릅니다.
+ *  모델만의 생산지를 적을 때는 sources 에 근거를 붙입니다. */
+const model = z.object({
+  name: z.string().min(1), // 공식 모델명 (예: 'Classic 셰프나이프 20cm', 'SBGA211')
+  code: z.string().optional(), // 품번
+  made_in: country.optional(),
+  oem: z.boolean().optional(),
+  note: z.string().optional(),
+  sources: z.array(z.object({ url: z.url(), note: z.string().optional() })).default([]),
+});
+
 /** 브랜드: src/data/brands/<id>.yaml — 파일 이름이 곧 id(주소)입니다. */
 const brands = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/data/brands' }),
@@ -24,7 +35,7 @@ const brands = defineCollection({
     summary: z.string(),
     lines: z
       // oem: true = 설계·생산을 모두 외부에 맡긴 라인(3등급). 출처가 있을 때만 적습니다.
-      .array(z.object({ name: z.string(), made_in: country, note: z.string(), oem: z.boolean().optional() }))
+      .array(z.object({ name: z.string(), made_in: country, note: z.string(), oem: z.boolean().optional(), models: z.array(model).default([]) }))
       .min(1),
     ownership_history: z.array(
       z.object({ year: z.union([z.number().int(), z.literal('현재'), z.literal('연도 미상')]), event: z.string() }),

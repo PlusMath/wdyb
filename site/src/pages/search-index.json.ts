@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { TIER_NAME, TIERS } from '../lib/site';
 import { countryName } from '../lib/countries';
-import { brandsIn, getActiveCategories, getBrands } from '../lib/data';
+import { brandsIn, getActiveCategories, getBrands, productsOf } from '../lib/data';
 
 /** 헤더 검색용 색인. 빌드 때 /search-index.json 으로 만들어집니다. */
 export const GET: APIRoute = async () => {
@@ -19,7 +19,9 @@ export const GET: APIRoute = async () => {
       city: b.city,
       cats: b.categories.map(catName),
       tier: b.tier,
-      tierLabel: `${TIER_NAME} ${TIERS[b.tier].label}`,
+      tierName: TIER_NAME,
+      tierLabel: TIERS[b.tier].label,
+      models: productsOf(b).filter((p) => p.isModel).map((p) => `${p.name} ${p.code ?? ''}`).join(' '),
       review: b.review,
       summary: b.summary,
     })),

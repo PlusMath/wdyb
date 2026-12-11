@@ -52,13 +52,40 @@ export const brandsIn = (brands: Brand[], cid: string) => brands.filter((b) => b
 /** 나라 칩 색: 본국 / 본국 외(여러 나라 포함) / 미확인 */
 export const kind = (m: string, origin: string): MadeInKind => (m === origin ? 'home' : m === 'UNK' ? 'mix' : 'away');
 
-/** 제품(라인) 등급: OEM 표시 → 3등급, 생산지 미확인 → 판정 보류, 본국 생산 → 1등급, 그 밖(해외·여러 나라) → 2등급 */
-export const lineGrade = (l: Line, origin: string): LineGrade =>
-  l.oem ? 'g3' : l.made_in === 'UNK' ? 'tbd' : l.made_in === origin ? 'g1' : 'g2';
+/** 제품 등급: OEM 표시 → 3등급, 생산지 미확인 → 판정 보류, 본국 생산 → 1등급, 그 밖(해외·여러 나라) → 2등급 */
+export const gradeOf = (madeIn: string, oem: boolean | undefined, origin: string): LineGrade =>
+  oem ? 'g3' : madeIn === 'UNK' ? 'tbd' : madeIn === origin ? 'g1' : 'g2';
+export const lineGrade = (l: Line, origin: string): LineGrade => gradeOf(l.made_in, l.oem, origin);
+
+export type Model = Line['models'][number];
+/** 화면의 '제품' 하나. 모델을 정리한 라인은 모델마다, 아직 안 한 라인은 라인 하나가 제품 하나입니다. */
+export type Product = {
+  b: Brand; line: Line; li: number; mi: number;
+  isModel: boolean; name: string; code?: string; made_in: string; grade: LineGrade; note: string;
+  anchor: string; ord: number;
+};
+export const productsOf = (b: Brand): Product[] =>
+  b.lines.flatMap((line, li) =>
+    line.models.length
+      ? line.models.map((m, mi) => {
+          const made = m.made_in ?? line.made_in;
+          return {
+            b, line, li, mi, isModel: true, name: m.name, code: m.code, made_in: made,
+            grade: gradeOf(made, m.oem ?? line.oem, b.origin), note: m.note ?? '',
+            anchor: `m-${li + 1}-${mi + 1}`, ord: li * 100 + mi,
+          };
+        })
+      : [{
+          b, line, li, mi: 0, isModel: false, name: line.name, made_in: line.made_in,
+          grade: lineGrade(line, b.origin), note: line.note, anchor: `line-${li + 1}`, ord: li * 100,
+        }],
+  );
 /** 등급별 화면 색(class) */
 export const GRADE_CLASS: Record<LineGrade, MadeInKind> = { g1: 'home', g2: 'away', g3: 'oem', tbd: 'mix' };
-export const gradeCounts = (b: Brand) =>
-  GRADE_KEYS.map((g) => [g, b.lines.filter((l) => lineGrade(l, b.origin) === g).length] as const).filter(([, n]) => n > 0);
+export const gradeCounts = (b: Brand) => {
+  const ps = productsOf(b);
+  return GRADE_KEYS.map((g) => [g, ps.filter((p) => p.grade === g).length] as const).filter(([, n]) => n > 0);
+};
 /** '1등급 2 · 2등급 1' 같은 요약 */
 export const gradeSummary = (b: Brand) => gradeCounts(b).map(([g, n]) => `${GRADES[g].label} ${n}`).join(' · ');
 export const homeCount = (b: Brand) => b.lines.filter((l) => lineGrade(l, b.origin) === 'g1').length;

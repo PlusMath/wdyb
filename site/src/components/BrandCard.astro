@@ -13,8 +13,8 @@ const verified = isVerified(b);
 <a class:list={['card', { unrev: !verified }]} href={u(`/b/${b.id}/`)} data-id={b.id} data-tier={b.tier} data-review={b.review} data-home={keepsHome(b) ? '1' : '0'} data-founded={foundedSort(b.founded)} data-ko={b.name_ko}>
   <div class="plate" style={colorVars(category)}><span class="t">{recNo(b)}</span><span class="y">{foundedText(b.founded)}</span><span class="c">{b.origin}</span></div>
   <div class="body">
-    <div class="tags"><TierTag tier={b.tier} />{!verified && <ReviewTag />}</div>
-    <h3>{b.name}<small>{b.name_ko} · {countryName(b.origin)} {b.city}</small></h3>
+    {!verified && <div class="tags"><ReviewTag /></div>}
+    <h3><span class="nm">{b.name}</span><TierTag tier={b.tier} /><small>{b.name_ko} · {countryName(b.origin)} {b.city}</small></h3>
     <p><TodoText text={b.summary} /></p>
     <div class="lines"><div class="lbl"><span>제품 등급</span><span>{gradeSummary(b)}</span></div><MadeInBar brand={b} /></div>
   </div>

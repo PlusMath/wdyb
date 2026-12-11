@@ -1,15 +1,15 @@
 ---
 import { countryName } from '../lib/countries';
 import { GRADES } from '../lib/site';
-import { GRADE_CLASS, gradeSummary, lineGrade, type Brand } from '../lib/data';
-// 라인마다 한 칸: 색 = 제품 등급
+import { GRADE_CLASS, gradeSummary, productsOf, type Brand } from '../lib/data';
+// 제품마다 한 칸: 색 = 제품 등급
 interface Props { brand: Brand }
 const { brand: b } = Astro.props;
+const ps = productsOf(b);
 ---
-<div class="mbar" role="img" aria-label={`라인 ${b.lines.length}개: ${gradeSummary(b)}`}>
-  {b.lines.map((l) => {
-    const g = lineGrade(l, b.origin);
-    const k = GRADE_CLASS[g];
-    return <i class={k === 'home' ? undefined : k} title={`${l.name} — ${GRADES[g].label} · ${countryName(l.made_in)}`}></i>;
+<div class="mbar" role="img" aria-label={`제품 ${ps.length}개: ${gradeSummary(b)}`}>
+  {ps.map((p) => {
+    const k = GRADE_CLASS[p.grade];
+    return <i class={k === 'home' ? undefined : k} title={`${p.name} — ${GRADES[p.grade].label} · ${countryName(p.made_in)}`}></i>;
   })}
 </div>

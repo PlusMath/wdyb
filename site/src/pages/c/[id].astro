@@ -11,7 +11,7 @@ import Legend from '../../components/Legend.astro';
 import ScoreMeters from '../../components/ScoreMeters.astro';
 import { TIER_NAME, TIERS, TIER_KEYS, GRADES, GRADE_KEYS } from '../../lib/site';
 import { countryName } from '../../lib/countries';
-import { brandsIn, colorVars, foundedSort, foundedText, getActiveCategories, getBrands, isVerified, lineGrade, pad2, type Category } from '../../lib/data';
+import { brandsIn, colorVars, foundedSort, foundedText, getActiveCategories, getBrands, isVerified, lineGrade, pad2, productsOf, type Category } from '../../lib/data';
 
 export async function getStaticPaths() {
   const cats = await getActiveCategories();
@@ -23,17 +23,17 @@ const cats = await getActiveCategories();
 const brands = await getBrands();
 const all = brandsIn(brands, c.id).sort((a, b) => foundedSort(a.founded) - foundedSort(b.founded));
 /** 이 품목의 제품(라인) 전체: 브랜드 창립 연도순, 브랜드 안에서는 기록 순서 */
-const products = all.flatMap((b) => b.lines.map((l, i) => ({ b, l, i, g: lineGrade(l, b.origin) })));
-const gradesOf = (b: (typeof all)[number]) => [...new Set(b.lines.map((l) => lineGrade(l, b.origin)))].join(' ');
+const products = all.flatMap(productsOf);
+const gradesOf = (b: (typeof all)[number]) => [...new Set(productsOf(b).map((p) => p.grade))].join(' ');
 const years = all.map((b) => b.founded).filter((y): y is number => y != null);
 const oldest = years.length ? Math.min(...years) : null;
 const unrevCount = all.filter((b) => !isVerified(b)).length;
-const g1Count = products.filter((p) => p.g === 'g1').length;
+const g1Count = products.filter((p) => p.grade === 'g1').length;
 const idx = cats.findIndex((x) => x.id === c.id);
 const guide = c.guide ?? { how: [], avoid: [] };
 const hasGuide = guide.how.length > 0 || guide.avoid.length > 0;
 const opts = {
-  grade: [['all', '전체'], ...GRADE_KEYS.filter((g) => products.some((p) => p.g === g)).map((g) => [g, GRADES[g].label])],
+  grade: [['all', '전체'], ...GRADE_KEYS.filter((g) => products.some((p) => p.grade === g)).map((g) => [g, GRADES[g].label])],
   tier: [['all', '전체'], ...TIER_KEYS.filter((t) => all.some((b) => b.tier === t)).map((t) => [t, TIERS[t].label])],
   review: [['all', '전체'], ['verified', '검수 완료만']],
   sort: [['founded', '창립 연도순'], ['name', '가나다순']],
@@ -62,12 +62,12 @@ const views = [['products', '제품'], ['cards', '브랜드'], ['table', '비교
 
       <div data-view="products">
         {GRADE_KEYS.map((g) => {
-          const rows = products.filter((p) => p.g === g);
+          const rows = products.filter((p) => p.grade === g);
           if (!rows.length) return null;
           return (
             <div class="tier-group" data-group>
               <div class="tier-h"><h2>{GRADES[g].label} <small>{GRADES[g].short}</small></h2><p>{GRADES[g].desc}</p></div>
-              <div class="pcards" data-grid>{rows.map((p) => <ProductCard brand={p.b} line={p.l} index={p.i} />)}</div>
+              <div class="pcards" data-grid>{rows.map((p) => <ProductCard p={p} />)}</div>
             </div>
           );
         })}
@@ -88,13 +88,12 @@ const views = [['products', '제품'], ['cards', '브랜드'], ['table', '비교
       </div>
 
       <div data-view="table" hidden>
-        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>제품 등급 · 생산지</th><th class="hide-m">{TIER_NAME}</th><th class="hide-m">평가</th></tr></thead><tbody data-grid>
+        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>제품 등급 · 생산지</th><th class="hide-m">평가</th></tr></thead><tbody data-grid>
           {all.map((b) => (
             <tr class:list={['r', { unrev: !isVerified(b) }]} data-href={u(`/b/${b.id}/`)} data-id={b.id} data-tier={b.tier} data-grades={gradesOf(b)} data-review={b.review} data-founded={foundedSort(b.founded)} data-ko={b.name_ko} data-ord="0">
-              <td><a class="bn" href={u(`/b/${b.id}/`)}>{b.name}<small>{b.name_ko}</small></a>{!isVerified(b) && <ReviewTag />}</td>
+              <td><a class="bn" href={u(`/b/${b.id}/`)}>{b.name}<small>{b.name_ko}</small></a><TierTag tier={b.tier} />{!isVerified(b) && <ReviewTag />}</td>
               <td class="yr">{foundedText(b.founded)}</td><td class="hide-m">{countryName(b.origin)}</td>
-              <td><div class="ln">{b.lines.map((l) => <div><span>{l.name}</span><GradeTag grade={lineGrade(l, b.origin)} short={false} /><CountryChip code={l.made_in} origin={b.origin} /></div>)}</div></td>
-              <td class="hide-m"><TierTag tier={b.tier} bare /></td>
+              <td><div class="ln">{productsOf(b).map((p) => <div><span>{p.name}</span><GradeTag grade={p.grade} short={false} /><CountryChip code={p.made_in} origin={b.origin} /></div>)}</div></td>
               <td class="hide-m"><ScoreMeters scores={b.scores} /></td>
             </tr>
           ))}

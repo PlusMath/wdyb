@@ -8,7 +8,7 @@ type Idx = {
   categories: { id: string; name: string; en: string; count: number }[];
   brands: {
     id: string; name: string; ko: string; founded: number | null; origin: string; country: string; city: string;
-    cats: string[]; tier: string; tierLabel: string; review: string; summary: string;
+    cats: string[]; tier: string; tierName: string; tierLabel: string; models: string; review: string; summary: string;
   }[];
 };
 
@@ -36,12 +36,12 @@ function html(idx: Idx, q: string) {
   const k = kq.toLowerCase();
   const cats = idx.categories.filter((c) => (c.name + ' ' + c.en).toLowerCase().includes(k));
   const bs = idx.brands.filter((b) =>
-    (b.name + b.ko + b.id + b.country + b.city + b.cats.join()).toLowerCase().includes(k),
+    (b.name + b.ko + b.id + b.country + b.city + b.cats.join() + ' ' + b.models).toLowerCase().includes(k),
   );
   return `<div class="wrap"><div class="s-head"><h1><q>${esc(kq)}</q> 검색</h1><span class="lbl">품목 ${cats.length} · 브랜드 ${bs.length}</span></div>
   <div class="s-list">
   ${cats.map((c) => `<a class="s-row cat" href="${u(`/c/${c.id}/`)}"><span class="y">품목</span><div><h3>${hl(c.name, kq)}<small>${hl(c.en, kq)}</small></h3></div><span style="font-size:13.5px;color:var(--muted)">${c.count}개 브랜드</span><span>→</span></a>`).join('')}
-  ${bs.map((b) => `<a class="s-row" href="${u(`/b/${b.id}/`)}"><span class="y">${b.founded ?? '—'}</span><div><h3>${hl(b.name, kq)}<small>${hl(b.ko, kq)}</small></h3><p>${esc(b.summary)}</p></div><span style="font-size:13.5px">${hl(b.country + ' ' + b.city, kq)} · ${b.cats.map((c) => hl(c, kq)).join(', ')}</span><span><span class="tier ${b.tier}">${esc(b.tierLabel)}</span>${b.review === 'verified' ? '' : ' <span class="rv">검수 전</span>'}</span></a>`).join('')}
+  ${bs.map((b) => `<a class="s-row" href="${u(`/b/${b.id}/`)}"><span class="y">${b.founded ?? '—'}</span><div><h3>${hl(b.name, kq)} <span class="tbadge ${b.tier} sm"><i>${esc(b.tierName)}</i><b>${esc(b.tierLabel)}</b></span><small>${hl(b.ko, kq)}</small></h3><p>${esc(b.summary)}</p></div><span style="font-size:13.5px">${hl(b.country + ' ' + b.city, kq)} · ${b.cats.map((c) => hl(c, kq)).join(', ')}</span><span>${b.review === 'verified' ? '' : '<span class="rv">검수 전</span>'}</span></a>`).join('')}
   ${!cats.length && !bs.length ? `<div class="empty"><b>아직 기록하지 않은 이름입니다.</b>한글·영문 이름을 바꿔 검색하거나 <a class="u" href="${u('/')}">전체 아카이브</a>에서 찾아 보세요.</div>` : ''}
   </div></div>`;
 }
