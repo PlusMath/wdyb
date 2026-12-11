@@ -1,0 +1,7 @@
+# OS·편집기 잡파일
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+
+# 빌드 산출물·의존성은 site/.gitignore 에서 따로 제외합니다 (node_modules, dist, .astro)

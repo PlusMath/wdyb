@@ -97,6 +97,7 @@ site/
 정적 결과물만 올리면 됩니다(서버 어댑터 불필요).
 
 - Framework preset: **Astro**
+- Root directory: `site` (저장소 루트는 프로젝트 전체 `heritage-brands/` 입니다)
 - Build command: `npm run build`
 - Build output directory: `dist`
 - 환경 변수: `NODE_VERSION` 을 `package.json` 의 `engines` 이상으로 (예: `24`)

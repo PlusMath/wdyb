@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어디꺼 — 시안 v2</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f0ea; --paper-2:#e7e3d9; --white:#fbfaf7;
+  --ink:#171614; --ink-2:#45423c; --muted:#7d786d; --rule:#cfc9bc; --rule-2:#dcd7cb;
+  --oxide:#a8431f;           /* 단 하나의 강조색: 주물 녹 */
+  --moss:#3f5a3c; --ochre:#c9962e;
+  --serif:"Hahmlet","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono","Pretendard Variable","Pretendard","Malgun Gothic",monospace;
+  --w:1240px; --pad:32px;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:3px}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.2;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.lbl{font:500 11.5px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif)}
+.u{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.u:hover{color:var(--oxide)}
+
+/* ---------- 고지 띠 + 헤더 ---------- */
+.notice{background:var(--ochre);color:var(--ink);font-size:13px;line-height:1.5}
+.notice .wrap{padding-top:8px;padding-bottom:8px;display:flex;gap:14px;align-items:baseline}
+.notice b{font:500 11px var(--mono);letter-spacing:.1em;white-space:nowrap;margin-right:8px}
+.top{background:var(--paper);border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:20}
+.top .wrap{display:grid;grid-template-columns:auto 1fr minmax(220px,320px);gap:40px;align-items:center;height:68px}
+.wordmark{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.wordmark .nm{font:800 23px/1 var(--serif);letter-spacing:-.02em}
+.wordmark .sub{font:500 10.5px var(--mono);letter-spacing:.14em;color:var(--muted)}
+nav.main{display:flex;gap:26px;font-size:15px;font-weight:600}
+nav.main a{padding:22px 0;border-bottom:2px solid transparent}
+nav.main a.on{border-color:var(--ink)}
+nav.main a:hover{color:var(--oxide)}
+.search{display:flex;align-items:center;gap:8px;border-bottom:1.5px solid var(--ink);height:38px}
+.search svg{width:17px;height:17px;flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:15px var(--sans);color:var(--ink);height:100%;outline:none}
+.search input::placeholder{color:var(--muted)}
+.search kbd{font:500 11px var(--mono);color:var(--muted);border:1px solid var(--rule);padding:1px 5px}
+
+main{min-height:60vh}
+footer.site{background:var(--ink);color:#bdb7aa;font-size:13.5px;margin-top:0}
+footer.site .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding-top:44px;padding-bottom:52px}
+footer.site .nm{font:800 22px var(--serif);color:var(--white)}
+footer.site h4{font:500 11px var(--mono);letter-spacing:.12em;color:#8a857b;margin-bottom:10px}
+footer.site a{color:var(--white)}
+
+/* ---------- 공통 조각 ---------- */
+.tier{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--sans);white-space:nowrap}
+.tier::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.tier.heritage{color:var(--oxide)} .tier.proven{color:var(--moss)} .tier.value{color:#8b6a1a}
+.cc{font:500 11.5px/1 var(--mono);letter-spacing:.06em;padding:4px 6px;border:1px solid currentColor;white-space:nowrap;display:inline-block}
+.cc.home{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.cc.away{color:var(--oxide)}
+.cc.mix{color:var(--muted);border-style:dashed}
+/* 라인별 생산 막대 */
+.mbar{display:flex;gap:2px;height:10px;width:100%}
+.mbar i{flex:1;background:var(--ink)}
+.mbar i.away{background:var(--oxide)}
+.mbar i.mix{background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 5px);outline:1px solid var(--rule);outline-offset:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:8px;background:var(--ink)}
+.legend i.away{background:var(--oxide)}
+.legend i.mix{background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 5px);outline:1px solid var(--rule)}
+.todo{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:0;color:#8b6a1a;border:1px dashed #c8ab63;padding:5px 7px;background:#f6edd6}
+.empty{padding:64px 0;font-size:15px;color:var(--ink-2)}
+.empty b{display:block;font:700 26px var(--serif);margin-bottom:8px;color:var(--ink)}
+
+/* =========================================================
+   HOME — 편집/탐색
+   ========================================================= */
+.h-lead{display:grid;grid-template-columns:7fr 5fr;border-bottom:1px solid var(--ink)}
+.h-lead .l{padding:64px 56px 56px 0;border-right:1px solid var(--ink)}
+.h-lead h1{font:700 clamp(38px,5.2vw,68px)/1.12 var(--serif);letter-spacing:-.035em}
+.h-lead h1 .o{color:var(--oxide)}
+.h-lead .l p{font-size:18px;color:var(--ink-2);max-width:31em;margin-top:28px;line-height:1.7}
+.h-lead .l .row{display:flex;gap:28px;margin-top:36px;font-size:15px;font-weight:600}
+.h-lead .r{padding:40px 0 40px 44px;display:flex;flex-direction:column}
+.feature{background:var(--ink);color:var(--white);padding:28px 28px 24px;display:flex;flex-direction:column;gap:18px;flex:1;transition:background .2s}
+.feature:hover{background:#26231f}
+.feature .lbl{color:#a29c90}
+.feature h2{font:700 27px/1.3 var(--serif);letter-spacing:-.02em}
+.feature .flow{display:grid;gap:10px;margin-top:auto}
+.flow-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding-top:10px;border-top:1px solid #3a3630;font-size:14px}
+.flow-row .to{display:flex;align-items:center;gap:8px}
+.flow-row .to .cc.home{background:var(--white);color:var(--ink)}
+.feature .more{font-size:13.5px;color:#cfc8ba}
+
+/* 품목 선반 (Kinfolk 세로 플레이트 + 29CM 색면) */
+.shelf-h{display:flex;justify-content:space-between;align-items:end;padding:56px 0 18px;border-bottom:1px solid var(--ink)}
+.shelf-h h2{font:700 30px var(--serif);letter-spacing:-.02em}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+.cover{--cc:#ccc;--ct:var(--ink);background:var(--cc);color:var(--ct);aspect-ratio:3/4.2;padding:18px 18px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s ease}
+.cover:hover{transform:translateY(-4px)}
+.cover .no{font:500 11px var(--mono);letter-spacing:.12em;opacity:.75}
+.cover .yr{font:300 clamp(54px,6.4vw,86px)/.9 var(--serif);letter-spacing:-.05em;margin-top:auto}
+.cover .yr small{display:block;font:500 11.5px var(--mono);letter-spacing:.02em;opacity:.7;margin-bottom:6px}
+.cover .nm{font:700 22px/1.2 var(--sans);letter-spacing:-.02em;margin-top:14px;padding-top:12px;border-top:1px solid currentColor}
+.cover .en{font-size:12.5px;opacity:.75;display:flex;justify-content:space-between}
+.soon-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px;color:var(--muted)}
+.soon-row span.s{border:1px dashed var(--rule);padding:6px 12px;color:var(--ink-2)}
+
+/* 3단 신문 그리드 (Monocle) */
+.news{display:grid;grid-template-columns:1.6fr 1fr 1fr;margin-top:64px;border-top:3px solid var(--ink)}
+.news > *{padding:22px 26px 28px}
+.news > *:first-child{padding-left:0}
+.news > *:last-child{padding-right:0}
+.news > * + *{border-left:1px solid var(--rule)}
+.news .lead .yr{font:800 120px/.85 var(--serif);letter-spacing:-.06em;color:var(--oxide);margin:14px 0 18px}
+.news .lead h3{font:700 30px/1.25 var(--serif);letter-spacing:-.02em}
+.news .lead p{font-size:16.5px;color:var(--ink-2);margin-top:12px;max-width:30em}
+.news .lead a:hover h3,.news .item a:hover h3{color:var(--oxide)}
+.news .item + .item{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+.news .item .yr{font:500 13px var(--mono);color:var(--oxide)}
+.news .item h3{font:700 19px/1.35 var(--serif);margin-top:6px}
+.news .item p{font-size:14.5px;color:var(--ink-2);margin-top:6px}
+.news .colh{margin-bottom:14px}
+
+/* 창립 연도 축 */
+.axis-sec{margin-top:72px}
+.axis-sec header{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.axis-sec h2{font:700 30px var(--serif);letter-spacing:-.02em}
+.axis-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.axis{position:relative;height:300px;min-width:1100px;margin-top:8px}
+.axis .base{position:absolute;left:0;right:0;bottom:40px;height:1px;background:var(--ink)}
+.axis .tick{position:absolute;bottom:18px;font:500 11px var(--mono);color:var(--muted);transform:translateX(-50%)}
+.axis .tick::before{content:"";position:absolute;left:50%;bottom:18px;width:1px;height:8px;background:var(--ink)}
+.axis .pin{position:absolute;bottom:40px;transform:translateX(-1px);display:flex;flex-direction:column;align-items:flex-start}
+.axis .pin .stem{width:1px;background:var(--ink);order:2}
+.axis .pin a{order:1;display:block;padding:0 0 6px 8px;border-left:1px solid var(--ink);margin-left:0;white-space:nowrap;line-height:1.25}
+.axis .pin a b{display:block;font:700 15px var(--serif)}
+.axis .pin a span{font:500 11px var(--mono);color:var(--muted)}
+.axis .pin a:hover b{color:var(--oxide)}
+.axis .pin .dot{position:absolute;bottom:-4px;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.axis .pin.heritage .dot{background:var(--oxide)} .axis .pin.proven .dot{background:var(--moss)} .axis .pin.value .dot{background:var(--ochre)}
+
+/* 원칙 밴드 (Hodinkee 먹색 섹션) */
+.band{background:var(--ink);color:var(--white);margin-top:80px}
+.band .wrap{display:grid;grid-template-columns:1fr 2fr;gap:56px;padding-top:64px;padding-bottom:68px}
+.band h2{font:700 34px/1.25 var(--serif);letter-spacing:-.02em}
+.band .lbl{color:#9a9488}
+.band ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.band li{padding:0 24px;border-left:1px solid #3b3832}
+.band li .n{font:300 64px/1 var(--serif);color:var(--ochre);letter-spacing:-.04em}
+.band li b{display:block;font-size:18px;margin:16px 0 8px}
+.band li p{font-size:14.5px;color:#bdb7aa}
+.band a.u{color:var(--white)}
+
+/* =========================================================
+   CATEGORY — 비교
+   ========================================================= */
+.cat-band{--cc:#ccc;--ct:var(--ink);background:var(--cc);color:var(--ct)}
+.cat-band .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-top:28px;padding-bottom:36px}
+.crumb{font-size:13.5px;opacity:.8;margin-bottom:56px}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.cat-band h1{font:800 clamp(52px,8vw,112px)/.95 var(--sans);letter-spacing:-.05em}
+.cat-band .en{font:300 22px var(--serif);margin-top:12px;opacity:.85}
+.cat-band dl{display:grid;grid-template-columns:auto auto;gap:6px 20px;margin:0;font-size:14px;border-top:1px solid currentColor;padding-top:14px;min-width:260px}
+.cat-band dt{font:500 12px/1.9 var(--mono);letter-spacing:.04em;opacity:.75}
+.cat-band dd{margin:0;font-weight:600;text-align:right}
+
+.cat-body{display:grid;grid-template-columns:240px 1fr;gap:48px;padding-top:36px;padding-bottom:96px}
+.side{position:sticky;top:92px;align-self:start}
+.fgrp{margin-bottom:28px}
+.fgrp > .lbl{display:block;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;font-size:14.5px;color:var(--muted);cursor:pointer;text-align:left;min-height:34px}
+.opt::before{content:"";width:7px;height:7px;border:1px solid var(--muted);flex:none}
+.opt[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.opt[aria-pressed="true"]::before{background:var(--ink);border-color:var(--ink)}
+.opt:hover{color:var(--ink)}
+.guide{background:var(--white);border:1px solid var(--rule-2);padding:18px 18px 8px;font-size:14px}
+.guide h3{font:700 15px var(--sans);margin-bottom:8px}
+.guide ul{margin:0 0 16px;padding:0;list-style:none}
+.guide li{padding:7px 0;border-top:1px solid var(--rule-2);color:var(--ink-2);line-height:1.5}
+.guide .avoid li::before{content:"✕ ";color:var(--oxide);font-size:11px}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.toolbar .cnt{font-size:15px}
+.toolbar .cnt b{font:800 22px var(--serif);margin-right:4px}
+.tier-h{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;margin:40px 0 16px}
+.tier-h h2{font:700 24px var(--serif);letter-spacing:-.02em}
+.tier-h p{color:var(--muted);font-size:14px}
+.tier-h:first-child{margin-top:28px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--white);border:1px solid var(--rule-2);display:flex;flex-direction:column;transition:border-color .2s, transform .2s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card .plate{--cc:#ccc;--ct:var(--ink);background:var(--cc);color:var(--ct);height:150px;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.card .plate .y{font:300 64px/.85 var(--serif);letter-spacing:-.05em}
+.card .plate .c{font:500 28px/1 var(--mono);letter-spacing:.02em;opacity:.9}
+.card .plate .t{position:absolute;top:12px;left:16px;font:500 10.5px var(--mono);letter-spacing:.12em;opacity:.75}
+.card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font:700 21px/1.2 var(--serif);letter-spacing:-.02em}
+.card h3 small{display:block;font:500 13px var(--sans);color:var(--muted);margin-top:4px;letter-spacing:0}
+.card p{font-size:14px;color:var(--ink-2);line-height:1.6}
+.card .lines{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule-2);display:grid;gap:8px}
+.card .lines .lbl{display:flex;justify-content:space-between}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.cmp th{font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--muted);text-align:left;padding:14px 10px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.cmp td{padding:16px 10px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp tr.r{cursor:pointer}
+.cmp tr.r:hover td{background:var(--white)}
+.cmp .bn{font:700 17px var(--serif)}
+.cmp .bn small{display:block;font:400 12.5px var(--sans);color:var(--muted)}
+.cmp .yr{font:500 15px var(--mono)}
+.cmp .ln{display:grid;gap:5px;min-width:250px}
+.cmp .ln div{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:13px}
+.cmp .sc{display:grid;grid-template-columns:auto 60px;gap:3px 8px;font-size:12px;color:var(--muted);align-items:center}
+.meter{height:5px;background:var(--rule-2);position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.others{margin-top:72px;border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.others a{background:var(--cc);color:var(--ct);padding:10px 16px;font-weight:700;font-size:15px}
+
+/* =========================================================
+   BRAND — 소장품 기록 (V&A)
+   ========================================================= */
+.plate-x{background:#1e1c19;color:var(--white);position:relative;overflow:hidden}
+.plate-x .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;min-height:440px;padding-top:28px;padding-bottom:36px}
+.plate-x .crumb{margin-bottom:0;color:#bdb7aa;opacity:1}
+.plate-x .ident{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.plate-x .rec{font:500 11.5px var(--mono);letter-spacing:.12em;color:#9a9488}
+.plate-x h1{font:700 clamp(44px,6vw,84px)/1 var(--serif);letter-spacing:-.04em}
+.plate-x .ko{font-size:20px;color:#d6d0c3;margin-top:14px;font-weight:500}
+.specimen{--cc:#555;--ct:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:var(--cc);color:var(--ct);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;min-height:340px}
+.specimen .big{font:300 clamp(110px,15vw,210px)/.8 var(--serif);letter-spacing:-.06em;margin-top:auto}
+.specimen .sp-top{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.12em;opacity:.85}
+.specimen .cap{font-size:12.5px;opacity:.8;margin-top:14px;border-top:1px solid currentColor;padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+.specimen .city{font:700 18px var(--sans);margin-top:14px}
+
+.rec-body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:64px;padding-top:44px;padding-bottom:96px}
+.summary{font:500 23px/1.6 var(--serif);letter-spacing:-.01em;max-width:34em}
+.rsec{margin-top:56px}
+.rsec > header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
+.rsec > header h2{font:700 22px var(--serif);letter-spacing:-.02em}
+.rsec > header span{font-size:13px;color:var(--muted)}
+/* 라인별 흐름 */
+.lrow{display:grid;grid-template-columns:minmax(0,1.3fr) 190px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--rule)}
+.lrow .n{font-weight:700;font-size:16px}
+.lrow .route{display:flex;align-items:center;gap:6px}
+.lrow .route .arrow{flex:1;height:1px;background:var(--ink);position:relative;min-width:24px}
+.lrow .route .arrow::after{content:"";position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:6px solid var(--ink);border-right:0}
+.lrow .note{font-size:13.5px;color:var(--ink-2)}
+.lrow .st{display:block;font:500 11.5px var(--mono);letter-spacing:.02em;margin-top:4px}
+.lrow .st.home{color:var(--moss)} .lrow .st.away{color:var(--oxide)} .lrow .st.mix{color:#8b6a1a}
+.lsum{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:16px}
+/* 소유 이력 */
+.prov{list-style:none;margin:0;padding:0}
+.prov li{display:grid;grid-template-columns:120px 28px 1fr;align-items:start;min-height:64px}
+.prov .y{font:700 30px/1 var(--serif);letter-spacing:-.03em;padding-top:14px}
+.prov .rail{position:relative;align-self:stretch}
+.prov .rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink)}
+.prov li:first-child .rail::before{top:22px}
+.prov .rail::after{content:"";position:absolute;left:50%;top:18px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);transform:translateX(-50%)}
+.prov .t{padding:15px 0 18px 10px;border-bottom:1px solid var(--rule-2);font-size:16px}
+.prov li.now .y{color:var(--oxide);font-size:22px;padding-top:18px}
+.prov li.now .rail::before{bottom:auto;height:22px}
+.prov li.now .rail::after{background:var(--oxide);border-color:var(--oxide)}
+.prov li.now .t{font-weight:700;border-bottom:0}
+.prov li.now .t small{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:var(--muted);font-weight:400}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.fit > div{padding:18px 24px 6px 0}
+.fit > div + div{padding-left:24px;border-left:1px solid var(--rule)}
+.fit h3{font:500 12px var(--mono);letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.fit ul{list-style:none;margin:0;padding:0}
+.fit li{padding:10px 0;border-bottom:1px solid var(--rule-2);display:grid;grid-template-columns:22px 1fr;font-size:15.5px}
+.fit li::before{font:700 15px var(--mono)}
+.fit .g li::before{content:"+";color:var(--moss)}
+.fit .c li::before{content:"!";color:var(--oxide)}
+/* 기록 패널 dl (V&A) */
+dl.rec{display:grid;grid-template-columns:150px 1fr;margin:0;font-size:15px}
+dl.rec dt,dl.rec dd{margin:0;padding:14px 0;border-bottom:1px dashed var(--rule)}
+dl.rec dt{font:500 12px/1.9 var(--mono);letter-spacing:.04em;color:var(--muted)}
+
+aside.card-r{position:sticky;top:92px;align-self:start}
+.idx{background:var(--white);border:1px solid var(--rule-2)}
+.idx > div{padding:18px 20px;border-bottom:1px solid var(--rule-2)}
+.idx > div:last-child{border-bottom:0}
+.idx dl{display:grid;grid-template-columns:76px 1fr;gap:8px 12px;margin:10px 0 0;font-size:14px}
+.idx dt{font:500 11.5px/1.9 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.idx dd{margin:0}
+.idx .chips{display:flex;gap:6px;flex-wrap:wrap}
+.idx .chips a{border:1px solid var(--ink);padding:3px 9px;font-size:13px}
+.idx .chips a:hover{background:var(--ink);color:var(--white)}
+.idx .sc{display:grid;grid-template-columns:64px 1fr 18px;gap:8px 10px;align-items:center;font-size:13px;margin-top:10px}
+.idx .sc span:last-child{font:500 12px var(--mono);text-align:right}
+ol.fn{margin:10px 0 0;padding:0;list-style:none;counter-reset:f;font-size:13.5px}
+ol.fn li{counter-increment:f;display:grid;grid-template-columns:26px 1fr;padding:6px 0;word-break:break-all}
+ol.fn li::before{content:counter(f);font:500 11px/1.9 var(--mono);color:var(--oxide)}
+ol.fn a{text-decoration:underline;text-underline-offset:3px}
+.verify{display:flex;justify-content:space-between;gap:10px;background:var(--ink);color:var(--white);padding:14px 20px!important;font-size:13px}
+.verify b{font:500 13px var(--mono)}
+.sib{margin-top:20px;font-size:14px}
+.sib a{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule)}
+.sib a:hover{color:var(--oxide)}
+.sib a span{font:500 12px var(--mono);color:var(--muted)}
+
+/* =========================================================
+   CRITERIA — 읽기
+   ========================================================= */
+.cr-head{display:grid;grid-template-columns:5fr 7fr;gap:56px;padding-top:72px;padding-bottom:56px;border-bottom:1px solid var(--ink)}
+.cr-head h1{font:700 clamp(44px,6vw,80px)/1.05 var(--serif);letter-spacing:-.045em}
+.cr-head .intro{font:500 21px/1.7 var(--serif);color:var(--ink-2);align-self:end}
+.cr-head .intro::first-letter{font-size:1.6em;color:var(--oxide)}
+.tierband{display:grid;grid-template-columns:repeat(3,1fr)}
+.tierband > div{padding:30px 28px 36px;min-height:230px;display:flex;flex-direction:column}
+.tierband .heritage{background:var(--oxide);color:var(--white)}
+.tierband .proven{background:var(--moss);color:var(--white)}
+.tierband .value{background:var(--ochre);color:var(--ink)}
+.tierband .k{font:500 12px var(--mono);letter-spacing:.04em;opacity:.8}
+.tierband h3{font:700 34px var(--serif);margin-top:auto;letter-spacing:-.03em}
+.tierband p{font-size:15px;margin-top:8px;opacity:.92}
+.tierband .n{font:500 12px var(--mono);margin-top:14px;opacity:.85}
+.crit5{display:grid;grid-template-columns:200px 1fr;gap:56px;padding-top:72px}
+.crit5 aside{position:sticky;top:100px;align-self:start}
+.crit5 aside h2{font:700 28px/1.3 var(--serif);letter-spacing:-.02em}
+.crit5 aside p{color:var(--muted);font-size:14px;margin-top:10px}
+.cr-item{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--rule)}
+.cr-item:first-child{border-top:1px solid var(--ink)}
+.cr-item .n{font:300 72px/.85 var(--serif);letter-spacing:-.05em;color:var(--oxide)}
+.cr-item h3{font:700 24px var(--serif);letter-spacing:-.02em}
+.cr-item p{font-size:16.5px;color:var(--ink-2);margin-top:8px;max-width:36em}
+.rules{margin:80px 0 96px;display:grid;grid-template-columns:200px 1fr;gap:56px}
+.rules h2{font:700 28px var(--serif)}
+.rules ol{margin:0;padding:0;list-style:none;columns:2;column-gap:40px}
+.rules li{break-inside:avoid;padding:14px 0 14px 0;border-top:1px solid var(--ink);font-size:16px;margin-bottom:10px}
+.rules li b{display:block;font:500 12px var(--mono);letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+.s-head{padding:48px 0 18px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.s-head h1{font:700 40px var(--serif);letter-spacing:-.03em}
+.s-head h1 q{color:var(--oxide)}
+.s-head h1 q::before{content:"‘"} .s-head h1 q::after{content:"’"}
+.s-list{padding-bottom:96px}
+.s-row{display:grid;grid-template-columns:90px 1fr 220px 120px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.s-row:hover{background:var(--white)}
+.s-row .y{font:300 34px/1 var(--serif);letter-spacing:-.04em}
+.s-row h3{font:700 20px var(--serif)}
+.s-row h3 small{font:500 13px var(--sans);color:var(--muted);margin-left:8px}
+.s-row p{font-size:14px;color:var(--ink-2);margin-top:4px}
+.s-row.cat .y{font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted)}
+mark{background:#f0d98f;color:inherit;padding:0 1px}
+
+/* 한글이 섞이는 라벨은 산세리프로 (모노 대체 글꼴의 넓은 자간 방지) */
+.lbl,dl.rec dt,.idx dt,.cat-band dt,.fit h3,.rules li b,.tierband .k,.cover .yr small,.cmp th,.lrow .st,footer.site h4{font-family:var(--sans);font-weight:600;letter-spacing:.02em}
+.specimen .city{margin-top:34px}
+.axis-list{display:none;list-style:none;margin:0;padding:0}
+.axis-list li a{display:grid;grid-template-columns:64px 14px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.axis-list .y{font:500 15px var(--mono)}
+.axis-list .d{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.axis-list .heritage .d{background:var(--oxide)} .axis-list .proven .d{background:var(--moss)} .axis-list .value .d{background:var(--ochre)}
+.axis-list b{font:700 16px var(--serif)}
+.axis-list span.o{font:500 12px var(--mono);color:var(--muted)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1000px){
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .rec-body{grid-template-columns:1fr;gap:40px}
+  aside.card-r{position:static}
+}
+@media (max-width:860px){
+  :root{--pad:20px}
+  .notice .wrap{display:block}
+  .top{position:static}
+  .top .wrap{grid-template-columns:minmax(0,1fr) auto;height:auto;gap:6px 16px;padding-top:12px;padding-bottom:10px}
+  .top .wrap > *{min-width:0}
+  .wordmark .sub,.search kbd{display:none}
+  .search{grid-column:1/-1}
+  nav.main{gap:16px;font-size:14px}
+  nav.main a{padding:6px 0}
+  .h-lead{grid-template-columns:1fr}
+  .h-lead .l{padding:40px 0 32px;border-right:0}
+  .h-lead .r{padding:0 0 32px}
+  .shelf{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cover{aspect-ratio:3/3.9}
+  .cover .nm{font-size:18px}
+  .news{grid-template-columns:1fr}
+  .news > *{padding:22px 0!important}
+  .news > * + *{border-left:0;border-top:1px solid var(--rule)}
+  .news .lead .yr{font-size:84px}
+  .band .wrap{grid-template-columns:1fr;gap:28px;padding-top:44px;padding-bottom:48px}
+  .band ol{grid-template-columns:1fr;gap:24px}
+  .band li{padding:0 0 0 16px}
+  .axis-sec header{flex-direction:column;align-items:flex-start}
+  .axis-wrap{display:none}
+  .axis-list{display:block}
+  .cat-band .wrap{grid-template-columns:1fr;gap:24px}
+  .crumb{margin-bottom:28px}
+  .cat-band dl{min-width:0}
+  .cat-body{grid-template-columns:1fr;gap:24px;padding-top:20px}
+  .side{position:static}
+  .side .fgrp{margin-bottom:14px}
+  .side .fgrp .opts{display:flex;flex-wrap:wrap;gap:0 16px}
+  .side .fgrp .opt{width:auto}
+  .guide{display:none}
+  .guide.m{display:block;margin-top:40px}
+  .cmp .hide-m{display:none}
+  .cmp .ln{min-width:0}
+  .plate-x .wrap{grid-template-columns:1fr;min-height:0;gap:24px}
+  .specimen{min-height:220px}
+  .lrow{grid-template-columns:1fr;gap:8px}
+  .lrow .route{max-width:220px}
+  .prov li{grid-template-columns:76px 24px 1fr}
+  .prov .y{font-size:22px}
+  .fit{grid-template-columns:1fr}
+  .fit > div + div{padding-left:0;border-left:0}
+  dl.rec{grid-template-columns:1fr}
+  dl.rec dt{border-bottom:0;padding-bottom:0}
+  .summary{font-size:19px}
+  .cr-head{grid-template-columns:1fr;gap:24px;padding-top:44px}
+  .tierband{grid-template-columns:1fr}
+  .tierband > div{min-height:160px}
+  .crit5,.rules{grid-template-columns:1fr;gap:20px}
+  .crit5 aside{position:static}
+  .cr-item{grid-template-columns:64px 1fr;gap:14px}
+  .cr-item .n{font-size:44px}
+  .rules ol{columns:1}
+  .s-row{grid-template-columns:60px 1fr;gap:6px 14px}
+  .s-row > :nth-child(3),.s-row > :nth-child(4){grid-column:2}
+  footer.site .wrap{grid-template-columns:1fr;gap:24px}
+}
+@media (min-width:861px){ .guide.m{display:none} }
+@media (prefers-reduced-motion:no-preference){
+  #app{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){ .cover,.card{transition:none} }
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><b>DRAFT · v2</b><span>화면 시안입니다. 브랜드 정보는 구성을 보여 주기 위한 샘플이며 게시 전 출처 검수가 필요합니다. ‘확인 필요’는 아직 조사하지 않은 칸입니다.</span></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="#/"><span class="nm" data-site-name></span><span class="sub">HERITAGE BRAND ARCHIVE</span></a>
+  <nav class="main" aria-label="주요 메뉴">
+    <a href="#/" data-nav="home">아카이브</a>
+    <a href="#/c/knife" data-nav="cat">품목</a>
+    <a href="#/criteria" data-nav="criteria">선정 기준</a>
+  </nav>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="브랜드·품목·나라 검색" autocomplete="off" aria-label="검색">
+    <kbd>/</kbd>
+  </label>
+</div></header>
+
+<main><div id="app"></div></main>
+
+<footer class="site"><div class="wrap">
+  <div><div class="nm" data-site-name></div><p style="margin-top:10px">오래 쓸 브랜드를 품목별로 기록하는 개인 아카이브.</p></div>
+  <div><h4>운영 원칙</h4>광고·협찬을 받지 않습니다. 모든 사실에 출처와 최종 확인일을 적습니다. 브랜드 로고와 제품 사진은 쓰지 않습니다.</div>
+  <div><h4>바로가기</h4><a class="u" href="#/criteria">선정 기준</a> · <a class="u" href="#/">전체 아카이브</a></div>
+</div></footer>
+
+<script>
+/* 사이트 이름은 여기 한 곳만 바꾸면 됩니다 */
+const SITE_NAME = '어디꺼';
+
+const C = {DE:'독일',FR:'프랑스',US:'미국',GB:'영국',JP:'일본',CH:'스위스',TH:'태국',ASIA:'아시아 복수국',MIX:'라인별 상이'};
+const TIERS = {
+  heritage:{label:'헤리티지', desc:'오랜 업력과 품질을 함께 지켜 온 브랜드'},
+  proven:{label:'검증된 강자', desc:'역사는 짧아도 품질 평판이 확실한 브랜드'},
+  value:{label:'합리적 대안', desc:'값은 낮지만 품질 관리가 되는 브랜드'}
+};
+const CATS = [
+  {id:'knife', name:'식칼', en:'Kitchen Knives',
+   guide:{how:['단조(forged)인지 프레스(stamped)인지 확인','강재 이름과 경도(HRC)를 공개하는지','같은 브랜드라도 라인마다 생산지가 다름'], avoid:['강재·생산지 표기가 없는 세트 상품','브랜드명과 비슷한 이름의 유사 로고']}},
+  {id:'castiron', name:'무쇠·주물 냄비', en:'Cast Iron',
+   guide:{how:['법랑 코팅인지 시즈닝 무쇠인지 먼저 정하기','주물 라인과 스톤웨어·스테인리스 라인을 구분','보증 조건(평생/기간)을 라인별로 확인'], avoid:['제조국이 상자에만 있고 본체에 없는 제품']}},
+  {id:'tools', name:'수공구', en:'Hand Tools',
+   guide:{how:['공구강 종류와 경도 표기','개별 부품·수리 서비스 여부'], avoid:['브랜드 없이 세트 개수만 강조하는 공구 세트']}},
+  {id:'pen', name:'필기구', en:'Writing Instruments',
+   guide:{how:['닙(펜촉) 교체·수리가 가능한지','잉크 방식(카트리지·컨버터) 호환성'], avoid:['정식 수입품과 병행 수입품의 AS 차이를 모르고 구매']}},
+  {id:'boots', name:'워크부츠', en:'Work Boots',
+   guide:{how:['굿이어 웰트 등 창갈이 가능한 제법인지','같은 모델도 생산 라인별 제조국 확인'], avoid:['‘영국 브랜드’라는 말만 보고 영국 생산이라고 짐작하기']}},
+];
+const SOON = ['프라이팬','우산','수건·침구','아웃도어 의류','손목시계'];
+/* 품목 고유 색 (29CM·나카가와 마사시치 참고: 품목마다 다른 색면) */
+const CAT_COLOR = {
+  knife:   {cc:'#b9c2c3', ct:'#171614'},
+  castiron:{cc:'#2a2522', ct:'#f3efe6'},
+  tools:   {cc:'#c9962e', ct:'#171614'},
+  pen:     {cc:'#22344d', ct:'#eef0f2'},
+  boots:   {cc:'#6b3d27', ct:'#f6eee6'},
+};
+
+const B = {
+ 'zwilling':{name:'Zwilling J.A. Henckels',ko:'즈윌링 J.A. 헹켈',founded:1731,origin:'DE',city:'졸링겐',tier:'heritage',cats:['knife'],
+   owner:'Wilh. Werhahn KG (1970년부터 단독 주주)',
+   summary:'1731년 쌍둥이 상표로 시작한 졸링겐의 대표 칼 브랜드. 라인이 많아 어떤 로고·라인인지가 품질과 생산지를 가릅니다.',
+   lines:[{n:'TWIN·Pro 등 단조 라인',m:'DE',note:'졸링겐 생산'},{n:'MIYABI 등 일본도 라인',m:'JP',note:'세키 생산'},{n:'HENCKELS(1인 로고) 보급 라인',m:'MIX',note:'독일 외 생산 비중이 높음 — 제품별 표기 확인'}],
+   timeline:[[1731,'쌍둥이(TWIN) 상표 등록'],[1970,'Werhahn KG 단독 주주'],[2008,'프랑스 주물 브랜드 Staub 인수']],
+   good:['단조 칼을 오래 쓰고 싶은 분','국내 매장에서 직접 쥐어 보고 고르고 싶은 분'],
+   caution:['쌍둥이 로고(ZWILLING)와 1인 로고(HENCKELS)는 다른 등급','라인마다 생산국이 다름'],
+   scores:{history:5,transparency:4,durability:4,service:4},
+   sources:[['https://www.zwilling.com/','공식 사이트 — 연혁'],['https://en.wikipedia.org/wiki/Zwilling_J._A._Henckels','Wikipedia']],verified:'2026-12-10'},
+ 'wusthof':{name:'Wüsthof',ko:'뷔스트호프',founded:1814,origin:'DE',city:'졸링겐',tier:'heritage',cats:['knife'],
+   owner:'창업 가문 경영',
+   summary:'창업 가문이 지금도 경영하는 졸링겐 칼 브랜드. 대표 라인인 Classic이 졸링겐에서 만들어집니다.',
+   lines:[{n:'Classic·Ikon 등 단조 라인',m:'DE',note:'졸링겐 생산'},{n:'기타·액세서리',m:'MIX',note:'확인 필요'}],
+   timeline:[[1814,'졸링겐에서 창립'],['현재','창업 가문 경영 유지']],
+   good:['무게감 있는 독일식 셰프 나이프를 찾는 분'],
+   caution:['액세서리·보급 라인 생산지는 별도 확인'],
+   scores:{history:5,transparency:4,durability:5,service:3},
+   sources:[['https://www.wusthof.com/','공식 사이트'],['https://en.wikipedia.org/wiki/Wüsthof','Wikipedia']],verified:'2026-12-10'},
+ 'victorinox':{name:'Victorinox',ko:'빅토리녹스',founded:1884,origin:'CH',city:'이바흐',tier:'value',cats:['knife','tools'],
+   owner:'Victorinox 재단 및 창업 가문',
+   summary:'스위스 아미 나이프로 유명하지만, 값싸고 튼튼한 주방칼(Fibrox Pro 등)로도 오래 추천받아 온 브랜드.',
+   lines:[{n:'주방칼 (Fibrox 등)',m:'CH',note:'스위스 생산'},{n:'포켓 나이프',m:'CH',note:'스위스 생산'}],
+   timeline:[[1884,'카를 엘제너가 칼 공방 창립'],[1891,'스위스 군에 나이프 납품 시작']],
+   good:['첫 셰프 나이프를 부담 없이 사려는 분'],
+   caution:['프레스 방식이라 단조 칼과는 무게감이 다름'],
+   scores:{history:5,transparency:4,durability:4,service:3},
+   sources:[['https://www.victorinox.com/','공식 사이트'],['https://en.wikipedia.org/wiki/Victorinox','Wikipedia']],verified:'2026-12-10'},
+ 'le-creuset':{name:'Le Creuset',ko:'르크루제',founded:1925,origin:'FR',city:'프레누아르그랑',tier:'heritage',cats:['castiron'],
+   owner:'개인 소유 (1988년 인수)',
+   summary:'법랑 무쇠 냄비의 대명사. 주물 냄비는 프랑스 공장에서 만들지만 스톤웨어 등 다른 라인은 생산지가 다릅니다.',
+   lines:[{n:'법랑 주물 냄비',m:'FR',note:'프랑스 자사 공장'},{n:'스톤웨어',m:'TH',note:'태국 생산 — 확인 필요'},{n:'스테인리스·논스틱',m:'MIX',note:'확인 필요'}],
+   timeline:[[1925,'프랑스 북부에서 창립'],[1988,'현 소유주에게 인수']],
+   good:['색과 디자인까지 중요한 분','평생 쓸 무쇠 냄비 하나를 찾는 분'],
+   caution:['‘르크루제’라도 주물이 아닌 라인은 생산국이 다름'],
+   scores:{history:5,transparency:4,durability:5,service:4},
+   sources:[['https://www.lecreuset.com/','공식 사이트'],['https://en.wikipedia.org/wiki/Le_Creuset','Wikipedia']],verified:'2026-12-10'},
+ 'staub':{name:'Staub',ko:'스타우브',founded:1974,origin:'FR',city:'알자스',tier:'heritage',cats:['castiron'],
+   owner:'Zwilling J.A. Henckels (2008년 인수)',
+   summary:'알자스의 주물 브랜드. 2008년 즈윌링에 인수됐지만 별도 브랜드로 운영되고, 주물 코코트는 프랑스에서 만듭니다.',
+   lines:[{n:'주물 코코트',m:'FR',note:'프랑스 생산'},{n:'세라믹 라인',m:'MIX',note:'확인 필요'}],
+   timeline:[[1974,'프랑시스 스타우브가 창립'],[2008,'Zwilling에 인수, 독립 브랜드로 유지']],
+   good:['무광 법랑과 찜 요리를 좋아하는 분'],
+   caution:['세라믹은 주물과 다른 제품군'],
+   scores:{history:4,transparency:4,durability:5,service:4},
+   sources:[['https://en.wikipedia.org/wiki/Staub_(cookware)','Wikipedia — 2008년 인수'],['https://www.zwilling.com/','Zwilling 연혁']],verified:'2026-12-10'},
+ 'lodge':{name:'Lodge',ko:'로지',founded:1896,origin:'US',city:'테네시 사우스피츠버그',tier:'value',cats:['castiron'],
+   owner:'창업 가문 경영',
+   summary:'시즈닝 무쇠 팬을 미국 테네시 공장에서 만드는 가족 기업. 가격이 낮은데도 오래 쓴다는 평이 많습니다.',
+   lines:[{n:'시즈닝 무쇠·카본 스틸',m:'US',note:'테네시 자사 주물 공장'},{n:'법랑 주물 (미국산 컬렉션)',m:'US',note:'2023년부터 미국 생산'},{n:'법랑 주물 (기본 컬렉션)',m:'MIX',note:'해외 생산'}],
+   timeline:[[1896,'조지프 로지가 창립'],[2023,'미국산 법랑 주물 컬렉션 생산 시작']],
+   good:['무쇠 팬 입문자','캠핑·야외용으로 막 쓸 팬이 필요한 분'],
+   caution:['법랑 라인 두 가지는 생산국이 다름'],
+   scores:{history:5,transparency:5,durability:5,service:2},
+   sources:[['https://www.lodgecastiron.com/','공식 사이트 — 제품 가이드(제조국)']],verified:'2026-12-10'},
+ 'knipex':{name:'Knipex',ko:'크니펙스',founded:1882,origin:'DE',city:'부퍼탈',tier:'heritage',cats:['tools'],
+   owner:'창업 가문 경영',
+   summary:'플라이어만 전문으로 만드는 독일 가족 기업. 코브라·플라이어 렌치가 대표 제품입니다.',
+   lines:[{n:'플라이어 전 제품',m:'DE',note:'부퍼탈 생산'}],
+   timeline:[[1882,'부퍼탈에서 창립'],['현재','창업 가문 경영 유지']],
+   good:['자주 쓰는 공구 하나만 제대로 사고 싶은 분'],
+   caution:['유사 디자인 제품이 많음 — 각인 확인'],
+   scores:{history:5,transparency:5,durability:5,service:3},
+   sources:[['https://www.knipex.com/','공식 사이트']],verified:'2026-12-10'},
+ 'leatherman':{name:'Leatherman',ko:'레더맨',founded:1983,origin:'US',city:'오리건 포틀랜드',tier:'proven',cats:['tools'],
+   owner:'창업자 측 소유',
+   summary:'멀티툴을 대중화한 미국 브랜드. 역사는 40년 남짓이지만 긴 보증 기간으로 평판을 쌓았습니다.',
+   lines:[{n:'멀티툴 주력 라인',m:'US',note:'포틀랜드 생산'},{n:'일부 보급형',m:'MIX',note:'확인 필요'}],
+   timeline:[[1983,'첫 멀티툴(PST) 출시']],
+   good:['공구를 늘 지니고 다니는 분'],
+   caution:['보급형 라인 생산국 별도 확인'],
+   scores:{history:3,transparency:4,durability:5,service:3},
+   sources:[['https://www.leatherman.com/','공식 사이트']],verified:'2026-12-10'},
+ 'lamy':{name:'Lamy',ko:'라미',founded:1930,origin:'DE',city:'하이델베르크',tier:'heritage',cats:['pen'],
+   owner:'미쓰비시연필 (2024년 인수)',
+   summary:'바우하우스 디자인으로 알려진 독일 필기구 브랜드. 2024년 일본 미쓰비시연필이 지분 전부를 인수했습니다.',
+   lines:[{n:'만년필·볼펜 주력 라인',m:'DE',note:'하이델베르크 생산'}],
+   timeline:[[1930,'하이델베르크에서 창립'],[1966,'LAMY 2000 출시'],[2024,'미쓰비시연필이 지분 전부 인수']],
+   good:['첫 만년필을 찾는 분(사파리)','디자인이 오래가는 펜을 찾는 분(2000)'],
+   caution:['인수 뒤 생산지·품질 변화를 계속 추적할 것'],
+   scores:{history:5,transparency:4,durability:4,service:3},
+   sources:[['https://www.mpuni.co.jp/','미쓰비시연필 보도자료 (2024-02-29)']],verified:'2026-12-10'},
+ 'pelikan':{name:'Pelikan',ko:'펠리칸',founded:1838,origin:'DE',city:'하노버',tier:'heritage',cats:['pen'],
+   owner:'확인 필요',
+   summary:'1838년 잉크·물감 회사로 시작한 독일 필기구 브랜드. 피스톤 필러 만년필 Souverän 라인이 대표입니다.',
+   lines:[{n:'Souverän 만년필',m:'DE',note:'독일 생산'},{n:'학생용·보급형',m:'MIX',note:'확인 필요'}],
+   timeline:[[1838,'하노버에서 창립'],[1929,'첫 만년필 출시']],
+   good:['병잉크를 쓰는 피스톤 방식 만년필을 원하는 분'],
+   caution:['소유 구조는 아직 조사 전'],
+   scores:{history:5,transparency:3,durability:5,service:3},
+   sources:[['https://www.pelikan.com/','공식 사이트']],verified:'2026-12-10'},
+ 'dr-martens':{name:'Dr. Martens',ko:'닥터마틴',founded:1960,origin:'GB',city:'노샘프턴셔 월러스턴',tier:'heritage',cats:['boots'],
+   owner:'런던증권거래소 상장사 (2021년 상장)',
+   summary:'1460 부츠로 유명한 영국 브랜드. 2003년부터 대부분 아시아에서 만들고, 영국 생산은 ‘Made in England’ 라인뿐입니다.',
+   lines:[{n:'일반 라인',m:'ASIA',note:'2003년부터 아시아 공장 생산'},{n:'Made in England 라인',m:'GB',note:'월러스턴 Cobbs Lane 공장'}],
+   timeline:[[1960,'첫 1460 부츠 출시'],[2003,'생산 대부분을 아시아로 이전'],[2007,'영국 Cobbs Lane 공장에서 생산 재개'],[2014,'Permira에 인수'],[2021,'런던증권거래소 상장']],
+   good:['영국 생산을 원하면 Made in England 라인을 지정해서 구매'],
+   caution:['브랜드 국적과 제조국이 다른 대표적 사례','라인별 가격 차이가 큼'],
+   scores:{history:5,transparency:4,durability:3,service:3},
+   sources:[['https://en.wikipedia.org/wiki/Dr._Martens','Wikipedia — 2003년 생산 이전']],verified:'2026-12-10'},
+ 'red-wing':{name:'Red Wing',ko:'레드윙',founded:1905,origin:'US',city:'미네소타 레드윙',tier:'heritage',cats:['boots'],
+   owner:'창업 가문 경영',
+   summary:'미네소타의 작업화 브랜드. Heritage 라인은 굿이어 웰트 제법이라 창갈이를 하며 오래 신을 수 있습니다.',
+   lines:[{n:'Heritage 라인',m:'US',note:'미네소타 생산'},{n:'작업화 일부 라인',m:'MIX',note:'확인 필요'}],
+   timeline:[[1905,'미네소타 레드윙에서 창립']],
+   good:['창갈이하며 10년 이상 신을 부츠를 찾는 분'],
+   caution:['Heritage 외 라인은 생산국 별도 확인'],
+   scores:{history:5,transparency:4,durability:5,service:3},
+   sources:[['https://www.redwingheritage.com/','공식 사이트']],verified:'2026-12-10'},
+};
+
+const FACTS = [
+  {yr:2003,b:'dr-martens',t:'닥터마틴, 생산 대부분을 아시아로',d:'영국 생산은 Made in England 라인만 남았습니다.'},
+  {yr:2024,b:'lamy',t:'라미, 일본 미쓰비시연필에 인수',d:'독일 생산이 이어지는지 계속 지켜볼 항목입니다.'},
+  {yr:2023,b:'lodge',t:'로지, 미국산 법랑 주물 생산 시작',d:'법랑 라인 두 가지의 생산국이 다릅니다.'},
+  {yr:2008,b:'staub',t:'스타우브, 즈윌링에 인수',d:'독립 브랜드로 운영되고, 주물은 계속 프랑스에서 만듭니다.'},
+];
+
+/* ---------- 유틸 ---------- */
+const $app = document.getElementById('app');
+const $q = document.getElementById('q');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IDS = Object.keys(B);
+const recNo = id => 'HB-' + String(IDS.indexOf(id)+1).padStart(3,'0');
+const tierTag = t => `<span class="tier ${t}">${TIERS[t].label}</span>`;
+const kind = (m,origin) => m===origin ? 'home' : (m==='MIX'||m==='ASIA' ? 'mix' : 'away');
+const kindLabel = {home:'본국 생산', away:'본국 외 생산', mix:'복수국·확인 필요'};
+const cc = (m,origin) => `<span class="cc ${kind(m,origin)}" title="${C[m]}">${m==='MIX'?'혼합':m==='ASIA'?'ASIA':m}</span>`;
+const mbar = b => `<div class="mbar" role="img" aria-label="라인 ${b.lines.length}개 중 본국 생산 ${homeCount(b)}개">${b.lines.map(l=>`<i class="${kind(l.m,b.origin)==='home'?'':kind(l.m,b.origin)}" title="${esc(l.n)} — ${C[l.m]}"></i>`).join('')}</div>`;
+const homeCount = b => b.lines.filter(l=>l.m===b.origin).length;
+const keepsHome = b => b.lines[0].m === b.origin;
+const catOf = id => CATS.find(c=>c.id===id);
+const brandsIn = cid => Object.entries(B).filter(([,b])=>b.cats.includes(cid));
+const colorVars = cid => { const k = CAT_COLOR[cid]||{cc:'#ccc',ct:'#171614'}; return `--cc:${k.cc};--ct:${k.ct}`; };
+const LEGEND = `<div class="legend"><span><i></i>본국 생산</span><span><i class="away"></i>본국 외 생산</span><span><i class="mix"></i>복수국·확인 필요</span></div>`;
+const SC = {history:'업력',transparency:'투명성',durability:'내구성',service:'국내 AS'};
+const addMonths = (iso,n) => { const d = new Date(iso+'T00:00:00'); d.setMonth(d.getMonth()+n); return d.toISOString().slice(0,10); };
+
+/* ---------- HOME ---------- */
+function home(){
+  const dm = B['dr-martens'];
+  const covers = CATS.map((c,i)=>{
+    const list = brandsIn(c.id); const oldest = Math.min(...list.map(([,b])=>b.founded));
+    return `<a class="cover" href="#/c/${c.id}" style="${colorVars(c.id)}">
+      <span class="no">${String(i+1).padStart(2,'0')} / ${c.en.toUpperCase()}</span>
+      <span class="yr"><small>가장 오래된 기록</small>${oldest}</span>
+      <span class="nm">${c.name}</span>
+      <span class="en"><span>${list.length}개 브랜드</span><span>→</span></span></a>`;}).join('');
+
+  const lead = FACTS[0], rest = FACTS.slice(1);
+  const years = Object.entries(B).map(([id,b])=>({id,...b})).sort((a,b)=>a.founded-b.founded);
+  const Y0=1700, Y1=2030, pct = y => ((y-Y0)/(Y1-Y0)*100).toFixed(2);
+  const lanes = [40,96,152,208]; // 꽂이 높이(px) — 가까운 연도끼리 겹치지 않게 엇갈림
+  const pins = years.map((b,i)=>{const h=lanes[i%4];
+    return `<div class="pin ${b.tier}" style="left:${pct(b.founded)}%"><a href="#/b/${b.id}"><b>${esc(b.ko)}</b><span>${b.founded} · ${b.origin}</span></a><span class="stem" style="height:${h}px"></span><span class="dot"></span></div>`;}).join('');
+  const ticks = [1700,1750,1800,1850,1900,1950,2000].map(y=>`<span class="tick" style="left:${pct(y)}%">${y}</span>`).join('');
+
+  return `<div class="wrap">
+  <section class="h-lead">
+    <div class="l">
+      <div class="lbl" style="margin-bottom:22px">개인 아카이브 · 품목별 기록</div>
+      <h1>싸게 여러 번 사지 않도록,<br><span class="o">오래 쓸 브랜드</span>를<br>기록합니다.</h1>
+      <p>품목마다 오래 검증된 브랜드를 고르고, 어느 라인이 어디서 만들어지는지, 누가 소유하는지를 출처와 함께 적어 둡니다.</p>
+      <div class="row"><a class="u" href="#/c/castiron">품목부터 둘러보기 →</a><a class="u" href="#/criteria">선정 기준</a></div>
+    </div>
+    <div class="r">
+      <a class="feature" href="#/b/dr-martens">
+        <span class="lbl">이번 기록 · ${recNo('dr-martens')}</span>
+        <h2>브랜드 국적과 제조국은<br>같지 않습니다.</h2>
+        <p style="font-size:14.5px;color:#cfc8ba">${esc(dm.ko)} — ${esc(dm.summary)}</p>
+        <div class="flow">
+          ${dm.lines.map(l=>`<div class="flow-row"><span>${esc(l.n)}</span><span class="to">${cc(dm.origin,dm.origin)}<span style="color:#7d786d">→</span>${cc(l.m,dm.origin)}</span></div>`).join('')}
+        </div>
+        <span class="more">라인별 기록 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="shelf-h"><h2>품목</h2><span class="lbl">${CATS.length}개 품목 기록 중 · ${SOON.length}개 준비 중</span></div>
+  <div class="shelf">${covers}</div>
+  <div class="soon-row"><span class="lbl" style="margin-right:6px">준비 중</span>${SOON.map(s=>`<span class="s">${s}</span>`).join('')}</div>
+
+  <section class="news" aria-label="제조국·소유권 팩트체크">
+    <div class="lead"><span class="lbl">제조국·소유권 팩트체크</span>
+      <a href="#/b/${lead.b}"><div class="yr">${lead.yr}</div><h3>${lead.t}</h3></a>
+      <p>${lead.d}</p></div>
+    <div><div class="lbl colh">소유권 변화</div>
+      ${rest.filter(f=>/인수/.test(f.t)).map(f=>`<div class="item"><a href="#/b/${f.b}"><span class="yr">${f.yr}</span><h3>${f.t}</h3></a><p>${f.d}</p></div>`).join('')}</div>
+    <div><div class="lbl colh">생산지 변화</div>
+      ${rest.filter(f=>!/인수/.test(f.t)).map(f=>`<div class="item"><a href="#/b/${f.b}"><span class="yr">${f.yr}</span><h3>${f.t}</h3></a><p>${f.d}</p></div>`).join('')}
+      <div class="item"><span class="lbl">다음 확인 예정</span><p style="margin-top:6px">기록된 모든 브랜드는 6개월마다 다시 확인합니다.</p></div></div>
+  </section>
+
+  <section class="axis-sec">
+    <header><h2>창립 연도로 본 아카이브</h2>
+      <div class="legend"><span><i style="background:var(--oxide);width:9px;height:9px;border-radius:50%"></i>헤리티지</span><span><i style="background:var(--moss);width:9px;height:9px;border-radius:50%"></i>검증된 강자</span><span><i style="background:var(--ochre);width:9px;height:9px;border-radius:50%"></i>합리적 대안</span></div></header>
+    <div class="axis-wrap"><div class="axis"><div class="base"></div>${ticks}${pins}</div></div>
+    <ol class="axis-list">${years.map(b=>`<li class="${b.tier}"><a href="#/b/${b.id}"><span class="y">${b.founded}</span><span class="d"></span><b>${esc(b.ko)}</b><span class="o">${b.origin}</span></a></li>`).join('')}</ol>
+  </section>
+  </div>
+
+  <section class="band"><div class="wrap">
+    <div><div class="lbl">이 아카이브의 원칙</div><h2 style="margin-top:14px">사진 대신<br>기록으로 보여 줍니다.</h2>
+      <p style="margin-top:18px;color:#bdb7aa;font-size:14.5px"><a class="u" href="#/criteria">선정 기준 전체 읽기 →</a></p></div>
+    <ol>
+      <li><div class="n">01</div><b>라인 단위 제조국</b><p>제조국은 브랜드가 아니라 제품 라인마다 따로 적습니다.</p></li>
+      <li><div class="n">02</div><b>출처와 확인일</b><p>모든 사실에 출처와 최종 확인일을 붙이고 6개월마다 다시 봅니다.</p></li>
+      <li><div class="n">03</div><b>광고·협찬 없음</b><p>개인 아카이브입니다. 링크로 수익을 내지 않습니다.</p></li>
+    </ol>
+  </div></section>`;
+}
+
+/* ---------- CATEGORY ---------- */
+const state = {tier:'all', home:false, view:'cards', sort:'founded'};
+function category(cid){
+  const c = catOf(cid); if(!c) return notFound();
+  const all = brandsIn(cid);
+  let list = all.filter(([,b])=>(state.tier==='all'||b.tier===state.tier)&&(!state.home||keepsHome(b)));
+  list.sort((a,b)=> state.sort==='name' ? a[1].ko.localeCompare(b[1].ko,'ko') : a[1].founded-b[1].founded);
+  const oldest = Math.min(...all.map(([,b])=>b.founded));
+  const homeMain = all.filter(([,b])=>keepsHome(b)).length;
+  const opt = (k,v,l)=>`<button class="opt" aria-pressed="${state[k]===v}" data-k="${k}" data-v="${v}">${l}</button>`;
+  const guide = cls => `<div class="guide ${cls}"><h3>고를 때 볼 것</h3><ul>${c.guide.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>피해야 할 신호</h3><ul class="avoid">${c.guide.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+
+  const card = ([id,b]) => `<a class="card" href="#/b/${id}">
+      <div class="plate" style="${colorVars(cid)}"><span class="t">${recNo(id)}</span><span class="y">${b.founded}</span><span class="c">${b.origin}</span></div>
+      <div class="body"><div>${tierTag(b.tier)}</div><h3>${esc(b.name)}<small>${esc(b.ko)} · ${C[b.origin]} ${esc(b.city)}</small></h3>
+        <p>${esc(b.summary)}</p>
+        <div class="lines"><div class="lbl"><span>라인별 생산</span><span>본국 ${homeCount(b)}/${b.lines.length}</span></div>${mbar(b)}</div></div></a>`;
+  let results;
+  if(!list.length) results = `<div class="empty"><b>조건에 맞는 브랜드가 없습니다.</b>왼쪽 필터를 바꾸거나 ‘전체’로 되돌려 보세요.</div>`;
+  else if(state.view==='cards'){
+    results = Object.keys(TIERS).map(t=>{ const rows = list.filter(([,b])=>b.tier===t); if(!rows.length) return '';
+      return `<div class="tier-h"><h2>${TIERS[t].label}</h2><p>${TIERS[t].desc}</p></div><div class="cards">${rows.map(card).join('')}</div>`;}).join('');
+  } else {
+    results = `<table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>라인별 생산지</th><th class="hide-m">등급</th><th class="hide-m">평가(샘플)</th></tr></thead><tbody>
+      ${list.map(([id,b])=>`<tr class="r" data-href="#/b/${id}"><td><a class="bn" href="#/b/${id}">${esc(b.name)}<small>${esc(b.ko)}</small></a></td>
+        <td class="yr">${b.founded}</td><td class="hide-m">${C[b.origin]}</td>
+        <td><div class="ln">${b.lines.map(l=>`<div><span>${esc(l.n)}</span>${cc(l.m,b.origin)}</div>`).join('')}</div></td>
+        <td class="hide-m">${tierTag(b.tier)}</td>
+        <td class="hide-m"><div class="sc">${Object.entries(SC).map(([k,l])=>`<span>${l}</span><span class="meter"><i style="width:${b.scores[k]*20}%"></i></span>`).join('')}</div></td></tr>`).join('')}
+      </tbody></table><div style="margin-top:14px">${LEGEND}</div>`;
+  }
+
+  return `<section class="cat-band" style="${colorVars(cid)}"><div class="wrap">
+    <div><div class="crumb"><a href="#/">아카이브</a> / 품목 ${String(CATS.indexOf(c)+1).padStart(2,'0')}</div>
+      <h1>${c.name}</h1><div class="en">${c.en}</div></div>
+    <dl><dt>기록한 브랜드</dt><dd>${all.length}개</dd><dt>가장 오래된 창립</dt><dd>${oldest}년</dd><dt>주력 라인 본국 생산</dt><dd>${homeMain} / ${all.length}</dd></dl>
+  </div></section>
+  <div class="wrap cat-body">
+    <aside class="side" aria-label="필터">
+      <div class="fgrp"><span class="lbl">등급</span><div class="opts">${opt('tier','all','전체')}${Object.keys(TIERS).map(t=>opt('tier',t,TIERS[t].label)).join('')}</div></div>
+      <div class="fgrp"><span class="lbl">생산</span><div class="opts">${opt('home',false,'전체')}${opt('home',true,'주력 라인을 본국에서')}</div></div>
+      <div class="fgrp"><span class="lbl">정렬</span><div class="opts">${opt('sort','founded','창립 연도순')}${opt('sort','name','가나다순')}</div></div>
+      ${guide('')}
+    </aside>
+    <div>
+      <div class="toolbar"><span class="cnt"><b>${list.length}</b>개 브랜드${list.length!==all.length?` <span style="color:var(--muted);font-size:13px">/ 전체 ${all.length}</span>`:''}</span>
+        <div class="opts" style="display:flex;gap:16px">${opt('view','cards','카드')}${opt('view','table','비교표')}</div></div>
+      ${results}
+      ${guide('m')}
+      <nav class="others" aria-label="다른 품목"><span class="lbl" style="margin-right:8px">다른 품목</span>${CATS.filter(x=>x.id!==cid).map(x=>`<a href="#/c/${x.id}" style="${colorVars(x.id)}">${x.name}</a>`).join('')}</nav>
+    </div>
+  </div>`;
+}
+
+/* ---------- BRAND ---------- */
+function brand(id){
+  const b = B[id]; if(!b) return notFound();
+  const cid = b.cats[0];
+  const tl = b.timeline.filter(([y])=>y!=='현재');
+  const ownerTodo = /확인 필요/.test(b.owner);
+  const sib = brandsIn(cid).filter(([k])=>k!==id);
+  return `<section class="plate-x"><div class="wrap">
+    <div class="ident">
+      <div class="crumb"><a href="#/">아카이브</a> / ${b.cats.map(c=>`<a href="#/c/${c}">${catOf(c).name}</a>`).join(', ')}</div>
+      <div><div class="rec">기록 ${recNo(id)} · ${TIERS[b.tier].label}</div>
+        <h1 style="margin-top:14px">${esc(b.name)}</h1><div class="ko">${esc(b.ko)}</div></div>
+    </div>
+    <figure class="specimen" style="${colorVars(cid)};margin:0">
+      <div class="sp-top"><span>FOUNDED</span><span>${b.origin} · ${C[b.origin]}</span></div>
+      <div class="big">${b.founded}</div>
+      <div class="city">${esc(b.city)}</div>
+      <figcaption class="cap"><span>도판 없음 — 이 아카이브는 로고·제품 사진 대신 기록만 싣습니다.</span><span class="mono" style="font-size:10.5px;white-space:nowrap">${recNo(id)}</span></figcaption>
+    </figure>
+  </div></section>
+
+  <div class="wrap rec-body">
+    <div>
+      <p class="summary">${esc(b.summary)}</p>
+
+      <section class="rsec"><header><h2>라인별 제조국</h2><span>브랜드 본국 → 실제 생산국</span></header>
+        ${b.lines.map(l=>{const k=kind(l.m,b.origin);return `<div class="lrow"><div class="n">${esc(l.n)}</div>
+          <div class="route">${cc(b.origin,b.origin)}<span class="arrow"></span>${cc(l.m,b.origin)}</div>
+          <div class="note">${/확인 필요/.test(l.note)?`${esc(l.note.replace(/\s*—?\s*확인 필요/,''))} <span class="todo">확인 필요</span>`:esc(l.note)}<span class="st ${k}">${kindLabel[k]} · ${C[l.m]}</span></div></div>`;}).join('')}
+        <div class="lsum"><div>${mbar(b)}</div><span class="lbl">본국 ${homeCount(b)} / 라인 ${b.lines.length}</span></div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${LEGEND}<span style="font-size:12.5px;color:var(--muted)">막대는 라인 수 기준이며 생산량 비중이 아닙니다.</span></div>
+      </section>
+
+      <section class="rsec"><header><h2>소유 이력</h2><span>연혁·인수</span></header>
+        <ol class="prov">
+          ${tl.map(([y,t])=>`<li><span class="y">${y}</span><span class="rail"></span><span class="t">${esc(t)}</span></li>`).join('')}
+          <li class="now"><span class="y">현재</span><span class="rail"></span><span class="t"><small>CURRENT OWNER</small>${ownerTodo?'<span class="todo">확인 필요</span>':esc(b.owner)}</span></li>
+        </ol>
+      </section>
+
+      <section class="rsec"><header><h2>누구에게 맞나</h2><span>편집자 메모</span></header>
+        <div class="fit"><div class="g"><h3>이런 분께</h3><ul>${b.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div class="c"><h3>주의할 점</h3><ul>${b.caution.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      </section>
+
+      <section class="rsec"><header><h2>국내 구매·AS</h2><span>정식 수입 기준 · 조사 전</span></header>
+        <dl class="rec"><dt>정식 수입원</dt><dd><span class="todo">확인 필요</span></dd>
+          <dt>국내 AS</dt><dd><span class="todo">확인 필요</span></dd>
+          <dt>정품 판별</dt><dd><span class="todo">확인 필요</span></dd>
+          <dt>커뮤니티 평판</dt><dd><span class="todo">조사 예정</span> <span style="font-size:13.5px;color:var(--muted)">네이버 카페 등 참고 출처를 붙여 요약할 예정</span></dd></dl>
+      </section>
+    </div>
+
+    <aside class="card-r" aria-label="기록 정보">
+      <div class="idx">
+        <div><span class="lbl">기록 정보</span>
+          <dl><dt>기록 번호</dt><dd class="mono" style="letter-spacing:.04em">${recNo(id)}</dd>
+            <dt>창립</dt><dd>${b.founded}년</dd>
+            <dt>본국</dt><dd>${C[b.origin]} ${esc(b.city)}</dd>
+            <dt>소유</dt><dd>${ownerTodo?'<span class="todo">확인 필요</span>':esc(b.owner)}</dd>
+            <dt>등급</dt><dd>${tierTag(b.tier)}</dd>
+            <dt>품목</dt><dd class="chips">${b.cats.map(c=>`<a href="#/c/${c}">${catOf(c).name}</a>`).join('')}</dd></dl></div>
+        <div><span class="lbl">평가 · 샘플</span>
+          <div class="sc">${Object.entries(SC).map(([k,l])=>`<span>${l}</span><span class="meter"><i style="width:${b.scores[k]*20}%"></i></span><span>${b.scores[k]}</span>`).join('')}</div></div>
+        <div><span class="lbl">출처 ${b.sources.length}</span>
+          <ol class="fn">${b.sources.map(([u,n])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ol></div>
+        <div class="verify"><span>최종 확인 <b>${b.verified}</b></span><span style="color:#9a9488">다음 ${addMonths(b.verified,6)}</span></div>
+      </div>
+      ${sib.length?`<div class="sib"><span class="lbl">같은 품목의 다른 기록</span>${sib.map(([k,x])=>`<a href="#/b/${k}"><b>${esc(x.ko)}</b><span>${x.founded} · ${x.origin}</span></a>`).join('')}</div>`:''}
+    </aside>
+  </div>`;
+}
+
+/* ---------- CRITERIA ---------- */
+function criteria(){
+  const count = t => Object.values(B).filter(b=>b.tier===t).length;
+  const items = [
+    ['업력·연속성','창립 연도, 그리고 인수·합병 뒤에도 품질이 유지됐는지'],
+    ['제조 투명성','제조국과 공장을 라인별로 공개하는지'],
+    ['내구성 평판','장기 사용 후기, 전문 리뷰, 커뮤니티 평가'],
+    ['보증·수리','보증 기간, 부품 판매, 수리 가능 여부'],
+    ['국내 구매·AS','정식 수입원, 국내 AS센터, 정품 판별 방법'],
+  ];
+  const rules = [['출처','출처가 없는 사실은 싣지 않습니다.'],['재확인','모든 브랜드 페이지에 최종 확인일을 적고 6개월마다 다시 확인합니다.'],['비판','부정적인 내용은 출처가 있는 사실로만 씁니다.'],['평판','커뮤니티 평판은 네이버 카페 등 참고 사이트를 출처와 함께 요약합니다.']];
+  return `<div class="wrap">
+  <section class="cr-head"><div><div class="lbl" style="margin-bottom:20px">선정 기준</div><h1>무엇을 보고<br>고르는가</h1></div>
+    <p class="intro">특정 국가를 거르는 것이 아니라, 검증된 품질과 투명한 제조 정보를 기준으로 삼습니다. 판단은 라인별 데이터를 보고 직접 하실 수 있게 합니다.</p></section>
+  </div>
+  <section class="tierband">${Object.entries(TIERS).map(([k,t],i)=>`<div class="${k}"><span class="k">등급 ${String(i+1).padStart(2,'0')}</span><h3>${t.label}</h3><p>${t.desc}</p><span class="n">현재 ${count(k)}개 브랜드</span></div>`).join('')}</section>
+  <div class="wrap">
+  <section class="crit5"><aside><h2>다섯 가지<br>기준</h2><p>브랜드마다 1~5점으로 적습니다. 현재 점수는 화면 구성을 위한 샘플입니다.</p></aside>
+    <div>${items.map(([h,p],i)=>`<div class="cr-item"><span class="n">${String(i+1).padStart(2,'0')}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div></section>
+  <section class="rules"><h2>기록 규칙</h2><ol>${rules.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ol></section>
+  </div>`;
+}
+
+/* ---------- SEARCH ---------- */
+function hl(text,k){ const t = esc(text); if(!k) return t; const ek = esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return t.replace(new RegExp(ek,'gi'),m=>`<mark>${m}</mark>`); }
+function search(q){
+  const k = q.trim().toLowerCase();
+  const cats = CATS.filter(c=>(c.name+' '+c.en).toLowerCase().includes(k));
+  const bs = Object.entries(B).filter(([id,b])=>(b.name+b.ko+id+C[b.origin]+b.city+b.cats.map(c=>catOf(c).name).join()).toLowerCase().includes(k));
+  const kq = q.trim();
+  return `<div class="wrap"><div class="s-head"><h1><q>${esc(kq)}</q> 검색</h1><span class="lbl">품목 ${cats.length} · 브랜드 ${bs.length}</span></div>
+  <div class="s-list">
+  ${cats.map(c=>`<a class="s-row cat" href="#/c/${c.id}" data-clear><span class="y">품목</span><div><h3>${hl(c.name,kq)}<small>${hl(c.en,kq)}</small></h3></div><span style="font-size:13.5px;color:var(--muted)">${brandsIn(c.id).length}개 브랜드</span><span>→</span></a>`).join('')}
+  ${bs.map(([id,b])=>`<a class="s-row" href="#/b/${id}" data-clear><span class="y">${b.founded}</span><div><h3>${hl(b.name,kq)}<small>${hl(b.ko,kq)}</small></h3><p>${esc(b.summary)}</p></div><span style="font-size:13.5px">${hl(C[b.origin]+' '+b.city,kq)} · ${b.cats.map(c=>hl(catOf(c).name,kq)).join(', ')}</span><span>${tierTag(b.tier)}</span></a>`).join('')}
+  ${!cats.length&&!bs.length?`<div class="empty"><b>아직 기록하지 않은 이름입니다.</b>한글·영문 이름을 바꿔 검색하거나 <a class="u" href="#/" data-clear>전체 아카이브</a>에서 찾아 보세요.</div>`:''}
+  </div></div>`;
+}
+
+function notFound(){ return `<div class="wrap"><div class="empty"><b>페이지를 찾을 수 없습니다.</b><a class="u" href="#/">아카이브 처음으로</a></div></div>`; }
+
+/* ---------- 라우터 ---------- */
+function render(){
+  const q = $q.value;
+  const h = location.hash.replace(/^#\/?/,'').split('/');
+  let html, nav='home';
+  if(q.trim()){ html = search(q); nav=''; }
+  else if(h[0]==='c'){ html = category(h[1]); nav='cat'; }
+  else if(h[0]==='b'){ html = brand(decodeURIComponent(h[1]||'')); nav='cat'; }
+  else if(h[0]==='criteria'){ html = criteria(); nav='criteria'; }
+  else html = home();
+  $app.innerHTML = html;
+  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+  const t = $app.querySelector('h1'); const isHome = !q.trim() && (h[0]===''||!['c','b','criteria'].includes(h[0])); document.title = `${t&&!isHome?t.innerText.replace(/\s+/g,' ').trim()+' — ':''}${SITE_NAME} (시안 v2)`;
+}
+document.querySelectorAll('[data-site-name]').forEach(e=>e.textContent=SITE_NAME);
+$app.addEventListener('click',e=>{
+  const o = e.target.closest('.opt[data-k]');
+  if(o){ const k=o.dataset.k, v=o.dataset.v; state[k] = v==='true'?true:v==='false'?false:v; render(); return; }
+  const r = e.target.closest('tr.r'); if(r && !e.target.closest('a')){ location.hash = r.dataset.href; return; }
+  const c = e.target.closest('[data-clear]'); if(c){ $q.value=''; if(c.getAttribute('href')===location.hash){ e.preventDefault(); render(); } }
+});
+window.addEventListener('hashchange',()=>{ $q.value=''; Object.assign(state,{tier:'all',home:false,sort:'founded'}); render(); window.scrollTo(0,0); });
+$q.addEventListener('input',render);
+document.addEventListener('keydown',e=>{ if(e.key==='/' && document.activeElement!==$q){ e.preventDefault(); $q.focus(); } if(e.key==='Escape' && document.activeElement===$q){ $q.value=''; render(); }});
+render();
+</script>
+</body>
+</html>

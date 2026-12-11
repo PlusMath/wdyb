@@ -1,0 +1,40 @@
+# 어디꺼 작업 인계 노트 (Discord ↔ 데스크탑 공용)
+
+두 세션이 이어서 작업하기 위한 공용 상태 파일입니다. 작업을 시작할 때 읽고, 끝낼 때 맨 위 "현재 상태"와 "작업 로그"를 갱신합니다.
+
+## 세션
+- 데스크탑 앱: `local-b56fda055202fe52b40c7d97ab4566d4bfef689b76df28056e673f26dac2f4f3` ("이전 작업 세션 다시 열기")
+- Discord: `20261211_090834_afd0ff17` — hermes 서버 #hk 의 "어디꺼" 스레드 (thread 1580738008691253288)
+- 원본 기획 세션: "전통 품질 브랜드 소개 웹사이트 기획" (`local-52f4ee74...f2b`) — 현재 state.db 에 없고 12/10 업데이트 백업(`state.db.pre-update-emergency-*.bak`)에만 있음
+- 두 세션은 대화 내용을 공유하지 않는다. 이어받을 때는 이 파일 + `git log` 가 기준이다.
+  상대 세션 대화가 필요하면 session_search 로 위 ID 를 읽는다.
+
+## 규칙
+- 프로젝트 루트: `C:\Users\h24795\claude\heritage-brands\` = git 저장소 루트 (site·research·prototype·이 파일 모두 포함)
+- 원격: `origin` = https://github.com/PlusMath/wdyb (비공개), 브랜치 `main`. 커밋 작성자 PlusMath <fbf78900@gmail.com>
+- 사이트 코드는 `site/` (npm 명령은 `site/` 안에서)
+- 절차·콘텐츠 규칙은 스킬 `brand-archive-curation` 을 따른다.
+- 작업 전: `git status` / `git fetch` 후 `git pull --ff-only` / `git log --oneline -5` 확인. 커밋 안 된 변경이 있으면 다른 세션이 작업 중일 수 있으니 먼저 물어본다.
+- 동시에 같은 파일(특히 `src/data/brands/*.yaml`)을 두 세션이 편집하지 않는다.
+- 로컬 작업이 끝나면: `site/` 빌드 통과 확인 → 이 파일 상태·로그 갱신 → 커밋 → `git push origin main` → `git ls-remote origin refs/heads/main` 이 로컬 HEAD 와 같은지 확인.
+  force push 금지. push 가 거절되면 `git pull --ff-only` 로 맞춘 뒤 다시 시도하고, 갈라졌으면 사용자에게 묻는다.
+- 답변·보고는 한국어.
+
+## 현재 상태
+- 브랜드 92개 = 샘플 12개(`review: verified`) + 후보 80개(`review: unverified`, 검수 전) — 커밋 2653b88, 빌드 106페이지
+- 후보는 출처 검수 전이라 게시 금지. 등급은 제안값, 점수·good/caution 은 비워 둠.
+- 다음 할 일: 후보 출처 원문 대조 검수(백그라운드 권장) → `확인 필요` 해소 → `review: verified` 전환
+- 사용자 답을 기다리는 것:
+  - 후보 검수를 백그라운드로 시작할지
+  - Sabatier(여러 제조사가 쓰는 공용 명칭)·Griswold(1957 단종, 빈티지) 를 남길지 뺄지
+- 남은 TODO: 새 품목 5개(냄비·프라이팬, 우산, 수건·침구, 아웃도어, 시계)의 `guide` 없음 · 도메인 미정 ·
+  2차 출처뿐인 중국 생산 표기(All-Clad 논스틱, Knirps, Fulton)는 검수 전 공개 금지
+
+## 작업 로그 (최신이 위)
+- 2026-12-11 · 데스크탑 · git 저장소를 `site/` → 프로젝트 루트로 옮김(기존 커밋은 `site/` 경로·PlusMath 작성자로 재작성: b23300b→2653b88, 6df1db6→5e528ca).
+  research·prototype·HANDOFF.md 추가, origin = PlusMath/wdyb(비공개로 전환) 연결, main 첫 push
+- 2026-12-11 · 데스크탑 · 인계 노트에 데스크탑 작업 내용·세션 ID 보강
+- 2026-12-11 · Discord · 인계 노트 생성
+- 2026-12-11 · 데스크탑 · 후보 80개를 검수 전으로 일괄 추가(현 2653b88). 스키마에 `review`/`researched`/`to_verify`/`research_note`,
+  `founded: null`, 나라 코드 `UNK`·14개국 추가, 검수 전 표시·'검수 완료만' 필터, 품목 5개 활성화, README·템플릿 갱신
+- 2026-12-11 · 데스크탑 · 백업 DB 에서 원본 기획 세션 내용 복원, 이 세션에서 이어 작업 시작

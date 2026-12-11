@@ -1,0 +1,3256 @@
+[
+ {
+  "category": "식칼",
+  "name": "Shun (KAI Group)",
+  "name_ko": "슌 / 카이",
+  "founded": 1908,
+  "origin": "일본 기후현 세키시 (KAI 그룹 창업)",
+  "owner": "KAI Group (도쿄 본사)",
+  "ownership_events": [
+   {
+    "year": 1908,
+    "event": "엔도 사이지로가 세키시에서 KAI 그룹 전신 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Shun 전 라인",
+    "made_in": "일본 세키시",
+    "note": "위키: 'All Shun knives are currently made in Seki City'"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "카이 공식몰(네이버 브랜드스토어 kaikorea) 존재 – AS 정책은 확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Shun_Cutlery",
+    "note": "KAI 1908 세키 창업, Shun 전량 세키 생산, 미국은 Kai USA 판매"
+   },
+   {
+    "url": "https://brand.naver.com/kaikorea/products/5280679071",
+    "note": "네이버 브랜드스토어 '카이 공식몰'(KAI 와사비 라인 판매) – 국내 공식 판매 채널 존재"
+   }
+  ],
+  "unverified": [
+   "Shun 브랜드 자체 런칭 연도",
+   "국내 AS 정책"
+  ],
+  "note": ""
+ },
+ {
+  "category": "식칼",
+  "name": "Global",
+  "name_ko": "글로벌",
+  "founded": 1954,
+  "origin": "일본 니가타현 쓰바메 (요시킨/Yoshida Metal Industry)",
+  "owner": "Yoshikin(요시다금속공업), 와타나베 가문 소유",
+  "ownership_events": [
+   {
+    "year": 1954,
+    "event": "요시킨 설립(양식기 제조)"
+   },
+   {
+    "year": 1983,
+    "event": "디자이너 야마다 코민 영입, GLOBAL 디자인"
+   }
+  ],
+  "lines": [
+   {
+    "name": "GLOBAL 전 라인",
+    "made_in": "일본 쓰바메(요시킨 공장)",
+    "note": "위키: owned and manufactured by the Yoshikin factory"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Global_(cutlery)",
+    "note": "요시킨 1954, 쓰바메, 1983 디자인, 와타나베 가문"
+   }
+  ],
+  "unverified": [
+   "GLOBAL 브랜드 출시 연도(1985설 등) 미확인",
+   "국내 공식 수입원"
+  ],
+  "note": ""
+ },
+ {
+  "category": "식칼",
+  "name": "Tojiro",
+  "name_ko": "토지로",
+  "founded": 1953,
+  "origin": "일본 니가타현 쓰바메",
+  "owner": "藤次郎株式会社 (TOJIRO Co., Ltd.)",
+  "ownership_events": [
+   {
+    "year": 1953,
+    "event": "후지토라 농기구 제조사로 설립"
+   },
+   {
+    "year": 2004,
+    "event": "해외 판매 시작"
+   }
+  ],
+  "lines": [
+   {
+    "name": "DP/Zen/SG2 등",
+    "made_in": "일본 쓰바메 (확인 필요)",
+    "note": "판매점 자료 기준"
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.knivesandstones.com.au/pages/maker/tojiro",
+    "note": "1953-05-01 쓰바메 설립"
+   },
+   {
+    "url": "https://www.jica.go.jp/english/jica_ri/research/jica-dsp/sjp05jic0124/__icsFiles/afieldfile/2024/04/01/20240401_.pdf",
+    "note": "Fujitora Agricultural Equipment 1953 기원"
+   },
+   {
+    "url": "https://tojiro.net/history",
+    "note": "공식 연혁 페이지"
+   }
+  ],
+  "unverified": [
+   "라인별 생산지(전량 일본인지)",
+   "소유 구조(가족기업 여부)"
+  ],
+  "note": ""
+ },
+ {
+  "category": "식칼",
+  "name": "Misono",
+  "name_ko": "미소노",
+  "founded": 1935,
+  "origin": "일본 기후현 세키시",
+  "owner": "Misono Cutlery Co., Ltd. (확인 필요: 독립 기업 여부)",
+  "ownership_events": [
+   {
+    "year": 1935,
+    "event": "안류 가쓰시게가 세키에서 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "스웨덴강·UX10 등 양도 라인",
+    "made_in": "일본 세키",
+    "note": "소량 생산, 스웨덴강 평판(japaneseknifelab)"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://misonous.com",
+    "note": "1935 세키 창업 (미국 판매 사이트 – 공식 여부 확인 필요)"
+   },
+   {
+    "url": "https://japaneseknifelab.com/en/best/brands/misono",
+    "note": "1935 세키, 스웨덴강 기반 평판, 소량 생산"
+   }
+  ],
+  "unverified": [
+   "misonous.com의 공식성",
+   "현 소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "식칼",
+  "name": "MAC",
+  "name_ko": "맥",
+  "founded": 1964,
+  "origin": "일본 기후현 세키 (Tatsuo Kobayashi 창업)",
+  "owner": "MAC Corporation (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1964,
+    "event": "고바야시 타쓰오 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "MAC 전 라인",
+    "made_in": "일본",
+    "note": "공식: 일본 장인이 성형·조립·연마"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.macknife.com/pages/about-us",
+    "note": "공식(미국): 일본 장인 전 공정"
+   },
+   {
+    "url": "https://okamiblades.com/pages/mac-knife",
+    "note": "1964 세키 창업"
+   },
+   {
+    "url": "https://mactheknife.co.jp/en/company/",
+    "note": "회사 개요: 주소가 오사카 사카이로 표기 – 세키/사카이 관계 확인 필요"
+   }
+  ],
+  "unverified": [
+   "본사·공장 소재지(세키 vs 사카이)"
+  ],
+  "note": ""
+ },
+ {
+  "category": "식칼",
+  "name": "Opinel",
+  "name_ko": "오피넬",
+  "founded": 1890,
+  "origin": "프랑스 사부아 (Saint-Jean-de-Maurienne 본사)",
+  "owner": "오피넬 가문 (독립 가족기업)",
+  "ownership_events": [
+   {
+    "year": 1890,
+    "event": "조제프 오피넬 나이프 제작 시작"
+   },
+   {
+    "year": 1909,
+    "event": "'왕관 쓴 손' 상표 등록"
+   }
+  ],
+  "lines": [
+   {
+    "name": "폴딩 나이프(No.2~13)",
+    "made_in": "프랑스 사부아",
+    "note": "공식: 'making… in Savoie'"
+   },
+   {
+    "name": "주방칼 라인",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Opinel",
+    "note": "1890, Saint-Jean-de-Maurienne"
+   },
+   {
+    "url": "https://www.opinel.com/en-int/the-brand/who-we-are",
+    "note": "공식: Since 1890 Savoie 제조"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/opinel-le-petit-couteau-savoyard-devenu-lembleme-du-savoir-faire-de-tout-un-departement-2113503",
+    "note": "가문 세대 경영·독립성"
+   }
+  ],
+  "unverified": [
+   "주방칼 라인 생산지"
+  ],
+  "note": "가성비 측면에서 value 성격도 있음"
+ },
+ {
+  "category": "식칼",
+  "name": "Sabatier (Thiers 계열)",
+  "name_ko": "사바티에",
+  "founded": null,
+  "origin": "프랑스 티에르(Thiers) 지역",
+  "owner": "단일 소유자 없음 – 여러 제조사가 사용하는 비보호 명칭",
+  "ownership_events": [],
+  "lines": [
+   {
+    "name": "'정통' 사바티에",
+    "made_in": "프랑스 티에르",
+    "note": "19세기부터 이어진 티에르 제조사만 정통으로 간주"
+   },
+   {
+    "name": "기타 사바티에 표기 제품",
+    "made_in": "프랑스 및 타국",
+    "note": "저가 대량생산 포함"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Sabatier",
+    "note": "사바티에는 등록 브랜드가 아닌 명칭, 품질 편차 큼"
+   }
+  ],
+  "unverified": [
+   "개별 정통 제조사(예: K Sabatier, Thiers-Issard) 세부 사실"
+  ],
+  "note": "아카이브에 넣을 경우 '명칭 주의' 플래그 필수 – 개별 제조사 단위로 등록 권장"
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "All-Clad",
+  "name_ko": "올클래드",
+  "founded": 1971,
+  "origin": "미국 펜실베이니아 캐넌스버그",
+  "owner": "Groupe SEB (프랑스)",
+  "ownership_events": [
+   {
+    "year": 1967,
+    "event": "존 울람이 접합금속 회사 설립"
+   },
+   {
+    "year": 1971,
+    "event": "All-Clad Metalcrafters 설립"
+   },
+   {
+    "year": 2004,
+    "event": "Groupe SEB 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "본딩(통3중 등: D3, D5, Copper Core)",
+    "made_in": "미국 캐넌스버그",
+    "note": "공식 FAQ: 본딩 제품은 미국에서 본딩·조립"
+   },
+   {
+    "name": "HA1·NS Pro·Essentials(경질 아노다이즈 논스틱)",
+    "made_in": "중국",
+    "note": "2차 출처(리뷰 블로그) – 확인 필요"
+   },
+   {
+    "name": "Gourmet 등 일부 액세서리",
+    "made_in": "미국 외",
+    "note": "2차 출처"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/All-Clad",
+    "note": "1967/1971, 2004 SEB 인수"
+   },
+   {
+    "url": "https://www.all-clad.com/customer-service",
+    "note": "공식 FAQ: bonded cookware made in USA"
+   },
+   {
+    "url": "https://prudentreviews.com/where-is-all-clad-made",
+    "note": "라인별 생산지 정리(2차)"
+   }
+  ],
+  "unverified": [
+   "논스틱 라인 중국 생산 – 공식 출처로 재확인"
+  ],
+  "note": "같은 브랜드 안에서 라인별 생산국이 갈리는 대표 사례"
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "Fissler",
+  "name_ko": "휘슬러",
+  "founded": 1845,
+  "origin": "독일 이다-오버슈타인",
+  "owner": "Fissler 가문 (6대 가족기업)",
+  "ownership_events": [
+   {
+    "year": 1845,
+    "event": "카를 필립 피슬러 공방 개업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "주력 냄비·압력솥",
+    "made_in": "독일 라인란트팔츠",
+    "note": "공식 'Made in Germany' 페이지"
+   },
+   {
+    "name": "저가/일부 라인",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://fissler.com/en/pages/about-us",
+    "note": "1845 이다-오버슈타인"
+   },
+   {
+    "url": "https://us.fissler.com/pages/made-in-germany",
+    "note": "라인란트팔츠 생산"
+   },
+   {
+    "url": "https://us.fissler.com/pages/about-us",
+    "note": "6th generation family owned"
+   }
+  ],
+  "unverified": [
+   "Made in Germany가 아닌 라인 목록",
+   "한국 법인 AS"
+  ],
+  "note": ""
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "de Buyer",
+  "name_ko": "드부이에",
+  "founded": 1830,
+  "origin": "프랑스 보주 Le Val-d'Ajol",
+  "owner": "확인 필요",
+  "ownership_events": [
+   {
+    "year": 1830,
+    "event": "Faymont 제철소 설립"
+   },
+   {
+    "year": 1867,
+    "event": "드부이에 가문이 생산지 인수"
+   },
+   {
+    "year": 2016,
+    "event": "Marlux(후추 그라인더) 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "철팬(Mineral B)·동냄비 등",
+    "made_in": "프랑스 (확인 필요)",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/De_Buyer",
+    "note": "1830 창업, 1867 가문 인수, 2016 Marlux 인수"
+   }
+  ],
+  "unverified": [
+   "현 소유주",
+   "라인별 생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "Mauviel",
+  "name_ko": "모비엘",
+  "founded": 1830,
+  "origin": "프랑스 노르망디 Villedieu-les-Poêles",
+  "owner": "Mauviel 가문 (7대째)",
+  "ownership_events": [
+   {
+    "year": 1830,
+    "event": "에르네스트 모비엘 공방 개업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "동냄비(M'heritage 등)",
+    "made_in": "프랑스 Villedieu-les-Poêles",
+    "note": "공식: 공방이 한 번도 이전하지 않음"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.mauviel.com/en/the-manufacture",
+    "note": "공식 역사: 1830, 후손 경영"
+   },
+   {
+    "url": "https://mauviel.co.za/our-story",
+    "note": "7대, 같은 마을(현지 판매처)"
+   }
+  ],
+  "unverified": [
+   "스테인리스/주물 라인 생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "Demeyere",
+  "name_ko": "드메이어",
+  "founded": 1908,
+  "origin": "벨기에",
+  "owner": "Zwilling 그룹 (Werhahn KG)",
+  "ownership_events": [
+   {
+    "year": null,
+    "event": "Zwilling에 인수 (연도 확인 필요, 2008로 알려짐)"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Atlantis/Industry 등",
+    "made_in": "벨기에",
+    "note": "demeyere.world: Belgium 제조"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://demeyere.world/about",
+    "note": "1908 벨기에 제조 (도메인 공식 여부 확인 필요)"
+   },
+   {
+    "url": "https://foodrepublic.com/2331125/kitchen-brands-owned-by-zwilling",
+    "note": "Zwilling 산하 브랜드 목록에 Demeyere"
+   }
+  ],
+  "unverified": [
+   "Zwilling 인수 연도",
+   "demeyere.world 공식 여부"
+  ],
+  "note": ""
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "Scanpan",
+  "name_ko": "스캔팬",
+  "founded": 1956,
+  "origin": "덴마크 Ryomgaard (오르후스 인근)",
+  "owner": "덴마크 자본 가족기업",
+  "ownership_events": [
+   {
+    "year": 1956,
+    "event": "설립"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Classic/CTX 등 논스틱",
+    "made_in": "덴마크",
+    "note": "공식 LinkedIn: 자체 덴마크 공장"
+   },
+   {
+    "name": "일부 스테인리스/액세서리",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://ec.linkedin.com/company/scanpan-as",
+    "note": "1956, 100% 덴마크 소유, 덴마크 공장"
+   },
+   {
+    "url": "https://www2.petersofkensington.com.au/blog/ten-things-we-love-about-scanpan-classic-cookware/",
+    "note": "1956, Scandinavian Pans"
+   }
+  ],
+  "unverified": [
+   "덴마크 외 생산 라인"
+  ],
+  "note": ""
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "WMF",
+  "name_ko": "WMF",
+  "founded": 1853,
+  "origin": "독일 가이슬링겐",
+  "owner": "Groupe SEB (2016~)",
+  "ownership_events": [
+   {
+    "year": 1880,
+    "event": "합병으로 Württembergische Metallwarenfabrik 명칭"
+   },
+   {
+    "year": 2012,
+    "event": "KKR 인수"
+   },
+   {
+    "year": 2016,
+    "event": "Groupe SEB 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/WMF_Group",
+    "note": "1853, KKR 2012, SEB 2016"
+   }
+  ],
+  "unverified": [
+   "라인별 생산지(독일 vs 아시아)"
+  ],
+  "note": ""
+ },
+ {
+  "category": "냄비·프라이팬",
+  "name": "Tefal",
+  "name_ko": "테팔",
+  "founded": null,
+  "origin": "프랑스 (Rumilly 생산 거점)",
+  "owner": "Groupe SEB (1968~)",
+  "ownership_events": [
+   {
+    "year": 1968,
+    "event": "Groupe SEB 소유"
+   }
+  ],
+  "lines": [
+   {
+    "name": "논스틱 팬",
+    "made_in": "프랑스 Rumilly 공장 등 (라인별 확인 필요)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Tefal",
+    "note": "1968년부터 SEB 소유, Rumilly 공장, 2022-23 PFAS 오염 보도"
+   }
+  ],
+  "unverified": [
+   "창업 연도(1956로 알려짐)",
+   "라인별 생산지"
+  ],
+  "note": "Rumilly 공장 인근 PFOA 오염 이슈(2022~2023 보도) 기록 가치 있음"
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Skeppshult",
+  "name_ko": "스켑슐트",
+  "founded": 1906,
+  "origin": "스웨덴 Skeppshult 마을 (Gislaved 시)",
+  "owner": "확인 필요",
+  "ownership_events": [
+   {
+    "year": 1906,
+    "event": "창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "무코팅 주물 팬·냄비",
+    "made_in": "스웨덴",
+    "note": "공식: 스웨덴 마을에서 수작업 주조"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "스켑슐트코리아(네이버 브랜드스토어) – AS 확인 필요",
+  "sources": [
+   {
+    "url": "https://skeppshult.com/",
+    "note": "공식: made in Sweden since 1906"
+   },
+   {
+    "url": "https://skeppshult1906.com/crafted-in-sweden/",
+    "note": "공식: 스웨덴 수작업"
+   },
+   {
+    "url": "https://brand.naver.com/skeppshult_korea",
+    "note": "스켑슐트코리아 네이버 브랜드스토어(국내 판매 채널)"
+   }
+  ],
+  "unverified": [
+   "현 소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Iwachu",
+  "name_ko": "이와추",
+  "founded": 1902,
+  "origin": "일본 이와테현 모리오카 (남부철기)",
+  "owner": "확인 필요",
+  "ownership_events": [
+   {
+    "year": 1902,
+    "event": "이와시미즈 스에키치가 모리오카에 주물 공방 설립"
+   }
+  ],
+  "lines": [
+   {
+    "name": "남부철기 주전자·팬",
+    "made_in": "일본 모리오카",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://iwachu.co.jp/en",
+    "note": "공식: 1902 창업, 모리오카"
+   },
+   {
+    "url": "https://made-in-japan.jp/en/iwachu/",
+    "note": "1902 모리오카"
+   }
+  ],
+  "unverified": [
+   "소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Victoria",
+  "name_ko": "빅토리아",
+  "founded": 1939,
+  "origin": "콜롬비아 메데인",
+  "owner": "가족기업",
+  "ownership_events": [
+   {
+    "year": 1939,
+    "event": "창업(장난감 병정 주조로 시작)"
+   }
+  ],
+  "lines": [
+   {
+    "name": "주물 스킬릿 등",
+    "made_in": "콜롬비아",
+    "note": "공식 블로그: 100% 콜롬비아산"
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://victoriacookware.com/pages/history",
+    "note": "1939 메데인, 가족기업"
+   },
+   {
+    "url": "https://victoria.com.co/blogs/blog/victoria-el-orgullo-de-ser-un-producto-100-colombiano",
+    "note": "콜롬비아 생산"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Smithey Ironware",
+  "name_ko": "스미시",
+  "founded": 2015,
+  "origin": "미국 사우스캐롤라이나 찰스턴",
+  "owner": "확인 필요 (창업자 Isaac Morton)",
+  "ownership_events": [
+   {
+    "year": 2015,
+    "event": "창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "주물 스킬릿",
+    "made_in": "미국 찰스턴",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_American_cast-iron_cookware_manufacturers",
+    "note": "2015 찰스턴 생산"
+   },
+   {
+    "url": "https://smithey.com/pages/our-story",
+    "note": "공식: 창업자 Isaac Morton"
+   }
+  ],
+  "unverified": [
+   "현 소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Field Company",
+  "name_ko": "필드 컴퍼니",
+  "founded": 2015,
+  "origin": "미국 (본사 뉴욕 허드슨밸리)",
+  "owner": "확인 필요",
+  "ownership_events": [
+   {
+    "year": 2015,
+    "event": "창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "경량 주물 스킬릿",
+    "made_in": "미국",
+    "note": "공식: every piece made in the USA"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_American_cast-iron_cookware_manufacturers",
+    "note": "2015, Made in America"
+   },
+   {
+    "url": "https://fieldcompany.com/pages/where-are-field-skillets-made",
+    "note": "공식 생산지 안내"
+   }
+  ],
+  "unverified": [
+   "주물 공장 위치"
+  ],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "FINEX",
+  "name_ko": "파이넥스",
+  "founded": 2012,
+  "origin": "미국 오리건 포틀랜드",
+  "owner": "Lodge Cast Iron (2019~)",
+  "ownership_events": [
+   {
+    "year": 2012,
+    "event": "창업"
+   },
+   {
+    "year": 2019,
+    "event": "Lodge 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "8각 스킬릿 등",
+    "made_in": "미국",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_American_cast-iron_cookware_manufacturers",
+    "note": "2012 포틀랜드, 2019 Lodge 인수"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Chasseur",
+  "name_ko": "샤쇠르",
+  "founded": null,
+  "origin": "프랑스 Donchery (Invicta 주물공장)",
+  "owner": "Invicta S.A. (확인 필요)",
+  "ownership_events": [],
+  "lines": [
+   {
+    "name": "법랑 주물 냄비",
+    "made_in": "프랑스 Donchery",
+    "note": "Invicta 주물공장, 1924년부터 주물 생산"
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Le_Chasseur",
+    "note": "Invicta S.A. 제조, Donchery, 1924~"
+   }
+  ],
+  "unverified": [
+   "브랜드 출시 연도",
+   "현 소유주"
+  ],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Butter Pat Industries",
+  "name_ko": "버터팻",
+  "founded": 2013,
+  "origin": "미국 메릴랜드 Easton",
+  "owner": "YETI 인수 진행(위키 2023 기준) – 확인 필요",
+  "ownership_events": [
+   {
+    "year": 2013,
+    "event": "창업"
+   },
+   {
+    "year": 2023,
+    "event": "YETI 인수 진행 중으로 기재"
+   }
+  ],
+  "lines": [
+   {
+    "name": "무연마 매끈한 주물 스킬릿",
+    "made_in": "미국 Easton",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_American_cast-iron_cookware_manufacturers",
+    "note": "2013, Easton MD, YETI 인수 진행"
+   }
+  ],
+  "unverified": [
+   "YETI 인수 완료 여부"
+  ],
+  "note": ""
+ },
+ {
+  "category": "무쇠 주물",
+  "name": "Griswold (빈티지)",
+  "name_ko": "그리스월드",
+  "founded": 1865,
+  "origin": "미국 펜실베이니아 이리",
+  "owner": "폐업 (1957 McGraw-Edison 인수 후 단종)",
+  "ownership_events": [
+   {
+    "year": 1865,
+    "event": "창업"
+   },
+   {
+    "year": 1946,
+    "event": "가문이 뉴욕 투자그룹에 매각"
+   },
+   {
+    "year": 1957,
+    "event": "McGraw-Edison 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "빈티지 주물 팬",
+    "made_in": "미국 이리",
+    "note": "중고 시장 전용"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Griswold_Manufacturing",
+    "note": "1865–1957"
+   }
+  ],
+  "unverified": [],
+  "note": "현행 브랜드 아님 – '빈티지 레퍼런스'로만 기록 권장"
+ },
+ {
+  "category": "수공구",
+  "name": "Wera",
+  "name_ko": "베라",
+  "founded": 1936,
+  "origin": "독일 부퍼탈(Cronenberg)",
+  "owner": "Wera Werkzeuge GmbH (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1936,
+    "event": "Hermann Werner 창업"
+   },
+   {
+    "year": 1995,
+    "event": "생산을 체코 Bystřice로 이전"
+   }
+  ],
+  "lines": [
+   {
+    "name": "드라이버·비트 등",
+    "made_in": "체코 (Bystřice nad Pernštejnem, Třebíč)",
+    "note": "본사는 독일, 생산은 체코"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Wera_Tools",
+    "note": "1936 창업, 1995 체코 생산 이전"
+   }
+  ],
+  "unverified": [
+   "독일 생산 라인 존재 여부",
+   "국내 수입원"
+  ],
+  "note": "'독일 브랜드=독일산' 오해 주의 사례"
+ },
+ {
+  "category": "수공구",
+  "name": "Wiha",
+  "name_ko": "비하",
+  "founded": 1939,
+  "origin": "독일 부퍼탈 → 쇤아흐(Schonach)",
+  "owner": "Willi Hahn 가문 (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1939,
+    "event": "Willi Hahn 부퍼탈 창업"
+   },
+   {
+    "year": 1966,
+    "event": "Mönchweiler 공장 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "드라이버 등",
+    "made_in": "독일 (일부)",
+    "note": "해외 지사: 미국·프랑스·중국·베트남 등 – 생산 여부 확인 필요"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Wiha_Tools",
+    "note": "1939 창업, 쇤아흐 본사, 각국 지사"
+   }
+  ],
+  "unverified": [
+   "라인별 생산지(베트남/중국 공장 여부)"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수공구",
+  "name": "PB Swiss Tools",
+  "name_ko": "PB 스위스툴스",
+  "founded": 1878,
+  "origin": "스위스 (Wasen·Sumiswald)",
+  "owner": "PB Swiss Tools AG (가족기업)",
+  "ownership_events": [
+   {
+    "year": 1878,
+    "event": "Paul Baumann 창업"
+   },
+   {
+    "year": 1916,
+    "event": "PB Baumann GmbH 설립"
+   },
+   {
+    "year": 1940,
+    "event": "공구(드라이버) 생산 시작"
+   }
+  ],
+  "lines": [
+   {
+    "name": "드라이버·육각렌치",
+    "made_in": "스위스 Wasen·Sumiswald",
+    "note": "공구마다 시리얼 번호"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/PB_Swiss_Tools",
+    "note": "1878/1916, 스위스 생산, 시리얼 번호"
+   }
+  ],
+  "unverified": [
+   "국내 수입원"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수공구",
+  "name": "Estwing",
+  "name_ko": "에스트윙",
+  "founded": 1923,
+  "origin": "미국 일리노이 록퍼드",
+  "owner": "Estwing 가문 (가족기업)",
+  "ownership_events": [
+   {
+    "year": 1923,
+    "event": "Ernest O. Estwing 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "원피스 강철 해머·도끼",
+    "made_in": "미국 록퍼드",
+    "note": "공식: 록퍼드에서 설계·제조"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Estwing",
+    "note": "1923 록퍼드"
+   },
+   {
+    "url": "https://estwing.com/company",
+    "note": "공식: 가문과 직원이 설계·제조"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "수공구",
+  "name": "Gedore",
+  "name_ko": "게도레",
+  "founded": 1919,
+  "origin": "독일 렘샤이트",
+  "owner": "Gedore Tool Group",
+  "ownership_events": [
+   {
+    "year": 1919,
+    "event": "Dowidat 3형제 창업"
+   },
+   {
+    "year": 2008,
+    "event": "Lösomat 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "GEDORE (청색)",
+    "made_in": "독일 등",
+    "note": "그룹 생산시설: 독일·오스트리아·영국·튀르키예·브라질·남아공"
+   },
+   {
+    "name": "GEDORE red",
+    "made_in": "확인 필요",
+    "note": "보급형 라인"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Gedore",
+    "note": "1919, 생산국 목록, GEDORE/GEDORE red"
+   }
+  ],
+  "unverified": [
+   "GEDORE red 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수공구",
+  "name": "Stanley",
+  "name_ko": "스탠리",
+  "founded": 1843,
+  "origin": "미국 코네티컷 뉴브리튼",
+  "owner": "Stanley Black & Decker",
+  "ownership_events": [
+   {
+    "year": 1843,
+    "event": "Stanley's Bolt Manufactory 창업"
+   },
+   {
+    "year": 1920,
+    "event": "Stanley Rule and Level과 합병"
+   },
+   {
+    "year": 2010,
+    "event": "Black & Decker와 합병"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요 (다국적 생산)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Stanley_Black_&_Decker",
+    "note": "1843, 1920 합병, 2010 합병"
+   }
+  ],
+  "unverified": [
+   "라인별 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수공구",
+  "name": "Snap-on",
+  "name_ko": "스냅온",
+  "founded": 1920,
+  "origin": "미국 위스콘신 (밀워키 → 케노샤)",
+  "owner": "Snap-on Incorporated (상장사)",
+  "ownership_events": [
+   {
+    "year": 1918,
+    "event": "Joseph Johnson·William Seidemann 소켓렌치 아이디어(밀워키)"
+   },
+   {
+    "year": 1930,
+    "event": "케노샤 본사"
+   }
+  ],
+  "lines": [
+   {
+    "name": "수공구",
+    "made_in": "미국 밀워키·엘리자베스턴(TN)·엘크몬트(AL)",
+    "note": ""
+   },
+   {
+    "name": "Blue-Point",
+    "made_in": "확인 필요",
+    "note": "저가 브랜드"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Snap-on",
+    "note": "미국 공장 목록, Blue-Point"
+   },
+   {
+    "url": "https://ojs.library.carleton.ca/index.php/pcharm/article/view/2146/1942",
+    "note": "1918 밀워키 창업자"
+   }
+  ],
+  "unverified": [
+   "Blue-Point 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수공구",
+  "name": "Vessel",
+  "name_ko": "베셀",
+  "founded": 1916,
+  "origin": "일본 오사카",
+  "owner": "VESSEL Co., Inc.",
+  "ownership_events": [
+   {
+    "year": 1916,
+    "event": "다구치 철공소로 일본 최초 드라이버 양산"
+   }
+  ],
+  "lines": [
+   {
+    "name": "드라이버·비트",
+    "made_in": "일본 (확인 필요)",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.vessel.co.jp/english/about/history.html",
+    "note": "공식: 1916, 일본 최초 드라이버 양산"
+   },
+   {
+    "url": "https://www.vessel.co.jp/english/about/",
+    "note": "오사카 본사"
+   }
+  ],
+  "unverified": [
+   "라인별 생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "필기구",
+  "name": "Pilot",
+  "name_ko": "파이롯트",
+  "founded": 1915,
+  "origin": "일본 도쿄",
+  "owner": "Pilot Corporation (상장사)",
+  "ownership_events": [
+   {
+    "year": 1915,
+    "event": "나미키 료스케가 금촉 공장 설립"
+   }
+  ],
+  "lines": [
+   {
+    "name": "대부분 펜",
+    "made_in": "일본·프랑스·미국",
+    "note": "위키: Most Pilot pens are made in Japan, France and the US"
+   },
+   {
+    "name": "Namiki 마키에",
+    "made_in": "일본 히라쓰카 공장",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Pilot_(pen_company)",
+    "note": "1915, 생산국, 히라쓰카"
+   }
+  ],
+  "unverified": [
+   "공식 창업연도 표기(1918 법인 설립과 구분)",
+   "라인별 생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "필기구",
+  "name": "Sailor",
+  "name_ko": "세일러",
+  "founded": 1911,
+  "origin": "일본 히로시마현 구레",
+  "owner": "Sailor Pen Co. (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1911,
+    "event": "사카타 규고로 창업(금촉 제조)"
+   },
+   {
+    "year": 1948,
+    "event": "첫 볼펜"
+   }
+  ],
+  "lines": [
+   {
+    "name": "만년필(프로페셔널기어 등)",
+    "made_in": "일본 (구레 공장 – 확인 필요)",
+    "note": "이토야 공장 탐방 기사"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Sailor_(pen_company)",
+    "note": "1911 구레"
+   },
+   {
+    "url": "https://www.ito-ya.co.jp/tokushu/FACTORYTOUR_SAILOR_2.html",
+    "note": "공장 탐방(일문)"
+   }
+  ],
+  "unverified": [
+   "공장 소재지(구레/히로시마)",
+   "현 대주주"
+  ],
+  "note": ""
+ },
+ {
+  "category": "필기구",
+  "name": "Platinum",
+  "name_ko": "플래티넘",
+  "founded": 1919,
+  "origin": "일본 도쿄 다이토구",
+  "owner": "Platinum Pen Co. (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1919,
+    "event": "나카타 슌이치 창업"
+   },
+   {
+    "year": 1956,
+    "event": "세계 최초 카트리지 만년필"
+   },
+   {
+    "year": 1978,
+    "event": "3776 출시"
+   }
+  ],
+  "lines": [
+   {
+    "name": "3776 등 만년필",
+    "made_in": "출처 충돌: 위키 '상하이 생산' vs 공식 보도자료 '군마 공장 50주년'",
+    "note": "확인 필요"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Platinum_Pen_Company",
+    "note": "1919, 'Production is in Shanghai'"
+   },
+   {
+    "url": "https://www.platinum-pen.co.jp/news/12818",
+    "note": "공식: 군마 공장 50주년 시설 준공(2025)"
+   }
+  ],
+  "unverified": [
+   "라인별 생산국 (일본 군마 vs 중국 상하이)"
+  ],
+  "note": "출처 충돌 – 라인별로 분리 기록 필요"
+ },
+ {
+  "category": "필기구",
+  "name": "Faber-Castell",
+  "name_ko": "파버카스텔",
+  "founded": 1761,
+  "origin": "독일 바이에른 슈타인",
+  "owner": "Faber-Castell 가문 (비상장)",
+  "ownership_events": [
+   {
+    "year": 1761,
+    "event": "카스파 파버 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "연필·필기구",
+    "made_in": "다국적 (14개 공장)",
+    "note": "라인별 확인 필요"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Faber-Castell",
+    "note": "1761, 가문 경영, 14개 공장"
+   }
+  ],
+  "unverified": [
+   "라인별 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "필기구",
+  "name": "Caran d'Ache",
+  "name_ko": "까렌다쉬",
+  "founded": 1915,
+  "origin": "스위스 제네바",
+  "owner": "가족기업 (Hübscher 가문 4대)",
+  "ownership_events": [
+   {
+    "year": 1915,
+    "event": "제네바 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "849 볼펜·색연필",
+    "made_in": "스위스",
+    "note": "LinkedIn: 설계·개발·제조 직접"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://carandache.com/ch/en/notre-histoire",
+    "note": "공식: 1915 제네바"
+   },
+   {
+    "url": "https://linkedin.com/company/caran-dache",
+    "note": "Swiss family owned, 자체 제조"
+   },
+   {
+    "url": "https://saq.ch/en/knowledge/interviews-on-the-subject-of-quality/carole-hubscher",
+    "note": "4대 Carole Hübscher"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "필기구",
+  "name": "Kaweco",
+  "name_ko": "카웨코",
+  "founded": 1883,
+  "origin": "독일 하이델베르크",
+  "owner": "Gutberlet GmbH (뉘른베르크)",
+  "ownership_events": [
+   {
+    "year": 1883,
+    "event": "Heidelberger Federhalter Fabrik 설립"
+   },
+   {
+    "year": 1911,
+    "event": "Kaweco Sport 첫 등장"
+   },
+   {
+    "year": 1994,
+    "event": "Gutberlet가 상표권 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Sport 등",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Kaweco",
+    "note": "1883, 1911 Sport, 1994 Gutberlet"
+   }
+  ],
+  "unverified": [
+   "현 생산지"
+  ],
+  "note": "상표 부활형 브랜드 – 연속성 주의"
+ },
+ {
+  "category": "필기구",
+  "name": "Montblanc",
+  "name_ko": "몽블랑",
+  "founded": 1906,
+  "origin": "독일 베를린 → 함부르크",
+  "owner": "Richemont (1993~)",
+  "ownership_events": [
+   {
+    "year": 1906,
+    "event": "베를린 창업"
+   },
+   {
+    "year": 1977,
+    "event": "Dunhill 인수"
+   },
+   {
+    "year": 1993,
+    "event": "Richemont 편입"
+   }
+  ],
+  "lines": [
+   {
+    "name": "만년필",
+    "made_in": "독일 함부르크 (확인 필요)",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Montblanc_(company)",
+    "note": "1906, 1977 Dunhill, 1993 Richemont"
+   }
+  ],
+  "unverified": [
+   "생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "필기구",
+  "name": "Parker",
+  "name_ko": "파카",
+  "founded": 1888,
+  "origin": "미국 위스콘신 제인스빌",
+  "owner": "Newell Brands",
+  "ownership_events": [
+   {
+    "year": 1888,
+    "event": "George S. Parker 창업"
+   },
+   {
+    "year": 1993,
+    "event": "Gillette 인수"
+   },
+   {
+    "year": 2000,
+    "event": "Newell Rubbermaid 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "프랑스 낭트",
+    "note": "제인스빌·영국 뉴헤이븐 공장 폐쇄 후 낭트로 통합"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Parker_Pen_Company",
+    "note": "1888, Gillette 1993, Newell 2000, 낭트 통합"
+   }
+  ],
+  "unverified": [
+   "현재도 낭트 전량 생산인지"
+  ],
+  "note": "미국 브랜드지만 현재 프랑스 생산"
+ },
+ {
+  "category": "우산",
+  "name": "James Smith & Sons",
+  "name_ko": "제임스 스미스 앤 선즈",
+  "founded": 1830,
+  "origin": "영국 런던",
+  "owner": "확인 필요",
+  "ownership_events": [
+   {
+    "year": 1830,
+    "event": "Foubert's Place 단일 매장 개업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "우산·지팡이",
+    "made_in": "확인 필요 (런던 New Oxford St 매장)",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/James_Smith_&_Sons",
+    "note": "1830 창업, New Oxford Street 본점"
+   }
+  ],
+  "unverified": [
+   "제조지",
+   "소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "우산",
+  "name": "Fox Umbrellas",
+  "name_ko": "폭스 엄브렐라",
+  "founded": 1868,
+  "origin": "영국 런던",
+  "owner": "Fox Umbrellas Ltd (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1868,
+    "event": "Thomas Fox, 런던 Fore Street 개업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "수제 우산",
+    "made_in": "영국 (크로이던 공방)",
+    "note": "판매처·공식 SNS 기준"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.foxumbrellas.com/pages/fox-umbrellas-ltd",
+    "note": "공식: 1868 Thomas Fox"
+   },
+   {
+    "url": "https://www.english-hatter.nl/en/pages/brand-page-fox-umbrellas",
+    "note": "크로이던 공방 제작(판매처)"
+   }
+  ],
+  "unverified": [
+   "현 소유주"
+  ],
+  "note": ""
+ },
+ {
+  "category": "우산",
+  "name": "Swaine Adeney Brigg (Swaine London)",
+  "name_ko": "스웨인 아데니 브리그",
+  "founded": 1750,
+  "origin": "영국 런던",
+  "owner": "Swaine Group Ltd (확인 필요)",
+  "ownership_events": [
+   {
+    "year": 1798,
+    "event": "James Swaine이 John Ross의 채찍 사업 인수"
+   },
+   {
+    "year": 1910,
+    "event": "Swaine & Adeney Ltd 법인 등록"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Brigg 우산",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Swaine_London",
+    "note": "1750(문헌상 1760경) 기원, 채찍 제조"
+   },
+   {
+    "url": "https://swaine.london/pages/our-history",
+    "note": "공식 역사"
+   }
+  ],
+  "unverified": [
+   "Brigg 우산 제조지",
+   "현 소유주"
+  ],
+  "note": ""
+ },
+ {
+  "category": "우산",
+  "name": "Fulton",
+  "name_ko": "풀턴",
+  "founded": 1956,
+  "origin": "영국 런던",
+  "owner": "Fulton 가문 (창업자 아들 Nigel Fulton 경영)",
+  "ownership_events": [
+   {
+    "year": 1956,
+    "event": "Arnold Fulton 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "버드케이지 등",
+    "made_in": "주로 중국 (2차 출처)",
+    "note": "확인 필요"
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Fulton_Umbrellas",
+    "note": "1956, 영국 최대 우산 업체, 가족 경영"
+   },
+   {
+    "url": "https://madeometer.com/p/69aa7c08ddbbade3e4cb1dd6/Fulton-Umbrella",
+    "note": "생산: 주로 중국(2차 DB)"
+   }
+  ],
+  "unverified": [
+   "생산국 공식 확인"
+  ],
+  "note": ""
+ },
+ {
+  "category": "우산",
+  "name": "Knirps",
+  "name_ko": "크닙스",
+  "founded": 1928,
+  "origin": "독일",
+  "owner": "Knirps GmbH (오스트리아 Braunau-Ranshofen) – Doppler 계열(2차)",
+  "ownership_events": [
+   {
+    "year": 1928,
+    "event": "Hans Haupt 포켓 접이식 우산 출시"
+   }
+  ],
+  "lines": [
+   {
+    "name": "접이식 우산",
+    "made_in": "중국 (2차 출처)",
+    "note": "확인 필요"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://knirps.com/company",
+    "note": "공식: 1928 Hans Haupt"
+   },
+   {
+    "url": "https://knirps.com/imprint/",
+    "note": "상표 소유자 Knirps GmbH, 오스트리아"
+   },
+   {
+    "url": "https://madeometer.com/b/69a44857ddbbade3e4c9a0dc/Knirps",
+    "note": "생산 중국, 소유 Doppler(2차)"
+   }
+  ],
+  "unverified": [
+   "생산국 공식 확인",
+   "Doppler 소유 공식 확인"
+  ],
+  "note": "독일 원조 브랜드 → 오스트리아 소유·중국 생산(2차 출처)"
+ },
+ {
+  "category": "우산",
+  "name": "senz°",
+  "name_ko": "센즈",
+  "founded": 2006,
+  "origin": "네덜란드 델프트",
+  "owner": "확인 필요",
+  "ownership_events": [
+   {
+    "year": 2006,
+    "event": "델프트 공대생 3명 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "스톰 우산",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://senz.com/about-us",
+    "note": "공식: 2006 델프트 공대생 창업"
+   },
+   {
+    "url": "https://yesdelft.com/startups/senz",
+    "note": "풍력 10까지 견딤 주장"
+   }
+  ],
+  "unverified": [
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "우산",
+  "name": "Blunt",
+  "name_ko": "블런트",
+  "founded": 2006,
+  "origin": "뉴질랜드",
+  "owner": "확인 필요 (창업자 Greig Brebner)",
+  "ownership_events": [
+   {
+    "year": 2006,
+    "event": "Greig Brebner 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "우산",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.fusion5.com/nz/netsuite/case-studies/blunt-umbrellas",
+    "note": "2006 Greig Brebner"
+   },
+   {
+    "url": "https://www.nzherald.co.nz/business/small-business/your-business-blunt-approach-pays-off-for-umbrella-company/QIPCJZ6MCNU6O7EXPZCGBYKCMU/",
+    "note": "NZ Herald 기사"
+   }
+  ],
+  "unverified": [
+   "생산국",
+   "소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "우산",
+  "name": "totes",
+  "name_ko": "토츠",
+  "founded": 1924,
+  "origin": "미국 오하이오 신시내티",
+  "owner": "투자그룹(Freeman Spogli & Investcorp – 2차 출처)",
+  "ownership_events": [
+   {
+    "year": 1924,
+    "event": "Roll-O-Radio Company로 시작"
+   }
+  ],
+  "lines": [
+   {
+    "name": "우산·레인용품",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Totes_Isotoner",
+    "note": "1924, 신시내티"
+   },
+   {
+    "url": "https://madeometer.com/p/697e55bc8f1ae4ae26f63460/Totes-umbrella-and-footwear",
+    "note": "소유 투자그룹(2차)"
+   }
+  ],
+  "unverified": [
+   "소유주 공식 확인",
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Frette",
+  "name_ko": "프레떼",
+  "founded": 1860,
+  "origin": "프랑스 그르노블 → 이탈리아 (본사 몬차)",
+  "owner": "Raza Heritage Holdings (2023~)",
+  "ownership_events": [
+   {
+    "year": 1860,
+    "event": "그르노블 창업"
+   },
+   {
+    "year": 1865,
+    "event": "이탈리아 콘코레초로 이전"
+   },
+   {
+    "year": 2014,
+    "event": "JH Partners → Change Capital"
+   },
+   {
+    "year": 2023,
+    "event": "Raza Heritage Holdings 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "호텔·홈 리넨",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Frette",
+    "note": "1860, 2014·2023 매각"
+   }
+  ],
+  "unverified": [
+   "생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Christy",
+  "name_ko": "크리스티",
+  "founded": 1850,
+  "origin": "영국 Droylsden (현 그레이터 맨체스터)",
+  "owner": "Welspun India (2006~)",
+  "ownership_events": [
+   {
+    "year": 1850,
+    "event": "창업, 최초 산업용 루프 타월"
+   },
+   {
+    "year": 2000,
+    "event": "MBO"
+   },
+   {
+    "year": 2006,
+    "event": "Welspun India 자회사"
+   },
+   {
+    "year": 2010,
+    "event": "타월 생산을 인도 구자라트로 이전"
+   }
+  ],
+  "lines": [
+   {
+    "name": "타월",
+    "made_in": "인도 구자라트",
+    "note": "2010년 영국 Hyde에서 이전"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Christy_(towel_manufacturer)",
+    "note": "1850, Welspun 2006, 2010 구자라트 이전"
+   }
+  ],
+  "unverified": [],
+  "note": "'영국 헤리티지 타월'이지만 현재 인도 생산 – 핵심 기록 사례"
+ },
+ {
+  "category": "수건·침구",
+  "name": "Matouk",
+  "name_ko": "마투크",
+  "founded": 1929,
+  "origin": "미국",
+  "owner": "Matouk 가문 (3대)",
+  "ownership_events": [
+   {
+    "year": 1929,
+    "event": "John Matouk 수입업 시작"
+   }
+  ],
+  "lines": [
+   {
+    "name": "침구·타월",
+    "made_in": "일부 미국 Fall River 공장 (확인 필요)",
+    "note": "유럽 원단 소싱"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://matouk.com/pages/our-story",
+    "note": "공식: 1929"
+   },
+   {
+    "url": "https://bostonmagazine.com/uncategorized/2011/10/06/mass-made-finishing-acts",
+    "note": "매사추세츠 공장(2011 기사)"
+   }
+  ],
+  "unverified": [
+   "라인별 생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Abyss & Habidecor",
+  "name_ko": "아비스 앤 하비데코",
+  "founded": null,
+  "origin": "포르투갈 비제우 인근",
+  "owner": "확인 필요 (창업자 Celso de Lemos)",
+  "ownership_events": [
+   {
+    "year": 2020,
+    "event": "40주년 행사(→ 1980년경 창업 추정, 확인 필요)"
+   }
+  ],
+  "lines": [
+   {
+    "name": "타월·욕실매트",
+    "made_in": "포르투갈",
+    "note": "공식: Made in Portugal"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.abysshabidecor.com/home/en",
+    "note": "공식: 포르투갈 생산"
+   },
+   {
+    "url": "https://www.hometextilestoday.com/business-news/abyss-fetes-40-years/",
+    "note": "2020년 40주년"
+   }
+  ],
+  "unverified": [
+   "정확한 창업 연도"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Kontex",
+  "name_ko": "콘텍스",
+  "founded": 1934,
+  "origin": "일본 에히메현 이마바리",
+  "owner": "コンテックス株式会社",
+  "ownership_events": [
+   {
+    "year": 1934,
+    "event": "곤도 소이치 타월 공장 설립"
+   },
+   {
+    "year": 1951,
+    "event": "'콘텍스' 상표 등록"
+   }
+  ],
+  "lines": [
+   {
+    "name": "이마바리 타월",
+    "made_in": "일본 이마바리",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "http://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-18801536-1404.pdf",
+    "note": "연혁표(1934 설립, 1951 상표)"
+   },
+   {
+    "url": "https://www.barijob.jp/company/kontex.html",
+    "note": "1951 자사 브랜드"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Uchino",
+  "name_ko": "우치노",
+  "founded": 1937,
+  "origin": "일본 도쿄",
+  "owner": "内野株式会社",
+  "ownership_events": [
+   {
+    "year": 1937,
+    "event": "섬유업 창업"
+   },
+   {
+    "year": 1947,
+    "event": "주식회사 설립"
+   },
+   {
+    "year": 1949,
+    "event": "타월 등록 도매상 승인"
+   }
+  ],
+  "lines": [
+   {
+    "name": "타월",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.uchino.co.jp/company/history/",
+    "note": "공식 연혁"
+   },
+   {
+    "url": "https://en.uchino.co.jp/company/profile/",
+    "note": "설립 1947"
+   }
+  ],
+  "unverified": [
+   "생산지"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Brooklinen",
+  "name_ko": "브루클리넨",
+  "founded": 2014,
+  "origin": "미국 뉴욕 브루클린",
+  "owner": "확인 필요 (창업자 Rich·Vicki Fulop)",
+  "ownership_events": [
+   {
+    "year": 2014,
+    "event": "창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "시트·타월",
+    "made_in": "포르투갈·독일·튀르키예·파키스탄·인도 등",
+    "note": "공식 About"
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://www.brooklinen.com/pages/about",
+    "note": "공식: 2014, 생산국 목록"
+   },
+   {
+    "url": "https://www.inc.com/annabel-burba/brooklinen-just-proved-its-never-too-late-to-make-changes-based-on-customer-feedback/91169807",
+    "note": "공동창업자"
+   }
+  ],
+  "unverified": [
+   "소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "수건·침구",
+  "name": "Parachute",
+  "name_ko": "파라슈트",
+  "founded": 2014,
+  "origin": "미국 LA",
+  "owner": "확인 필요 (창업자 Ariel Kaye)",
+  "ownership_events": [
+   {
+    "year": 2014,
+    "event": "창업"
+   },
+   {
+    "year": 2018,
+    "event": "시리즈C 3천만 달러"
+   }
+  ],
+  "lines": [
+   {
+    "name": "침구",
+    "made_in": "포르투갈 (2차 출처)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://forbes.com/sites/abinlot/2018/06/27/home-essentials-brand-parachute-raises-30-million-in-series-c-funding",
+    "note": "2014 창업, 2018 투자"
+   },
+   {
+    "url": "https://whomakethis.com/where-is-parachute-made",
+    "note": "포르투갈 생산(2차)"
+   }
+  ],
+  "unverified": [
+   "생산국 공식 확인"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Danner",
+  "name_ko": "대너",
+  "founded": 1932,
+  "origin": "미국 위스콘신 치페와폴스 → 오리건 포틀랜드(1936)",
+  "owner": "LaCrosse Footwear → ABC-Mart(일본)",
+  "ownership_events": [
+   {
+    "year": 1932,
+    "event": "Charles Danner 창업"
+   },
+   {
+    "year": 1936,
+    "event": "포틀랜드 이전"
+   },
+   {
+    "year": 1994,
+    "event": "LaCrosse Footwear 합병/인수"
+   },
+   {
+    "year": 2012,
+    "event": "ABC-Mart가 LaCrosse 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Stumptown/Made in USA 라인(Mountain Light 등)",
+    "made_in": "미국 포틀랜드",
+    "note": "공식 USA 페이지"
+   },
+   {
+    "name": "기타 라인",
+    "made_in": "아시아 (확인 필요)",
+    "note": "커뮤니티 보고"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/LaCrosse_Footwear",
+    "note": "1994 Danner 인수, 2012 ABC-Mart"
+   },
+   {
+    "url": "https://jp.danner.com/about.html",
+    "note": "1932 치페와폴스 창업"
+   },
+   {
+    "url": "https://www.danner.com/feature/usa",
+    "note": "공식 Made in USA 라인"
+   }
+  ],
+  "unverified": [
+   "비미국 라인 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "White's Boots",
+  "name_ko": "화이츠",
+  "founded": 1853,
+  "origin": "미국 (1901년 워싱턴주 스포캔 이전)",
+  "owner": "LaCrosse Footwear → ABC-Mart",
+  "ownership_events": [
+   {
+    "year": 1853,
+    "event": "창업(공식 SNS)"
+   },
+   {
+    "year": 1901,
+    "event": "스포캔 이전"
+   },
+   {
+    "year": 2014,
+    "event": "LaCrosse Footwear에 매각"
+   }
+  ],
+  "lines": [
+   {
+    "name": "수제 부츠",
+    "made_in": "미국 스포캔",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/White's_Boots",
+    "note": "미국 수제, 2014 LaCrosse 매각"
+   },
+   {
+    "url": "https://www.facebook.com/WhitesBootsStore/posts/for-over-20-years-otto-white-researched-the-anatomy-of-the-foot-working-tireless/997063905795609/",
+    "note": "1853 창업·1901 스포캔(공식 SNS)"
+   }
+  ],
+  "unverified": [
+   "1853 창업 1차 문서"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Wesco",
+  "name_ko": "웨스코",
+  "founded": 1918,
+  "origin": "미국 오리건 스캐푸스",
+  "owner": "West Coast Shoe Company (확인 필요: 가족기업)",
+  "ownership_events": [
+   {
+    "year": 1918,
+    "event": "John Henry Shoemaker 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "커스텀 부츠",
+    "made_in": "미국 스캐푸스",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://columbiacountyspotlight.com/2018/11/16/100-years-of-wesco-boots",
+    "note": "창업 100주년 기사"
+   },
+   {
+    "url": "https://wescojapan.com/about",
+    "note": "1918 창업(웨스코 재팬)"
+   }
+  ],
+  "unverified": [
+   "소유 구조"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Chippewa",
+  "name_ko": "치페와",
+  "founded": 1901,
+  "origin": "미국 위스콘신 치페와폴스",
+  "owner": "Justin Brands → Berkshire Hathaway",
+  "ownership_events": [
+   {
+    "year": 1901,
+    "event": "창업"
+   },
+   {
+    "year": 1984,
+    "event": "Justin Brands 인수"
+   },
+   {
+    "year": 2000,
+    "event": "Berkshire Hathaway가 Justin 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요 (미국/수입 혼재 가능)",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Chippewa_Boots",
+    "note": "1901, 1984 Justin, 2000 Berkshire"
+   }
+  ],
+  "unverified": [
+   "라인별 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Thorogood (Weinbrenner)",
+  "name_ko": "소로굿",
+  "founded": 1892,
+  "origin": "미국 위스콘신 메릴",
+  "owner": "Weinbrenner Shoe Company",
+  "ownership_events": [
+   {
+    "year": 1892,
+    "event": "창업"
+   },
+   {
+    "year": 1943,
+    "event": "노조 결성"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Made in USA 라인",
+    "made_in": "미국 위스콘신",
+    "note": "미국 최대 Made in USA 신발 제조사"
+   },
+   {
+    "name": "기타 라인",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Weinbrenner_Shoe_Company",
+    "note": "1892, 미국 최대 Made in USA 신발"
+   }
+  ],
+  "unverified": [
+   "수입 라인 비중"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Blundstone",
+  "name_ko": "블런드스톤",
+  "founded": 1870,
+  "origin": "호주 태즈메이니아 호바트",
+  "owner": "태즈메이니아 가족 소유 (1840년대 기원 가문)",
+  "ownership_events": [
+   {
+    "year": 1870,
+    "event": "John Blundstone 부츠 제조 시작"
+   },
+   {
+    "year": 1901,
+    "event": "Cane 가문 인수"
+   },
+   {
+    "year": 2007,
+    "event": "대부분 생산 해외 이전"
+   }
+  ],
+  "lines": [
+   {
+    "name": "엘라스틱 사이드 부츠",
+    "made_in": "해외 (국가 확인 필요)",
+    "note": "2007년부터 대부분 해외 생산"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Blundstone_Footwear",
+    "note": "1870, 2007 해외 생산"
+   },
+   {
+    "url": "https://help.blundstone.ca/en-US/where-are-blundstone-boots-manufactured-36202",
+    "note": "공식 FAQ: 100% 태즈메이니아 가족 소유"
+   },
+   {
+    "url": "http://www.blundstone.com/pages/overview",
+    "note": "공식 회사 개요"
+   }
+  ],
+  "unverified": [
+   "현 생산국(베트남·인도 등)"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Timberland",
+  "name_ko": "팀버랜드",
+  "founded": 1952,
+  "origin": "미국 (Abington Shoe Co., 1933 보스턴)",
+  "owner": "VF Corporation (2011~)",
+  "ownership_events": [
+   {
+    "year": 1933,
+    "event": "Abington Shoe Company 설립"
+   },
+   {
+    "year": 1952,
+    "event": "Nathan Swartz 지분 인수"
+   },
+   {
+    "year": 2011,
+    "event": "VF Corp 약 20억 달러에 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "6인치 부츠 등",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Timberland_(company)",
+    "note": "1933/1952, 2011 VF"
+   }
+  ],
+  "unverified": [
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "워크부츠",
+  "name": "Wolverine",
+  "name_ko": "울버린",
+  "founded": 1883,
+  "origin": "미국 미시간 (그랜드래피즈 → 록퍼드)",
+  "owner": "Wolverine World Wide (상장사)",
+  "ownership_events": [
+   {
+    "year": 1883,
+    "event": "창업"
+   },
+   {
+    "year": 1901,
+    "event": "록퍼드 공장"
+   }
+  ],
+  "lines": [
+   {
+    "name": "1000 Mile 등",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Wolverine_World_Wide",
+    "note": "1883, Merrell·Hush Puppies 등 보유"
+   }
+  ],
+  "unverified": [
+   "1000 Mile 미국 생산 여부"
+  ],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Barbour",
+  "name_ko": "바버",
+  "founded": 1894,
+  "origin": "영국 사우스실즈",
+  "owner": "Barbour 가문 (5대 가족기업)",
+  "ownership_events": [
+   {
+    "year": 1894,
+    "event": "John Barbour 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "클래식 왁스재킷(Bedale·Beaufort 등)",
+    "made_in": "영국 사우스실즈(Simonside)",
+    "note": "위키"
+   },
+   {
+    "name": "기타 제품",
+    "made_in": "영국 외",
+    "note": "위키: some other products manufactured outside the UK"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Barbour_(company)",
+    "note": "1894, 왁스재킷 사우스실즈 생산, 기타 해외"
+   },
+   {
+    "url": "https://barbour.com/us/our-history.html",
+    "note": "공식: 5th generation family-owned"
+   }
+  ],
+  "unverified": [
+   "영국산 모델 목록"
+  ],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Filson",
+  "name_ko": "필슨",
+  "founded": 1897,
+  "origin": "미국 워싱턴주 시애틀",
+  "owner": "확인 필요 (2012 Bedrock Manufacturing 인수)",
+  "ownership_events": [
+   {
+    "year": 2012,
+    "event": "Brentwood Associates → Bedrock Manufacturing 매각"
+   },
+   {
+    "year": 2013,
+    "event": "시애틀 신공장"
+   },
+   {
+    "year": 2023,
+    "event": "시애틀 잔여 생산 대부분 캘리포니아로 외주 발표"
+   }
+  ],
+  "lines": [
+   {
+    "name": "헤리티지 의류·가방",
+    "made_in": "미국 (시애틀 → 캘리포니아 외주)",
+    "note": "2023 Seattle Times"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://mr-mag.com/bedrock-manufacturing-acquires-filson/",
+    "note": "2012 Bedrock 인수"
+   },
+   {
+    "url": "https://www.prnewswire.com/news-releases/filson-unveils-new-seattle-headquarters-and-manufacturing-facility-211179421.html",
+    "note": "2013 시애틀 공장, 116년 역사"
+   },
+   {
+    "url": "https://www.seattletimes.com/business/filson-to-outsource-most-of-remaining-seattle-production-to-california/",
+    "note": "2023 시애틀 생산 외주"
+   }
+  ],
+  "unverified": [
+   "현 소유주",
+   "창업연도 1897 1차 출처"
+  ],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Fjällräven",
+  "name_ko": "피엘라벤",
+  "founded": 1960,
+  "origin": "스웨덴 외른셸드스비크",
+  "owner": "Fenix Outdoor International (스위스, 2014~ 자회사)",
+  "ownership_events": [
+   {
+    "year": 1960,
+    "event": "Åke Nordin 창업"
+   },
+   {
+    "year": 2014,
+    "event": "Fenix Outdoor International 자회사"
+   }
+  ],
+  "lines": [
+   {
+    "name": "G-1000·Kånken 등",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Fjällräven",
+    "note": "1960, Fenix Outdoor"
+   }
+  ],
+  "unverified": [
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Patagonia",
+  "name_ko": "파타고니아",
+  "founded": 1973,
+  "origin": "미국 캘리포니아 벤투라",
+  "owner": "Patagonia Purpose Trust(의결권) + Holdfast Collective(무의결권) (2022~)",
+  "ownership_events": [
+   {
+    "year": 1973,
+    "event": "Yvon Chouinard 창업"
+   },
+   {
+    "year": 2022,
+    "event": "소유권을 신탁·비영리로 이전"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "16개국 공장",
+    "note": "위키"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Patagonia,_Inc.",
+    "note": "1973, 2022 소유권 이전, 16개국 공장"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Arc'teryx",
+  "name_ko": "아크테릭스",
+  "founded": 1989,
+  "origin": "캐나다 노스밴쿠버",
+  "owner": "Amer Sports (Anta Sports 컨소시엄 2019 지배지분)",
+  "ownership_events": [
+   {
+    "year": 1989,
+    "event": "Rock Solid로 창업"
+   },
+   {
+    "year": 1991,
+    "event": "Arc'teryx로 개명"
+   },
+   {
+    "year": 2001,
+    "event": "Salomon(Adidas) 인수"
+   },
+   {
+    "year": 2005,
+    "event": "Amer Sports 인수"
+   },
+   {
+    "year": 2019,
+    "event": "Anta 컨소시엄이 Amer 지배지분"
+   }
+  ],
+  "lines": [
+   {
+    "name": "일부 제품(ARC'One 시설)",
+    "made_in": "캐나다 뉴웨스트민스터",
+    "note": "공식"
+   },
+   {
+    "name": "대부분 의류",
+    "made_in": "중국·필리핀·베트남·방글라데시·엘살바도르·라오스·그리스",
+    "note": "위키"
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Arc'teryx",
+    "note": "소유 변경, 생산국"
+   },
+   {
+    "url": "https://arcteryx.com/us/en/explore/supply-chain-partners/arc-one",
+    "note": "공식 ARC'One 캐나다 시설"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Mammut",
+  "name_ko": "마무트",
+  "founded": 1862,
+  "origin": "스위스 (Dintikon → Lenzburg → Seon)",
+  "owner": "Telemos Capital (2021~)",
+  "ownership_events": [
+   {
+    "year": 1862,
+    "event": "Kaspar Tanner 로프 제조로 창업"
+   },
+   {
+    "year": 1982,
+    "event": "Conzzeta 인수"
+   },
+   {
+    "year": 2021,
+    "event": "Telemos Capital 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "의류·장비",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Mammut_Sports_Group",
+    "note": "1862, Conzzeta, 2021 Telemos"
+   },
+   {
+    "url": "https://jacobscap.com/news/telemos-capital-to-acquire-swiss-outdoor-brand-mammut/",
+    "note": "2021 인수 발표"
+   }
+  ],
+  "unverified": [
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "mont-bell",
+  "name_ko": "몽벨",
+  "founded": 1975,
+  "origin": "일본 오사카",
+  "owner": "확인 필요 (창업자 Isamu Tatsuno)",
+  "ownership_events": [
+   {
+    "year": 1975,
+    "event": "8월 1일 다쓰노 이사무 창업"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://japannews.yomiuri.co.jp/original/perspectives/20260120-305176/",
+    "note": "1975.8.1 창업"
+   },
+   {
+    "url": "https://www.fieldmag.com/articles/complete-history-of-montbell-japan",
+    "note": "몽벨 역사"
+   }
+  ],
+  "unverified": [
+   "생산국",
+   "한국 내 '몽벨' 상표 관계(국내 별도 라이선스 여부)"
+  ],
+  "note": ""
+ },
+ {
+  "category": "아웃도어 의류",
+  "name": "Columbia",
+  "name_ko": "컬럼비아",
+  "founded": 1938,
+  "origin": "미국 오리건 포틀랜드",
+  "owner": "Columbia Sportswear Company (상장사)",
+  "ownership_events": [
+   {
+    "year": 1938,
+    "event": "Paul Lamfrom 모자 유통으로 시작"
+   },
+   {
+    "year": 1960,
+    "event": "Columbia Sportswear로 개명"
+   },
+   {
+    "year": 2000,
+    "event": "Sorel 인수"
+   },
+   {
+    "year": 2003,
+    "event": "Mountain Hardwear 인수"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Columbia_Sportswear",
+    "note": "1938, Sorel·Mountain Hardwear 인수"
+   }
+  ],
+  "unverified": [
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Seiko",
+  "name_ko": "세이코",
+  "founded": 1881,
+  "origin": "일본 도쿄",
+  "owner": "Seiko Group (구 Seiko Holdings)",
+  "ownership_events": [
+   {
+    "year": 1881,
+    "event": "핫토리 긴타로 창업"
+   },
+   {
+    "year": 1960,
+    "event": "Grand Seiko 출시"
+   },
+   {
+    "year": 1969,
+    "event": "세계 최초 상용 쿼츠"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Grand Seiko 기계식(9S)",
+    "made_in": "일본 이와테 시즈쿠이시",
+    "note": "공식"
+   },
+   {
+    "name": "Grand Seiko 스프링드라이브/쿼츠",
+    "made_in": "일본 나가노 시오지리(신슈 워치 스튜디오, Seiko Epson)",
+    "note": "공식"
+   },
+   {
+    "name": "Seiko 5·저가 라인",
+    "made_in": "말레이시아·중국 등 (2차 출처)",
+    "note": "확인 필요"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Seiko",
+    "note": "1881, 1969 쿼츠"
+   },
+   {
+    "url": "https://www.grand-seiko.com/us-en/worldofgrandseiko/manufacture/studio-shizukuishi",
+    "note": "시즈쿠이시 9S"
+   },
+   {
+    "url": "https://www.grand-seiko.com/us-en/worldofgrandseiko/manufacture/shinshuwatchstudio",
+    "note": "신슈 워치 스튜디오"
+   }
+  ],
+  "unverified": [
+   "저가 라인 생산국 공식 확인"
+  ],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Citizen",
+  "name_ko": "시티즌",
+  "founded": 1918,
+  "origin": "일본 도쿄",
+  "owner": "Citizen Watch Co. (상장사)",
+  "ownership_events": [
+   {
+    "year": 1918,
+    "event": "쇼코샤 시계연구소 설립"
+   },
+   {
+    "year": 2008,
+    "event": "Bulova 인수(연도 확인 필요)"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Eco-Drive 등",
+    "made_in": "확인 필요",
+    "note": "Miyota 무브먼트 자체 생산"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Citizen_Watch",
+    "note": "1918, Bulova·Frédérique Constant 등 보유, Miyota"
+   }
+  ],
+  "unverified": [
+   "인수 연도들",
+   "라인별 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Casio (G-SHOCK)",
+  "name_ko": "카시오 (지샥)",
+  "founded": 1946,
+  "origin": "일본 도쿄",
+  "owner": "Casio Computer Co. (상장사)",
+  "ownership_events": [
+   {
+    "year": 1946,
+    "event": "가시오 다다오 창업"
+   },
+   {
+    "year": 1983,
+    "event": "첫 G-SHOCK DW-5000C"
+   }
+  ],
+  "lines": [
+   {
+    "name": "MR-G·OCEANUS 등 하이엔드",
+    "made_in": "일본 야마가타(Premium Production Line)",
+    "note": "공식"
+   },
+   {
+    "name": "일반 G-SHOCK",
+    "made_in": "확인 필요 (해외 생산 가능)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Casio",
+    "note": "1946, 1983 G-Shock"
+   },
+   {
+    "url": "https://www.yamagata-casio.co.jp/ourbusiness/timepiece/",
+    "note": "야마가타 카시오 PPL"
+   }
+  ],
+  "unverified": [
+   "일반 라인 생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Hamilton",
+  "name_ko": "해밀턴",
+  "founded": 1892,
+  "origin": "미국 펜실베이니아 랭커스터 → 스위스 비엘",
+  "owner": "Swatch Group",
+  "ownership_events": [
+   {
+    "year": 1892,
+    "event": "창업"
+   },
+   {
+    "year": 1966,
+    "event": "스위스 Buren 인수"
+   },
+   {
+    "year": 1969,
+    "event": "미국 생산 종료, 스위스 이전"
+   },
+   {
+    "year": 1974,
+    "event": "SSIH(현 Swatch Group)에 매각"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Khaki 등 전 라인",
+    "made_in": "스위스",
+    "note": ""
+   }
+  ],
+  "tier": "proven",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Hamilton_Watch_Company",
+    "note": "1969 미국 생산 종료, 1974 SSIH"
+   }
+  ],
+  "unverified": [],
+  "note": "'미국 헤리티지'지만 현재 스위스 제조"
+ },
+ {
+  "category": "손목시계",
+  "name": "Tissot",
+  "name_ko": "티쏘",
+  "founded": 1853,
+  "origin": "스위스 르로클",
+  "owner": "Swatch Group",
+  "ownership_events": [
+   {
+    "year": 1853,
+    "event": "창업"
+   },
+   {
+    "year": 1930,
+    "event": "Omega와 SSIH 합병"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요 (스위스)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Tissot",
+    "note": "1853, Swatch Group"
+   }
+  ],
+  "unverified": [
+   "생산지 공식 확인"
+  ],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Orient",
+  "name_ko": "오리엔트",
+  "founded": 1950,
+  "origin": "일본",
+  "owner": "Seiko Epson (2009 자회사화)",
+  "ownership_events": [
+   {
+    "year": 1950,
+    "event": "독립 시계사로 설립"
+   },
+   {
+    "year": 2009,
+    "event": "Epson 자회사"
+   }
+  ],
+  "lines": [
+   {
+    "name": "Orient/Orient Star",
+    "made_in": "주로 일본 (무브먼트: 아키타 엡손)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Orient_Watch",
+    "note": "1950, Epson, 아키타 무브먼트"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Timex",
+  "name_ko": "타이맥스",
+  "founded": 1854,
+  "origin": "미국 코네티컷 워터베리",
+  "owner": "Timex Group B.V. (네덜란드·미국)",
+  "ownership_events": [
+   {
+    "year": 1854,
+    "event": "Waterbury Clock Company 기원"
+   },
+   {
+    "year": 1941,
+    "event": "Thomas Olsen 인수 후 Timex로 개명"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "확인 필요 (필리핀 법인 등)",
+    "note": ""
+   }
+  ],
+  "tier": "value",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Timex_Group",
+    "note": "Olsen 1941, 지주사 구조"
+   },
+   {
+    "url": "https://timexgroup.com/about-us/",
+    "note": "공식: 1854 워터베리"
+   }
+  ],
+  "unverified": [
+   "생산국"
+  ],
+  "note": ""
+ },
+ {
+  "category": "손목시계",
+  "name": "Omega",
+  "name_ko": "오메가",
+  "founded": 1848,
+  "origin": "스위스 라쇼드퐁",
+  "owner": "Swatch Group",
+  "ownership_events": [
+   {
+    "year": 1848,
+    "event": "Louis Brandt 창업"
+   },
+   {
+    "year": 1930,
+    "event": "Tissot과 SSIH 결성"
+   }
+  ],
+  "lines": [
+   {
+    "name": "전 라인",
+    "made_in": "스위스 비엘",
+    "note": "공식: 비엘 공장에서 전 제품 제조·검사"
+   }
+  ],
+  "tier": "heritage",
+  "korea_importer_as": "확인 필요",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Omega_SA",
+    "note": "1848, Swatch 자회사"
+   },
+   {
+    "url": "https://press.omegawatches.com/omega-past-and-present-8021",
+    "note": "비엘 공장 전량 제조"
+   }
+  ],
+  "unverified": [],
+  "note": ""
+ }
+]
