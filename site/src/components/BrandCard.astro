@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import TierTag from './TierTag.astro';
 import ReviewTag from './ReviewTag.astro';
 import MadeInBar from './MadeInBar.astro';
@@ -9,7 +10,7 @@ interface Props { brand: Brand; category: Category }
 const { brand: b, category } = Astro.props;
 const verified = isVerified(b);
 ---
-<a class:list={['card', { unrev: !verified }]} href={`/b/${b.id}/`} data-id={b.id} data-tier={b.tier} data-review={b.review} data-home={keepsHome(b) ? '1' : '0'} data-founded={foundedSort(b.founded)} data-ko={b.name_ko}>
+<a class:list={['card', { unrev: !verified }]} href={u(`/b/${b.id}/`)} data-id={b.id} data-tier={b.tier} data-review={b.review} data-home={keepsHome(b) ? '1' : '0'} data-founded={foundedSort(b.founded)} data-ko={b.name_ko}>
   <div class="plate" style={colorVars(category)}><span class="t">{recNo(b)}</span><span class="y">{foundedText(b.founded)}</span><span class="c">{b.origin}</span></div>
   <div class="body">
     <div class="tags"><TierTag tier={b.tier} proposed={!verified} />{!verified && <ReviewTag />}</div>

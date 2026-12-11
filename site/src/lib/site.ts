@@ -4,6 +4,10 @@ export const SITE_SUB = 'HERITAGE BRAND ARCHIVE';
 export const SITE_DESC =
   '싸게 여러 번 사지 않도록, 오래 쓸 브랜드를 품목별로 기록하는 개인 아카이브. 라인별 제조국과 소유권을 출처와 함께 적습니다.';
 
+/** 검색엔진 수집 차단. 검수 전 기록이 남아 있는 동안은 기본값(차단)을 유지합니다.
+ *  공개 준비가 끝나면 빌드 환경 변수 PUBLIC_INDEXABLE=true 로 풉니다. */
+export const SITE_NOINDEX = import.meta.env.PUBLIC_INDEXABLE !== 'true';
+
 /** 홈 화면 오른쪽 '이번 기록' 브랜드 */
 export const FEATURED_BRAND = 'dr-martens';
 

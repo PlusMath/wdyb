@@ -1,19 +1,20 @@
 ---
+import { u } from '../lib/url';
 import { SITE_NAME, SITE_SUB } from '../lib/site';
 interface Props { nav?: 'home' | 'cat' | 'criteria' | '' }
 const { nav = '' } = Astro.props;
 const links = [
-  { href: '/', key: 'home', label: '아카이브' },
-  { href: '/c/knife/', key: 'cat', label: '품목' },
-  { href: '/criteria/', key: 'criteria', label: '선정 기준' },
+  { href: u('/'), key: 'home', label: '아카이브' },
+  { href: u('/c/knife/'), key: 'cat', label: '품목' },
+  { href: u('/criteria/'), key: 'criteria', label: '선정 기준' },
 ];
 ---
 <header class="top"><div class="wrap">
-  <a class="wordmark" href="/"><span class="nm">{SITE_NAME}</span><span class="sub">{SITE_SUB}</span></a>
+  <a class="wordmark" href={u('/')}><span class="nm">{SITE_NAME}</span><span class="sub">{SITE_SUB}</span></a>
   <nav class="main" aria-label="주요 메뉴">
     {links.map((l) => <a href={l.href} data-nav={l.key} class:list={[{ on: nav === l.key }]}>{l.label}</a>)}
   </nav>
-  <form class="search" action="/search/" method="get" role="search">
+  <form class="search" action={u('/search/')} method="get" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" name="q" type="search" placeholder="브랜드·품목·나라 검색" autocomplete="off" aria-label="검색">
     <kbd>/</kbd>

@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import TierTag from '../../components/TierTag.astro';
 import ReviewTag from '../../components/ReviewTag.astro';
@@ -41,7 +42,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
 <Base title={`${b.name} (${b.name_ko})`} description={b.summary} nav="cat" ogType="article" ogImage={hero?.src}>
   <section class="plate-x"><div class="wrap">
     <div class="ident">
-      <div class="crumb"><a href="/">아카이브</a> / {b.categories.map((c, i) => <Fragment>{i > 0 && ', '}<a href={`/c/${c}/`}>{catOf(c)?.name}</a></Fragment>)}</div>
+      <div class="crumb"><a href={u('/')}>아카이브</a> / {b.categories.map((c, i) => <Fragment>{i > 0 && ', '}<a href={u(`/c/${c}/`)}>{catOf(c)?.name}</a></Fragment>)}</div>
       <div><div class="rec">기록 {recNo(b)} · {TIERS[b.tier].label}{!verified && ' (제안)'}{!verified && <Fragment> <ReviewTag /></Fragment>}</div>
         <h1 style="margin-top:14px">{b.name}</h1><div class="ko">{b.name_ko}</div></div>
     </div>
@@ -112,7 +113,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
             <dt>본국</dt><dd>{countryName(b.origin)} {b.city}</dd>
             <dt>소유</dt><dd>{ownerTodo && b.owner.trim() === '확인 필요' ? <Todo /> : <TodoText text={b.owner} />}</dd>
             <dt>등급</dt><dd><TierTag tier={b.tier} proposed={!verified} /></dd>
-            <dt>품목</dt><dd class="chips">{b.categories.map((c) => <a href={`/c/${c}/`}>{catOf(c)?.name}</a>)}</dd></dl></div>
+            <dt>품목</dt><dd class="chips">{b.categories.map((c) => <a href={u(`/c/${c}/`)}>{catOf(c)?.name}</a>)}</dd></dl></div>
         <div><span class="lbl">{verified ? '평가 · 샘플' : '평가'}</span>
           <ScoreMeters scores={b.scores} showValue />{!verified && <p class="no-score-note">출처 대조와 평판 조사를 마친 뒤 매깁니다.</p>}</div>
         <div><span class="lbl">출처 {b.sources.length}</span>
@@ -125,7 +126,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
         )}
       </div>
       {sib.length > 0 && (
-        <div class="sib"><span class="lbl">같은 품목의 다른 기록</span>{sib.map((x) => <a href={`/b/${x.id}/`}><b>{x.name_ko}</b><span>{foundedText(x.founded)} · {x.origin}{!isVerified(x) && ' · 검수 전'}</span></a>)}</div>
+        <div class="sib"><span class="lbl">같은 품목의 다른 기록</span>{sib.map((x) => <a href={u(`/b/${x.id}/`)}><b>{x.name_ko}</b><span>{foundedText(x.founded)} · {x.origin}{!isVerified(x) && ' · 검수 전'}</span></a>)}</div>
       )}
     </aside>
   </div>

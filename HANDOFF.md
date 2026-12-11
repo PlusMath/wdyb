@@ -13,6 +13,8 @@
 - 프로젝트 루트: `C:\Users\h24795\claude\heritage-brands\` = git 저장소 루트 (site·research·prototype·이 파일 모두 포함)
 - 원격: `origin` = https://github.com/PlusMath/wdyb (비공개), 브랜치 `main`. 커밋 작성자 PlusMath <fbf78900@gmail.com>
 - 사이트 코드는 `site/` (npm 명령은 `site/` 안에서)
+- 미리보기 사이트: https://plusmath.github.io/wdyb/ — main 에 `site/` 변경을 push 하면 GitHub Actions 가 자동 배포.
+  저장소는 비공개지만 이 주소는 누구나 볼 수 있음(검색엔진 수집만 noindex 로 차단). 사이트 안 링크는 `u('/경로')` 로 만든다.
 - 절차·콘텐츠 규칙은 스킬 `brand-archive-curation` 을 따른다.
 - 작업 전: `git status` / `git fetch` 후 `git pull --ff-only` / `git log --oneline -5` 확인. 커밋 안 된 변경이 있으면 다른 세션이 작업 중일 수 있으니 먼저 물어본다.
 - 동시에 같은 파일(특히 `src/data/brands/*.yaml`)을 두 세션이 편집하지 않는다.
@@ -22,15 +24,17 @@
 
 ## 현재 상태
 - 브랜드 92개 = 샘플 12개(`review: verified`) + 후보 80개(`review: unverified`, 검수 전) — 커밋 2653b88, 빌드 106페이지
-- 후보는 출처 검수 전이라 게시 금지. 등급은 제안값, 점수·good/caution 은 비워 둠.
+- 후보는 출처 검수 전. 미리보기(Pages)에는 '검수 전' 표시 + noindex 로만 올라가 있고, 정식 공개(검색 허용·자체 도메인)는 검수 후. 등급은 제안값, 점수·good/caution 은 비워 둠.
 - 다음 할 일: 후보 출처 원문 대조 검수(백그라운드 권장) → `확인 필요` 해소 → `review: verified` 전환
 - 사용자 답을 기다리는 것:
   - 후보 검수를 백그라운드로 시작할지
   - Sabatier(여러 제조사가 쓰는 공용 명칭)·Griswold(1957 단종, 빈티지) 를 남길지 뺄지
 - 남은 TODO: 새 품목 5개(냄비·프라이팬, 우산, 수건·침구, 아웃도어, 시계)의 `guide` 없음 · 도메인 미정 ·
-  2차 출처뿐인 중국 생산 표기(All-Clad 논스틱, Knirps, Fulton)는 검수 전 공개 금지
+  2차 출처뿐인 중국 생산 표기(All-Clad 논스틱, Knirps, Fulton)는 정식 공개 전에 반드시 검수
 
 ## 작업 로그 (최신이 위)
+- 2026-12-11 · 데스크탑 · GitHub Pages 배포 추가(`.github/workflows/pages.yml`, Source=GitHub Actions). `/wdyb` 경로 대응(`src/lib/url.ts` 의 `u()`),
+  전 페이지 noindex. 92개 전부 '검수 전' 표시 유지한 채 게시(사용자 결정)
 - 2026-12-11 · 데스크탑 · git 저장소를 `site/` → 프로젝트 루트로 옮김(기존 커밋은 `site/` 경로·PlusMath 작성자로 재작성: b23300b→2653b88, 6df1db6→5e528ca).
   research·prototype·HANDOFF.md 추가, origin = PlusMath/wdyb(비공개로 전환) 연결, main 첫 push
 - 2026-12-11 · 데스크탑 · 인계 노트에 데스크탑 작업 내용·세션 ID 보강

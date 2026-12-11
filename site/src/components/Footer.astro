@@ -1,8 +1,9 @@
 ---
+import { u } from '../lib/url';
 import { SITE_NAME } from '../lib/site';
 ---
 <footer class="site"><div class="wrap">
   <div><div class="nm">{SITE_NAME}</div><p style="margin-top:10px">오래 쓸 브랜드를 품목별로 기록하는 개인 아카이브.</p></div>
   <div><h4>운영 원칙</h4>광고·협찬을 받지 않습니다. 모든 사실에 출처와 최종 확인일을 적습니다. 사진은 직접 촬영·공식 프레스킷·CC 라이선스만 쓰고 출처를 밝힙니다. 로고는 글자로 표기합니다.</div>
-  <div><h4>바로가기</h4><a class="u" href="/criteria/">선정 기준</a> · <a class="u" href="/">전체 아카이브</a></div>
+  <div><h4>바로가기</h4><a class="u" href={u('/criteria/')}>선정 기준</a> · <a class="u" href={u('/')}>전체 아카이브</a></div>
 </div></footer>

@@ -92,7 +92,20 @@ site/
 - 슬롯은 `hero`(대표), `mark`(각인·표기 — 제조국 증거), `wear`(사용 흔적) 세 가지입니다.
 - 로고는 이미지로 쓰지 않고 글자로 표기합니다.
 
-## 배포 (Cloudflare Pages)
+## 배포 — GitHub Pages (지금 쓰는 방식)
+
+- 주소: https://plusmath.github.io/wdyb/
+- `main` 에 `site/` 변경을 push 하면 `.github/workflows/pages.yml` 이 빌드해 올립니다(Actions 탭에서 수동 실행도 가능).
+  저장소 Settings → Pages → Source 는 **GitHub Actions** 여야 합니다.
+- 올라가는 것은 빌드 결과(`site/dist`)뿐입니다. `research/`·`prototype/`·`HANDOFF.md` 는 올라가지 않습니다.
+- 저장소가 비공개여도 **Pages 사이트는 누구나 볼 수 있습니다.** 대신 모든 페이지에 `noindex` 가 붙어 검색엔진에 수집되지 않습니다
+  (`src/lib/site.ts` 의 `SITE_NOINDEX`. 공개 준비가 끝나면 빌드 환경 변수 `PUBLIC_INDEXABLE=true` 로 해제).
+- 프로젝트 사이트라 주소 앞에 `/wdyb` 가 붙습니다. 워크플로가 `SITE_URL`·`BASE_PATH` 를 넣어 빌드하고, 로컬에서는 비워 두면 `/` 로 빌드됩니다.
+  **사이트 안 링크는 반드시 `src/lib/url.ts` 의 `u('/경로')` 로 만드세요.** `href="/b/…"` 처럼 쓰면 Pages 에서 깨집니다.
+- 로컬에서 Pages 와 똑같이 확인: `SITE_URL=https://plusmath.github.io BASE_PATH=/wdyb npm run build` 후
+  같은 환경 변수로 `npx astro preview` → http://localhost:4321/wdyb/
+
+## 배포 (Cloudflare Pages — 자체 도메인을 쓸 때)
 
 정적 결과물만 올리면 됩니다(서버 어댑터 불필요).
 

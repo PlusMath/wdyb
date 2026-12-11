@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 /* 사진이 하나도 없으면 아무것도 그리지 않습니다 (빈 자리 표시 없음). */
 import { PHOTO_SLOTS, PHOTO_TYPES } from '../lib/site';
 import type { Brand } from '../lib/data';
@@ -15,7 +16,7 @@ const credit = (ph: (typeof ps)[number]['ph']) => `${ph.credit} · ${ph.license}
     <div class={`photos n${ps.length}`}>
       {ps.map(({ sl, ph }) => (
         <figure class={`ph ${sl.slot}`}>
-          <div class="frame"><span class="slot">{sl.label}</span><img src={ph.src} alt={ph.caption} loading={sl.slot === 'hero' ? 'eager' : 'lazy'} decoding="async"></div>
+          <div class="frame"><span class="slot">{sl.label}</span><img src={u(ph.src)} alt={ph.caption} loading={sl.slot === 'hero' ? 'eager' : 'lazy'} decoding="async"></div>
           <figcaption>{ph.caption}<span class="cr"><span class={`ptype ${ph.type}`}>{PHOTO_TYPES[ph.type]}</span>사진 <a href={ph.url} target="_blank" rel="noopener">{credit(ph)}</a></span></figcaption>
         </figure>
       ))}
