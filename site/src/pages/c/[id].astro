@@ -4,12 +4,13 @@ import Base from '../../layouts/Base.astro';
 import BrandCard from '../../components/BrandCard.astro';
 import TierTag from '../../components/TierTag.astro';
 import ReviewTag from '../../components/ReviewTag.astro';
+import GradeTag from '../../components/GradeTag.astro';
 import CountryChip from '../../components/CountryChip.astro';
 import Legend from '../../components/Legend.astro';
 import ScoreMeters from '../../components/ScoreMeters.astro';
-import { TIERS, TIER_KEYS } from '../../lib/site';
+import { TIER_NAME, TIERS, TIER_KEYS, GRADES } from '../../lib/site';
 import { countryName } from '../../lib/countries';
-import { brandsIn, colorVars, foundedSort, foundedText, getActiveCategories, getBrands, isVerified, keepsHome, mainKnown, pad2, type Category } from '../../lib/data';
+import { brandsIn, colorVars, foundedSort, foundedText, getActiveCategories, getBrands, isVerified, keepsHome, lineGrade, mainKnown, pad2, type Category } from '../../lib/data';
 
 export async function getStaticPaths() {
   const cats = await getActiveCategories();
@@ -30,7 +31,7 @@ const guide = c.guide ?? { how: [], avoid: [] };
 const hasGuide = guide.how.length > 0 || guide.avoid.length > 0;
 const opts = {
   tier: [['all', '전체'], ...TIER_KEYS.filter((t) => all.some((b) => b.tier === t)).map((t) => [t, TIERS[t].label])],
-  home: [['false', '전체'], ['true', '주력 라인을 본국에서']],
+  home: [['false', '전체'], ['true', `주력 제품 ${GRADES.g1.label}`]],
   review: [['all', '전체'], ['verified', '검수 완료만']],
   sort: [['founded', '창립 연도순'], ['name', '가나다순']],
 } as const;
@@ -40,12 +41,12 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', review: '
   <section class="cat-band" style={colorVars(c)}><div class="wrap">
     <div><div class="crumb"><a href={u('/')}>아카이브</a> / 품목 {pad2(idx + 1)}</div>
       <h1>{c.name}</h1><div class="en">{c.en}</div></div>
-    <dl><dt>기록한 브랜드</dt><dd>{all.length}개</dd><dt>가장 오래된 창립</dt><dd>{oldest == null ? '확인 필요' : `${oldest}년`}</dd><dt>주력 라인 본국 생산</dt><dd>{homeMain} / {knownMain.length}</dd>{all.length > knownMain.length && <Fragment><dt>주력 생산지 미확인</dt><dd>{all.length - knownMain.length}개</dd></Fragment>}{unrevCount > 0 && <Fragment><dt>검수 전</dt><dd>{unrevCount}개</dd></Fragment>}</dl>
+    <dl><dt>기록한 브랜드</dt><dd>{all.length}개</dd><dt>가장 오래된 창립</dt><dd>{oldest == null ? '확인 필요' : `${oldest}년`}</dd><dt>주력 제품 {GRADES.g1.label}</dt><dd>{homeMain} / {knownMain.length}</dd>{all.length > knownMain.length && <Fragment><dt>주력 제품 {GRADES.tbd.label}</dt><dd>{all.length - knownMain.length}개</dd></Fragment>}{unrevCount > 0 && <Fragment><dt>검수 전</dt><dd>{unrevCount}개</dd></Fragment>}</dl>
   </div></section>
   <div class="wrap cat-body" id="cat" data-total={all.length}>
     <aside class="side" aria-label="필터">
-      <div class="fgrp"><span class="lbl">등급</span><div class="opts">{opts.tier.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.tier === v)} data-k="tier" data-v={v}>{l}</button>)}</div></div>
-      <div class="fgrp"><span class="lbl">생산</span><div class="opts">{opts.home.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.home === v)} data-k="home" data-v={v}>{l}</button>)}</div></div>
+      <div class="fgrp"><span class="lbl">{TIER_NAME}</span><div class="opts">{opts.tier.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.tier === v)} data-k="tier" data-v={v}>{l}</button>)}</div></div>
+      <div class="fgrp"><span class="lbl">제품 등급</span><div class="opts">{opts.home.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.home === v)} data-k="home" data-v={v}>{l}</button>)}</div></div>
       {unrevCount > 0 && <div class="fgrp"><span class="lbl">검수</span><div class="opts">{opts.review.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.review === v)} data-k="review" data-v={v}>{l}</button>)}</div></div>}
       <div class="fgrp"><span class="lbl">정렬</span><div class="opts">{opts.sort.map(([v, l]) => <button type="button" class="opt" aria-pressed={String(defaults.sort === v)} data-k="sort" data-v={v}>{l}</button>)}</div></div>
       {hasGuide && <div class="guide"><h3>고를 때 볼 것</h3><ul>{guide.how.map((x) => <li>{x}</li>)}</ul>
@@ -61,7 +62,7 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', review: '
           if (!rows.length) return null;
           return (
             <div class="tier-group" data-tier-group={t}>
-              <div class="tier-h"><h2>{TIERS[t].label}</h2><p>{TIERS[t].desc}</p></div>
+              <div class="tier-h"><h2>{TIER_NAME} {TIERS[t].label}</h2><p>{TIERS[t].desc}</p></div>
               <div class="cards">{rows.map((b) => <BrandCard brand={b} category={c} />)}</div>
             </div>
           );
@@ -69,13 +70,13 @@ const defaults: Record<string, string> = { tier: 'all', home: 'false', review: '
       </div>
 
       <div data-view="table" hidden>
-        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>라인별 생산지</th><th class="hide-m">등급</th><th class="hide-m">평가</th></tr></thead><tbody>
+        <table class="cmp"><thead><tr><th>브랜드</th><th>창립</th><th class="hide-m">본국</th><th>제품 등급 · 생산지</th><th class="hide-m">{TIER_NAME}</th><th class="hide-m">평가</th></tr></thead><tbody>
           {all.map((b) => (
             <tr class:list={['r', { unrev: !isVerified(b) }]} data-href={u(`/b/${b.id}/`)} data-id={b.id} data-tier={b.tier} data-review={b.review} data-home={keepsHome(b) ? '1' : '0'} data-founded={foundedSort(b.founded)} data-ko={b.name_ko}>
               <td><a class="bn" href={u(`/b/${b.id}/`)}>{b.name}<small>{b.name_ko}</small></a>{!isVerified(b) && <ReviewTag />}</td>
               <td class="yr">{foundedText(b.founded)}</td><td class="hide-m">{countryName(b.origin)}</td>
-              <td><div class="ln">{b.lines.map((l) => <div><span>{l.name}</span><CountryChip code={l.made_in} origin={b.origin} /></div>)}</div></td>
-              <td class="hide-m"><TierTag tier={b.tier} /></td>
+              <td><div class="ln">{b.lines.map((l) => <div><span>{l.name}</span><GradeTag grade={lineGrade(l, b.origin)} short={false} /><CountryChip code={l.made_in} origin={b.origin} /></div>)}</div></td>
+              <td class="hide-m"><TierTag tier={b.tier} bare /></td>
               <td class="hide-m"><ScoreMeters scores={b.scores} /></td>
             </tr>
           ))}

@@ -2,7 +2,7 @@
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import CountryChip from '../components/CountryChip.astro';
-import { FEATURED_BRAND, TIERS } from '../lib/site';
+import { FEATURED_BRAND, TIER_NAME, TIERS } from '../lib/site';
 import { brandsIn, colorVars, getBrands, getCategories, getFacts, isVerified, recNo, validateRefs, pad2 } from '../lib/data';
 
 await validateRefs();
@@ -84,7 +84,7 @@ const ticks = [1700, 1750, 1800, 1850, 1900, 1950, 2000];
 
   <section class="axis-sec">
     <header><h2>창립 연도로 본 아카이브<small class="axis-note">검수를 마친 기록만 표시</small></h2>
-      <div class="legend"><span><i style="background:var(--oxide);width:9px;height:9px;border-radius:50%"></i>{TIERS.century.label} {TIERS.century.band}</span><span><i style="background:var(--moss);width:9px;height:9px;border-radius:50%"></i>{TIERS.half.label} {TIERS.half.band}</span><span><i style="background:var(--ochre);width:9px;height:9px;border-radius:50%"></i>{TIERS.young.label} {TIERS.young.band}</span></div></header>
+      <div class="legend"><span><i style="background:var(--moss);width:9px;height:9px;border-radius:50%"></i>{TIER_NAME} {TIERS.century.label}</span><span><i style="background:#8a9a7b;width:9px;height:9px;border-radius:50%"></i>{TIER_NAME} {TIERS.half.label}</span><span><i style="background:var(--muted);width:9px;height:9px;border-radius:50%"></i>{TIER_NAME} {TIERS.young.label}</span></div></header>
     <div class="axis-wrap"><div class="axis"><div class="base"></div>
       {ticks.map((y) => <span class="tick" style={`left:${pct(y)}%`}>{y}</span>)}
       {years.map((b, i) => (

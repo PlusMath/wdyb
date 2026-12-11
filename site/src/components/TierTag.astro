@@ -1,7 +1,8 @@
 ---
-import { TIERS, type Tier } from '../lib/site';
-// 등급은 창립 연도로 계산합니다(site.ts tierOf). 기준(100년+ 등)을 작게 함께 보여 줍니다.
-interface Props { tier: Tier }
-const { tier } = Astro.props;
+import { TIER_NAME, TIERS, type Tier } from '../lib/site';
+// 브랜드 '전통' 배지: 창립 연도로 계산(site.ts tierOf). 등급이 아니라 햇수 표시입니다.
+// bare: 앞에 '전통' 글자를 빼고 햇수만 (이미 '전통' 제목이 붙은 자리에서)
+interface Props { tier: Tier; bare?: boolean }
+const { tier, bare = false } = Astro.props;
 ---
-<span class={`tier ${tier}`} title={TIERS[tier].desc}>{TIERS[tier].label}<small>{TIERS[tier].band}</small></span>
+<span class={`tier ${tier}`} title={TIERS[tier].desc}>{!bare && <small class="pre">{TIER_NAME}</small>}{TIERS[tier].label}</span>

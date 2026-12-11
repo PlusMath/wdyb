@@ -2,6 +2,7 @@
 import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import TierTag from '../../components/TierTag.astro';
+import GradeTag from '../../components/GradeTag.astro';
 import ReviewTag from '../../components/ReviewTag.astro';
 import TodoText from '../../components/TodoText.astro';
 import CountryChip from '../../components/CountryChip.astro';
@@ -11,10 +12,10 @@ import Todo from '../../components/Todo.astro';
 import ScoreMeters from '../../components/ScoreMeters.astro';
 import PhotoSection from '../../components/PhotoSection.astro';
 import PhotoCredits from '../../components/PhotoCredits.astro';
-import { TIERS } from '../../lib/site';
+import { TIER_NAME, TIERS } from '../../lib/site';
 import { countryName } from '../../lib/countries';
 import {
-  KIND_LABEL, brandsIn, colorVars, foundedText, getActiveCategories, getBrands, homeCount, isTodo, isVerified, isoDate, kind, nextVerify, recNo, type Brand,
+  brandsIn, colorVars, foundedText, getActiveCategories, getBrands, gradeSummary, isTodo, isVerified, isoDate, lineGrade, nextVerify, recNo, type Brand,
 } from '../../lib/data';
 
 export async function getStaticPaths() {
@@ -43,7 +44,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
   <section class="plate-x"><div class="wrap">
     <div class="ident">
       <div class="crumb"><a href={u('/')}>아카이브</a> / {b.categories.map((c, i) => <Fragment>{i > 0 && ', '}<a href={u(`/c/${c}/`)}>{catOf(c)?.name}</a></Fragment>)}</div>
-      <div><div class="rec">기록 {recNo(b)} · {TIERS[b.tier].label}({TIERS[b.tier].band}){!verified && <Fragment> <ReviewTag /></Fragment>}</div>
+      <div><div class="rec">기록 {recNo(b)} · {TIER_NAME} {TIERS[b.tier].label}{!verified && <Fragment> <ReviewTag /></Fragment>}</div>
         <h1 style="margin-top:14px">{b.name}</h1><div class="ko">{b.name_ko}</div></div>
     </div>
     <figure class="specimen" style={`${colorVars(catOf(cid))};margin:0`}>
@@ -59,24 +60,24 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
       {!verified && (
         <aside class="rv-box" aria-label="검수 전 안내">
           <div class="h"><ReviewTag /><b>1차 조사 결과입니다{researchedOn && ` · 조사 ${researchedOn}`}</b></div>
-          <p>출처 원문과 하나씩 맞춰 보기 전의 기록이라 틀린 내용이 있을 수 있습니다. 등급은 창립 연도로 정해지므로 연도가 확인되면 바뀔 수 있고, 평가 점수는 아직 매기지 않았습니다.</p>
+          <p>출처 원문과 하나씩 맞춰 보기 전의 기록이라 틀린 내용이 있을 수 있습니다. 전통 배지(창립 연도)와 제품 등급(생산지)은 확인되는 대로 바뀔 수 있고, 평가 점수는 아직 매기지 않았습니다.</p>
           {b.to_verify.length > 0 && (<div class="tv"><span class="lbl">검수 때 확인할 항목</span><ul>{b.to_verify.map((x) => <li><TodoText text={x} /></li>)}</ul></div>)}
           {b.research_note && (<div class="tv"><span class="lbl">조사 메모</span><p><TodoText text={b.research_note} /></p></div>)}
         </aside>
       )}
       <p class="summary"><TodoText text={b.summary} /></p>
 
-      <section class="rsec"><header><h2>라인별 제조국</h2><span>브랜드 본국 → 실제 생산국</span></header>
+      <section class="rsec"><header><h2>제품별 등급 · 제조국</h2><span>브랜드 본국 → 실제 생산국</span></header>
         {b.lines.map((l) => {
-          const kd = kind(l.made_in, b.origin);
+          const g = lineGrade(l, b.origin);
           return (
             <div class="lrow"><div class="n">{l.name}</div>
               <div class="route"><CountryChip code={b.origin} origin={b.origin} /><span class="arrow"></span><CountryChip code={l.made_in} origin={b.origin} /></div>
-              <div class="note"><TodoText text={l.note} /><span class={`st ${kd}`}>{l.made_in === 'UNK' ? KIND_LABEL[kd] : `${KIND_LABEL[kd]} · ${countryName(l.made_in)}`}</span></div>
+              <div class="note"><TodoText text={l.note} /><span class="st"><GradeTag grade={g} />{l.made_in !== 'UNK' && <span class="cn">{l.made_in === 'MIX' ? '여러 나라' : l.made_in === 'ASIA' ? '아시아 여러 나라' : countryName(l.made_in)} 생산</span>}</span></div>
             </div>
           );
         })}
-        <div class="lsum"><div><MadeInBar brand={b} /></div><span class="lbl">본국 {homeCount(b)} / 라인 {b.lines.length}</span></div>
+        <div class="lsum"><div><MadeInBar brand={b} /></div><span class="lbl">{gradeSummary(b)} / 라인 {b.lines.length}</span></div>
         <div style="margin-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><Legend /><span style="font-size:12.5px;color:var(--muted)">막대는 라인 수 기준이며 생산량 비중이 아닙니다.</span></div>
       </section>
 
@@ -112,7 +113,7 @@ const hasKorea = !!(k.official_importer || k.as_center || k.authenticity || k.co
             <dt>창립</dt><dd>{b.founded == null ? <Todo /> : `${b.founded}년`}</dd>
             <dt>본국</dt><dd>{countryName(b.origin)} {b.city}</dd>
             <dt>소유</dt><dd>{ownerTodo && b.owner.trim() === '확인 필요' ? <Todo /> : <TodoText text={b.owner} />}</dd>
-            <dt>등급</dt><dd><TierTag tier={b.tier} /></dd>
+            <dt>{TIER_NAME}</dt><dd><TierTag tier={b.tier} bare /></dd>
             <dt>품목</dt><dd class="chips">{b.categories.map((c) => <a href={u(`/c/${c}/`)}>{catOf(c)?.name}</a>)}</dd></dl></div>
         <div><span class="lbl">{verified ? '평가 · 샘플' : '평가'}</span>
           <ScoreMeters scores={b.scores} showValue />{!verified && <p class="no-score-note">출처 대조와 평판 조사를 마친 뒤 매깁니다.</p>}</div>

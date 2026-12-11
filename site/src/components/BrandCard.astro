@@ -5,7 +5,7 @@ import ReviewTag from './ReviewTag.astro';
 import MadeInBar from './MadeInBar.astro';
 import TodoText from './TodoText.astro';
 import { countryName } from '../lib/countries';
-import { colorVars, foundedSort, foundedText, homeCount, isVerified, keepsHome, recNo, type Brand, type Category } from '../lib/data';
+import { colorVars, foundedSort, foundedText, gradeSummary, isVerified, keepsHome, recNo, type Brand, type Category } from '../lib/data';
 interface Props { brand: Brand; category: Category }
 const { brand: b, category } = Astro.props;
 const verified = isVerified(b);
@@ -16,6 +16,6 @@ const verified = isVerified(b);
     <div class="tags"><TierTag tier={b.tier} />{!verified && <ReviewTag />}</div>
     <h3>{b.name}<small>{b.name_ko} · {countryName(b.origin)} {b.city}</small></h3>
     <p><TodoText text={b.summary} /></p>
-    <div class="lines"><div class="lbl"><span>라인별 생산</span><span>본국 {homeCount(b)}/{b.lines.length}</span></div><MadeInBar brand={b} /></div>
+    <div class="lines"><div class="lbl"><span>제품 등급</span><span>{gradeSummary(b)}</span></div><MadeInBar brand={b} /></div>
   </div>
 </a>

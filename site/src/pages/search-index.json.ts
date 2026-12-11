@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { TIERS } from '../lib/site';
+import { TIER_NAME, TIERS } from '../lib/site';
 import { countryName } from '../lib/countries';
 import { brandsIn, getActiveCategories, getBrands } from '../lib/data';
 
@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
       city: b.city,
       cats: b.categories.map(catName),
       tier: b.tier,
-      tierLabel: `${TIERS[b.tier].label} · ${TIERS[b.tier].band}`,
+      tierLabel: `${TIER_NAME} ${TIERS[b.tier].label}`,
       review: b.review,
       summary: b.summary,
     })),

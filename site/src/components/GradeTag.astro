@@ -1,0 +1,8 @@
+---
+import { GRADES, type LineGrade } from '../lib/site';
+import { GRADE_CLASS } from '../lib/data';
+// 제품(라인) 등급 표시
+interface Props { grade: LineGrade; short?: boolean }
+const { grade, short = true } = Astro.props;
+---
+<span class={`grade ${GRADE_CLASS[grade]}`} title={GRADES[grade].desc}>{GRADES[grade].label}{short && <small>{GRADES[grade].short}</small>}</span>

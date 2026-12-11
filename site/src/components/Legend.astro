@@ -1,1 +1,4 @@
-<div class="legend"><span><i></i>본국 생산</span><span><i class="away"></i>본국 외 생산</span><span><i class="mix"></i>복수국·확인 필요</span></div>
+---
+import { GRADES } from '../lib/site';
+---
+<div class="legend"><span><i></i>{GRADES.g1.label} {GRADES.g1.short}</span><span><i class="away"></i>{GRADES.g2.label} {GRADES.g2.short}</span><span><i class="oem"></i>{GRADES.g3.label} {GRADES.g3.short}</span><span><i class="mix"></i>{GRADES.tbd.label}</span></div>

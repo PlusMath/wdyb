@@ -14,16 +14,29 @@ export const FEATURED_BRAND = 'dr-martens';
 /** 재확인 주기(개월) */
 export const REVERIFY_MONTHS = 6;
 
-/** 브랜드 등급 = 창립 후 햇수(빌드한 해 기준). 사람이 매기지 않고 founded 로 계산합니다.
- *  century: 100년 이상 · half: 50년 이상 100년 미만 · young: 50년 미만 · tbd: 창립 연도 미확인 */
+/** 브랜드에는 등급 대신 '전통' 배지를 붙입니다 = 창립 후 햇수(빌드한 해 기준). founded 로 계산합니다.
+ *  century: 100년 이상 · half: 50년 이상 100년 미만 · young: 50년 미만 · tbd: 창립 연도 미확인
+ *  (코드 안 이름은 tier 지만 화면에는 '전통'으로 나옵니다. 등급은 제품 라인에만 붙습니다 → GRADES) */
 export type Tier = 'century' | 'half' | 'young' | 'tbd';
 export const TIER_KEYS: Tier[] = ['century', 'half', 'young', 'tbd'];
-/** 등급 이름은 여기 한 곳만 바꾸면 됩니다 (label: 등급 이름, band: 짧은 기준, desc: 설명) */
-export const TIERS: Record<Tier, { label: string; band: string; desc: string }> = {
-  century: { label: '1등급', band: '100년+', desc: '창립 100년 이상' },
-  half: { label: '2등급', band: '50년+', desc: '창립 50년 이상 100년 미만' },
-  young: { label: '3등급', band: '50년 미만', desc: '창립 50년 미만' },
-  tbd: { label: '판정 보류', band: '연도 미확인', desc: '창립 연도를 출처로 아직 확인하지 못한 브랜드' },
+export const TIER_NAME = '전통';
+/** 배지 글자는 여기 한 곳만 바꾸면 됩니다 (label: 배지 글자, desc: 설명) */
+export const TIERS: Record<Tier, { label: string; desc: string }> = {
+  century: { label: '100년+', desc: '창립 100년 이상' },
+  half: { label: '50년+', desc: '창립 50년 이상 100년 미만' },
+  young: { label: '50년 미만', desc: '창립 50년 미만' },
+  tbd: { label: '연도 미확인', desc: '창립 연도를 출처로 아직 확인하지 못한 브랜드' },
+};
+
+/** 제품(라인) 등급. 라인의 생산지(made_in)·oem 표시로 계산합니다(data.ts lineGrade).
+ *  설계 국가는 출처에 따로 없으면 브랜드 본국(본사)으로 봅니다. */
+export type LineGrade = 'g1' | 'g2' | 'g3' | 'tbd';
+export const GRADE_KEYS: LineGrade[] = ['g1', 'g2', 'g3', 'tbd'];
+export const GRADES: Record<LineGrade, { label: string; short: string; desc: string }> = {
+  g1: { label: '1등급', short: '본국 설계·생산', desc: '설계부터 생산까지 브랜드 본국에서' },
+  g2: { label: '2등급', short: '해외 생산', desc: '설계·개발은 본국, 생산은 다른 나라(일부 포함)' },
+  g3: { label: '3등급', short: 'OEM', desc: '설계와 생산을 모두 외부에 맡긴 제품(출처로 확인된 경우만)' },
+  tbd: { label: '판정 보류', short: '생산지 미확인', desc: '생산지를 출처로 아직 확인하지 못한 제품' },
 };
 export const TIER_AGE = { century: 100, half: 50 } as const;
 /** 등급 계산 기준 연도 = 빌드한 해. 해가 바뀌어 다시 배포하면 등급이 저절로 올라갑니다. */

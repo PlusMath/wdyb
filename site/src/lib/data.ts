@@ -1,11 +1,12 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { REVERIFY_MONTHS, tierOf, type Tier } from './site';
+import { GRADE_KEYS, GRADES, REVERIFY_MONTHS, tierOf, type LineGrade, type Tier } from './site';
 
 export type BrandData = CollectionEntry<'brands'>['data'];
 export type Brand = BrandData & { id: string; tier: Tier }; // tier 는 founded 로 계산(site.ts tierOf)
 export type Category = CollectionEntry<'categories'>['data'] & { id: string };
 export type Fact = CollectionEntry<'facts'>['data'] & { id: string };
-export type MadeInKind = 'home' | 'away' | 'mix';
+export type MadeInKind = 'home' | 'away' | 'oem' | 'mix';
+export type Line = BrandData['lines'][number];
 
 /** 기록 번호 순(record_no)으로 정렬한 전체 브랜드 */
 export async function getBrands(): Promise<Brand[]> {
@@ -48,16 +49,21 @@ export async function validateRefs(): Promise<void> {
 
 export const recNo = (b: Pick<Brand, 'record_no'>) => 'HB-' + String(b.record_no).padStart(3, '0');
 export const brandsIn = (brands: Brand[], cid: string) => brands.filter((b) => b.categories.includes(cid));
-export const kind = (m: string, origin: string): MadeInKind =>
-  m === origin ? 'home' : m === 'MIX' || m === 'ASIA' || m === 'UNK' ? 'mix' : 'away';
-export const KIND_LABEL: Record<MadeInKind, string> = {
-  home: '본국 생산',
-  away: '본국 외 생산',
-  mix: '복수국·확인 필요',
-};
-export const homeCount = (b: Brand) => b.lines.filter((l) => l.made_in === b.origin).length;
-/** 첫 번째(주력) 라인을 본국에서 만드는가 */
-export const keepsHome = (b: Brand) => b.lines[0]?.made_in === b.origin;
+/** 나라 칩 색: 본국 / 본국 외(여러 나라 포함) / 미확인 */
+export const kind = (m: string, origin: string): MadeInKind => (m === origin ? 'home' : m === 'UNK' ? 'mix' : 'away');
+
+/** 제품(라인) 등급: OEM 표시 → 3등급, 생산지 미확인 → 판정 보류, 본국 생산 → 1등급, 그 밖(해외·여러 나라) → 2등급 */
+export const lineGrade = (l: Line, origin: string): LineGrade =>
+  l.oem ? 'g3' : l.made_in === 'UNK' ? 'tbd' : l.made_in === origin ? 'g1' : 'g2';
+/** 등급별 화면 색(class) */
+export const GRADE_CLASS: Record<LineGrade, MadeInKind> = { g1: 'home', g2: 'away', g3: 'oem', tbd: 'mix' };
+export const gradeCounts = (b: Brand) =>
+  GRADE_KEYS.map((g) => [g, b.lines.filter((l) => lineGrade(l, b.origin) === g).length] as const).filter(([, n]) => n > 0);
+/** '1등급 2 · 2등급 1' 같은 요약 */
+export const gradeSummary = (b: Brand) => gradeCounts(b).map(([g, n]) => `${GRADES[g].label} ${n}`).join(' · ');
+export const homeCount = (b: Brand) => b.lines.filter((l) => lineGrade(l, b.origin) === 'g1').length;
+/** 첫 번째(주력) 라인이 1등급(본국 설계·생산)인가 */
+export const keepsHome = (b: Brand) => !!b.lines[0] && lineGrade(b.lines[0], b.origin) === 'g1';
 export const isTodo = (s: string | undefined) => !s || /확인 필요/.test(s);
 
 /** 검수 상태: verified = 출처 대조를 마친 기록, unverified = 1차 조사 결과('검수 전') */
@@ -67,7 +73,7 @@ export const foundedText = (y: number | null) => (y == null ? '—' : String(y))
 /** 정렬용 창립 연도. 미확인은 맨 뒤 */
 export const foundedSort = (y: number | null) => y ?? 9999;
 /** 주력(첫 번째) 라인의 생산국이 확인됐는가 */
-export const mainKnown = (b: Brand) => !!b.lines[0] && b.lines[0].made_in !== 'UNK';
+export const mainKnown = (b: Brand) => !!b.lines[0] && lineGrade(b.lines[0], b.origin) !== 'tbd';
 
 const DEFAULT_COLOR = { cc: '#ccc', ct: '#171614' };
 export const colorVars = (c: Category | undefined) => {

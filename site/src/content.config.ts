@@ -23,7 +23,8 @@ const brands = defineCollection({
     owner: z.string(),
     summary: z.string(),
     lines: z
-      .array(z.object({ name: z.string(), made_in: country, note: z.string() }))
+      // oem: true = 설계·생산을 모두 외부에 맡긴 라인(3등급). 출처가 있을 때만 적습니다.
+      .array(z.object({ name: z.string(), made_in: country, note: z.string(), oem: z.boolean().optional() }))
       .min(1),
     ownership_history: z.array(
       z.object({ year: z.union([z.number().int(), z.literal('현재'), z.literal('연도 미상')]), event: z.string() }),
